@@ -1,0 +1,149 @@
+{
+ "cfg": {
+  "title": "Geräte-Finder",
+  "sub": "Wo ist was verlastet?",
+  "accent": "#e2000f",
+  "theme": "auto"
+ },
+ "vehicles": [
+  {
+   "id": "khlgh6r",
+   "name": "DL(A)K 23/12",
+   "info": "30-30-2",
+   "img": ""
+  },
+  {
+   "id": "0wi16cq",
+   "name": "ELW 1",
+   "info": "30-11-02",
+   "img": "images/bmx3u9lhh0.jpg"
+  },
+  {
+   "id": "xt6fu4r",
+   "name": "GA Gefahrgut",
+   "info": "Geräteanhänger Gefahrgut",
+   "img": ""
+  },
+  {
+   "id": "4b8rj2x",
+   "name": "GW-G",
+   "info": "84-73-2",
+   "img": ""
+  },
+  {
+   "id": "1fbx751",
+   "name": "GW-L II",
+   "info": "30-62-2",
+   "img": ""
+  },
+  {
+   "id": "ux1ve2b",
+   "name": "HLF 20",
+   "info": "30-48-02",
+   "img": "images/bmx3u9lhj1.jpg"
+  },
+  {
+   "id": "1t80bil",
+   "name": "LF 10/6",
+   "info": "30-45-2",
+   "img": ""
+  },
+  {
+   "id": "xtz97ff",
+   "name": "MTW",
+   "info": "30-17-2",
+   "img": ""
+  },
+  {
+   "id": "xqbweaz",
+   "name": "MZF",
+   "info": "30-69-2",
+   "img": ""
+  },
+  {
+   "id": "v3qwcj9",
+   "name": "TLF 4000",
+   "info": "30-26-2",
+   "img": ""
+  },
+  {
+   "id": "1t7e9b7",
+   "name": "UTV",
+   "info": "30-79-2 Kubota",
+   "img": ""
+  }
+ ],
+ "items": [
+  {
+   "id": "2atttop",
+   "name": "Bügelsäge",
+   "syn": [
+    "Säge",
+    "Handsäge"
+   ],
+   "desc": "Zum durchtrennen von Ästen",
+   "img": "images/bmx3u9lhl2.jpg",
+   "pl": [
+    {
+     "v": "ux1ve2b",
+     "qty": 1,
+     "side": "rechts",
+     "h": "mitte",
+     "room": "G1",
+     "txt": "hinter dem Auszug",
+     "steps": [
+      {
+       "img": "images/bmx3u9lhl2.jpg",
+       "c": "Auszug raus"
+      },
+      {
+       "img": "images/bmx3u9lhh0.jpg",
+       "c": "makierte Kiste"
+      }
+     ]
+    },
+    {
+     "v": "0wi16cq",
+     "qty": 1,
+     "side": "rechts",
+     "h": "mitte",
+     "room": "G1",
+     "txt": "hinter dem Auszug",
+     "steps": []
+    }
+   ]
+  },
+  {
+   "id": "5iykari",
+   "name": "Motorkettensäge",
+   "syn": [
+    "Kettensäge",
+    "Säge",
+    "Stihl",
+    "Motorsäge"
+   ],
+   "desc": "Motorkettensäge zum durchtrennen von Holz.",
+   "img": "images/bmx3u9lhl2.jpg",
+   "pl": [
+    {
+     "v": "ux1ve2b",
+     "qty": 1,
+     "side": "links",
+     "h": "mitte",
+     "room": "G1",
+     "txt": "hinterm Auszug",
+     "steps": [
+      {
+       "img": "images/bmx3u9lhl2.jpg",
+       "c": "auszug raus"
+      },
+      {
+       "img": "images/bmx3u9lhh0.jpg",
+       "c": "kiste entnehmen"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
