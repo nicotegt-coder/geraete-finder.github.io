@@ -144,6 +144,28 @@
      ]
     }
    ]
+  },
+  {
+   "id": "i81jy4g",
+   "name": "Multifunktionswerkzeug",
+   "syn": [
+    "Halligan",
+    "Halligan Tool",
+    "Tool"
+   ],
+   "desc": "",
+   "img": "",
+   "pl": [
+    {
+     "v": "ux1ve2b",
+     "qty": 2,
+     "side": "mitte",
+     "h": "oben",
+     "room": "G1",
+     "txt": "am Auszug",
+     "steps": []
+    }
+   ]
   }
  ]
 }
