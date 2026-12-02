@@ -1,4 +1,4 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -104,17 +104,21 @@ const fakeDB={doc:p=>{const[c,id]=p.split('/');return{
  delete:async()=>{S[c]=S[c].filter(x=>x.id!==id);draftSave()}}}};
 const ghGet=()=>{try{return JSON.parse(localStorage.getItem('fw-gh'))||{}}catch(e){return{}}};
 function ghSet(k,v){const g=ghGet();g[k]=k==='repo'?v.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/+$/,''):v.trim();try{localStorage.setItem('fw-gh',JSON.stringify(g))}catch(e){toast('Einstellung konnte nicht gespeichert werden.')}}
-function ghCard(){const g=ghGet();return `<div class="card"><h2>GitHub-Veröffentlichung</h2><p class="mu">Deine Eingaben bleiben ein Entwurf in diesem Browser, bis du sie veröffentlichst. Repository und Token werden nur in diesem Browser gespeichert.</p><label>Repository<input value="${esc(g.repo)}" placeholder="name/feuerwehr-finder" onchange="ghSet('repo',this.value)"></label><label>Branch<input value="${esc(g.branch||'main')}" onchange="ghSet('branch',this.value)"></label><label>Token<input type="password" autocomplete="off" value="${esc(g.token)}" onchange="ghSet('token',this.value)"></label><div class="btns"><button class="pri" onclick="pubGH()">Veröffentlichen</button><button class="dng" onclick="dropDraft()">Entwurf verwerfen</button></div></div>`}
+function ghCard(){const g=ghGet();return `<div class="card"><h2>GitHub-Veröffentlichung</h2><p class="mu">Deine Eingaben bleiben ein Entwurf in diesem Browser, bis du sie veröffentlichst. Repository und Token werden nur in diesem Browser gespeichert.</p><label>Repository<input value="${esc(g.repo)}" placeholder="name/feuerwehr-finder" onchange="ghSet('repo',this.value)"></label><label>Branch (leer lassen für automatisch)<input value="${esc(g.branch)}" placeholder="automatisch" onchange="ghSet('branch',this.value)"></label><label>Token<input type="password" autocomplete="off" value="${esc(g.token)}" onchange="ghSet('token',this.value)"></label><div class="btns"><button class="pri" onclick="pubGH()">Veröffentlichen</button><button class="dng" onclick="dropDraft()">Entwurf verwerfen</button></div></div>`}
 async function sha8(b64){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return[...new Uint8Array(await crypto.subtle.digest('SHA-256',u))].slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('')}
-let PUBBING=0;
+let PUBBING=0,STATUS='',LIVE='';
+function stat(){const e=$('#st');if(e)e.textContent=(STATUS?STATUS+' ':'')+LIVE}
+async function liveCheck(){try{const r=await fetch('data.json?'+Date.now(),{cache:'no-store'}),d=await r.json();LIVE='Live-Seite: '+(d.items||[]).length+' Gegenstände, '+(d.vehicles||[]).length+' Fahrzeuge (Entwurf: '+S.items.length+', '+S.vehicles.length+').'}catch(e){LIVE='Live-Stand konnte nicht geprüft werden.'}stat()}
 async function pubGH(){
- const g=ghGet(),br=g.branch||'main';
+ const g=ghGet();let br=g.branch;
  if(!/^[\w.-]+\/[\w.-]+$/.test(g.repo||'')||!g.token){toast('Bitte zuerst Repository und Token eintragen.');go('cfg');return}
- if(PUBBING)return;PUBBING=1;toast('Veröffentliche …');
+ if(PUBBING)return;PUBBING=1;toast('Veröffentliche …');STATUS='Veröffentliche …';stat();
  const H={Authorization:'Bearer '+g.token,Accept:'application/vnd.github+json','Content-Type':'application/json'},A='https://api.github.com/repos/'+g.repo;
  const api=async(m,u,b)=>{const r=await fetch(A+u,{method:m,headers:H,body:b?JSON.stringify(b):undefined});if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,80));return r.json()};
  try{
-  const head=(await api('GET','/git/ref/heads/'+br)).object.sha,cm=await api('GET','/git/commits/'+head),tr=await api('GET','/git/trees/'+cm.tree.sha+'?recursive=1');
+  const ri=await api('GET','');br=br||ri.default_branch;
+  let head;try{head=(await api('GET','/git/ref/heads/'+br)).object.sha}catch(e){if(/^404/.test(String(e.message)))throw new Error('BR|'+br+'|'+ri.default_branch);throw e}
+  const cm=await api('GET','/git/commits/'+head),tr=await api('GET','/git/trees/'+cm.tree.sha+'?recursive=1');
   const have={},used={},ents=[];tr.tree.forEach(t=>{if(t.type==='blob')have[t.path]=1});
   const fx=async u=>{if(!u)return'';if(!u.startsWith('data:')){used[u]=1;return u}
    const b=u.split(',')[1],f='images/'+await sha8(b)+'.jpg';
@@ -127,8 +131,8 @@ async function pubGH(){
   Object.keys(have).forEach(f=>{if(/^images\/[^/]+\.jpg$/.test(f)&&!used[f])ents.push({path:f,mode:'100644',type:'blob',sha:null})});
   const nt=await api('POST','/git/trees',{base_tree:cm.tree.sha,tree:ents}),nc=await api('POST','/git/commits',{message:'Daten aktualisiert',tree:nt.sha,parents:[head]});
   await api('PATCH','/git/refs/heads/'+br,{sha:nc.sha});
-  draftSave(Date.now());toast('Veröffentlicht. In 1 bis 2 Minuten sehen es alle.');
- }catch(e){const m=String(e.message||e);toast(/^40[13]/.test(m)?'Token ungültig oder ohne Schreibrecht.':/^404/.test(m)?'Repository oder Branch nicht gefunden.':/^409/.test(m)?'Das Repository ist noch leer. Lade zuerst index.html hoch.':'Veröffentlichen fehlgeschlagen: '+m.slice(0,60))}
+  draftSave(Date.now());toast('Veröffentlicht. In 1 bis 2 Minuten sehen es alle.');STATUS='Veröffentlicht um '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr. GitHub braucht noch 1 bis 2 Minuten.';stat();setTimeout(liveCheck,60000);setTimeout(liveCheck,150000);
+ }catch(e){const m=String(e.message||e);const t=(m.startsWith('BR|')?'Den Branch „'+m.split('|')[1]+'“ gibt es nicht. Der Standard-Branch heißt „'+m.split('|')[2]+'“. Lass das Feld Branch leer.':/^40[13]/.test(m)?'Token ungültig oder ohne Schreibrecht.':/^404/.test(m)?'Repository nicht gefunden. Prüfe name/repo und ob der Token für dieses Repository erstellt wurde.':/^409/.test(m)?'Das Repository ist noch leer. Lade zuerst index.html hoch.':'Veröffentlichen fehlgeschlagen: '+m.slice(0,60));toast(t);STATUS=t;stat()}
  PUBBING=0;
 }
 function dropDraft(){if(!confirm('Entwurf verwerfen? Alle Änderungen seit der letzten Veröffentlichung gehen verloren.'))return;idb('del').then(()=>location.reload())}
@@ -145,7 +149,7 @@ async function initStatic(){
 let V={tab:'search',q:'',sel:null,ok:false,pl:null,step:0},D=null,DV=null;
 const wr=async f=>{try{await f()}catch(e){toast('Speichern nicht möglich'+(e&&e.code==='quota_exceeded'?': Speicher voll':': keine Berechtigung'))}};
 function save(){clearTimeout(save.t);save.t=setTimeout(()=>wr(()=>DB.doc('cfg/main').set(S.cfg)),600)}
-function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3500)}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',7000)}
 function readImg(f,max=1400){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>r(b),'image/jpeg',.8)};im.src=fr.result};fr.readAsDataURL(f)})}
 function pick(cb){if(!AS){toast('Bilder hochladen kann nur ein Admin.');return}const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=async()=>{if(i.files[0]){toast('Bild wird hochgeladen …');try{const b=await readImg(i.files[0]),u=await AS.upload(b);cb(u.src||'/_blob/'+u.id);toast('Bild gespeichert')}catch(e){toast('Upload nicht möglich')}}};i.click()}
 const opts=(a,v)=>a.map(x=>`<option${x===v?' selected':''}>${x}</option>`).join('');
@@ -156,7 +160,7 @@ const loc=p=>{const a=[p.side,p.h&&p.h!=='–'?p.h:''].filter(Boolean),pos=a.len
 function render(){
  const r=document.documentElement,c=S.cfg;
  r.style.setProperty('--ac',c.accent);
- applyTheme();$('#bar').innerHTML=STATIC&&ADMIN?'<div class="adm">Admin-Modus: Änderungen sind ein Entwurf, bis du veröffentlichst. <button class="pri" onclick="pubGH()">Veröffentlichen</button></div>':'';
+ applyTheme();$('#bar').innerHTML=STATIC&&ADMIN?'<div class="adm">Admin-Modus: Änderungen sind ein Entwurf, bis du veröffentlichst. <button class="pri" onclick="pubGH()">Veröffentlichen</button><div id="st" style="flex-basis:100%;font-weight:400"></div></div>':'';if(STATIC&&ADMIN){stat();liveCheck()}
  $('#ttl').textContent=c.title;$('#sub').textContent=c.sub;
  if(!ADMIN)V.tab='search';const T=ADMIN?[['search','Suchen'],['items','Gegenstände'],['vehicles','Fahrzeuge'],['cfg','Einstellungen']]:[];
  $('#nav').innerHTML=T.map(t=>`<button class="${V.tab===t[0]?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('');
