@@ -75,26 +75,6 @@
  ],
  "items": [
   {
-   "id": "xysk3oq",
-   "name": "123",
-   "syn": [
-    "213"
-   ],
-   "desc": "",
-   "img": "",
-   "pl": [
-    {
-     "v": "1t7e9b7",
-     "qty": 1,
-     "side": "rechts",
-     "h": "mitte",
-     "room": "GR",
-     "txt": "",
-     "steps": []
-    }
-   ]
-  },
-  {
    "id": "2atttop",
    "name": "Bügelsäge",
    "syn": [
