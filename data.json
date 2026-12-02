@@ -114,36 +114,6 @@
    ]
   },
   {
-   "id": "agqxoh2",
-   "name": "Halligan Tool",
-   "syn": [
-    "Halligan",
-    "Brechwerkzeug"
-   ],
-   "desc": "",
-   "img": "",
-   "pl": [
-    {
-     "v": "ux1ve2b",
-     "qty": 1,
-     "side": "rechts",
-     "h": "oben",
-     "room": "G1",
-     "txt": "am Auszug außenseite",
-     "steps": []
-    },
-    {
-     "v": "v3qwcj9",
-     "qty": 1,
-     "side": "rechts",
-     "h": "mitte",
-     "room": "G1",
-     "txt": "am Aufbai",
-     "steps": []
-    }
-   ]
-  },
-  {
    "id": "5iykari",
    "name": "Motorkettensäge",
    "syn": [
