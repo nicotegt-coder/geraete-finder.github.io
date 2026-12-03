@@ -166,6 +166,26 @@
      "steps": []
     }
    ]
+  },
+  {
+   "id": "nlgrlgo",
+   "name": "Sprungretter",
+   "syn": [
+    "Sprung"
+   ],
+   "desc": "",
+   "img": "",
+   "pl": [
+    {
+     "v": "khlgh6r",
+     "qty": 1,
+     "side": "mitte",
+     "h": "oben",
+     "room": "G4",
+     "txt": "",
+     "steps": []
+    }
+   ]
   }
  ]
 }
