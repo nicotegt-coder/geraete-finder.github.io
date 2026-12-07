@@ -75,6 +75,27 @@
  ],
  "items": [
   {
+   "id": "icx892v",
+   "name": "Akku Spreizer",
+   "syn": [
+    "Akku",
+    "Spreizer"
+   ],
+   "desc": "",
+   "img": "",
+   "pl": [
+    {
+     "v": "ux1ve2b",
+     "qty": 1,
+     "side": "links",
+     "h": "mitte",
+     "room": "G1",
+     "txt": "außen am Außzug",
+     "steps": []
+    }
+   ]
+  },
+  {
    "id": "2atttop",
    "name": "Bügelsäge",
    "syn": [
