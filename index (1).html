@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c8102e">
+<title>Feuerwehr Geräte-Finder</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+:root{--bg:#f3f1ee;--card:#fff;--tx:#1c1c1e;--mu:#68686f;--bd:#dedad5;--hi:#f2d200;--ac:#c8102e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151517;--card:#1f1f23;--tx:#f1f1f3;--mu:#9b9ba4;--bd:#35353b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151517;--card:#1f1f23;--tx:#f1f1f3;--mu:#9b9ba4;--bd:#35353b;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;margin:0;letter-spacing:.01em}
+header{background:var(--ac);color:#fff;padding:14px 16px 0;border-bottom:5px solid var(--hi)}
+header h1{font-size:30px;line-height:1.1}
+header p{margin:2px 0 10px;opacity:.9;font-size:14px}
+nav{display:flex;gap:2px;overflow-x:auto}
+nav button{background:transparent;color:#fff;border:0;padding:9px 14px;font:inherit;font-weight:600;border-radius:8px 8px 0 0;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--bg);color:var(--tx)}
+main{max-width:760px;margin:0 auto;padding:16px 16px 88px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--hi);outline-offset:1px}
+.big{width:100%;font-size:22px;padding:16px;border:2px solid var(--tx);border-radius:10px;background:var(--card);color:var(--tx)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;margin:10px 0;width:100%;text-align:left;color:inherit}
+.row{display:flex;gap:12px;align-items:center}
+.row>div{flex:1;min-width:0}
+.row img{width:72px;height:56px;object-fit:cover;border-radius:6px;background:var(--bd)}
+.row small,.mu{color:var(--mu)}
+small{display:block}
+.hero{width:100%;max-height:60vh;object-fit:contain;background:var(--card);border:1px solid var(--bd);border-radius:10px}
+.pri,.sec,.dng{min-height:48px;border-radius:8px;padding:11px 16px;border:2px solid var(--ac);font-weight:600}
+.pri{background:var(--ac);color:#fff}
+.sec{background:transparent;color:var(--tx);border-color:var(--bd)}
+.dng{background:transparent;color:var(--ac)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.btns>*{flex:1;min-width:140px}
+.q{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:26px;font-weight:700;margin-top:16px}
+.chip{display:inline-block;background:var(--hi);color:#1c1c1e;border-radius:6px;padding:2px 9px;font-weight:600;font-size:14px;margin-right:6px}
+.patch{display:inline-block;background:var(--hi);color:#1c1c1e;border-radius:6px;padding:6px 12px;font-weight:600;line-height:1.3}
+.patch b{display:block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:24px;line-height:1.15}
+.patch span{display:block;font-size:15px}
+.qty{float:right;color:var(--mu);font-weight:600}
+label{display:block;font-size:14px;color:var(--mu);margin:10px 0 0}
+input,select,textarea{display:block;width:100%;font:inherit;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);margin-top:3px}
+input[type=checkbox]{display:inline-block;width:auto;margin:0 8px 0 0}
+input[type=color]{height:42px;padding:2px}
+label.chk{color:var(--tx);font-weight:600;font-size:17px;margin:0}
+textarea{min-height:70px}
+.blk{border-left:5px solid var(--hi);padding:4px 0 8px 12px;margin:14px 0}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.th{width:56px!important;height:44px!important}
+.viewer img{width:100%;max-height:62vh;max-height:62dvh;object-fit:contain;background:var(--card);border:1px solid var(--bd);border-radius:10px}
+.cap{font-size:19px;margin:10px 0 0;font-weight:600}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--bd)}
+.dots i.on{background:var(--ac)}
+button,select{touch-action:manipulation}
+#tg{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;border:1px solid var(--bd);background:var(--card);font-size:22px;line-height:1;padding:0;box-shadow:0 2px 8px #0003;z-index:5}
+.adm{background:var(--hi);color:#1c1c1e;padding:8px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;font-weight:600}
+.adm .pri{min-height:36px;padding:6px 12px;background:#1c1c1e;border-color:#1c1c1e;color:#fff}
+@media(max-width:480px){header h1{font-size:26px}.q{font-size:23px}.btns>*{min-width:100%}}
+#ann{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+#ann canvas{max-width:100%;max-height:62vh;max-height:62dvh;touch-action:none;border-radius:6px;background:#000}
+.annh{color:#ddd;margin:0;font-size:15px;text-align:center}
+.annbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.annbar button{min-height:44px;padding:8px 14px;border-radius:8px;border:2px solid #fff;background:transparent;color:#fff;font-weight:600}
+.annbar button[data-t].on{background:#fff;color:#000}
+.annbar .sw{width:44px;min-width:44px;padding:0;border-radius:50%}
+.annbar .sw.on{outline:3px solid #fff;outline-offset:3px}
+.annbar .pri{background:var(--ac);border-color:var(--ac)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:8px;display:none}
+</style>
+</head>
+<body>
+<header><h1 id="ttl"></h1><p id="sub"></p><nav id="nav"></nav></header>
+<div id="bar"></div>
+<main id="app"></main>
+<div id="toast" role="status"></div>
+<button id="tg" type="button" onclick="toggleTheme()"></button>
+<script>
+const K='fw-finder-v1',SIDES=['links','mitte','rechts'],HS=['oben','mitte','unten','–'],ROOMS=['–','G1','G2','G3','G4','G5','G6','G7','G8','GR'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nz=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').replace(/ae|oe|ue/g,m=>m[0]);
+const uid=()=>Math.random().toString(36).slice(2,9);
+const ph=t=>'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#8883"/><text x="200" y="158" font-size="22" text-anchor="middle" fill="#888" font-family="sans-serif">'+t+'</text></svg>');
+const demo=()=>({cfg:{title:'Geräte-Finder',sub:'Wo ist was verlastet?',accent:'#c8102e',theme:'auto'},
+ vehicles:[{id:'v1',name:'HLF 20',info:'Beispiel-Fahrzeug',img:''},{id:'v2',name:'MTF',info:'Beispiel-Fahrzeug',img:''}],
+ items:[{id:'i1',name:'Motorkettensäge',syn:['Kettensäge','Säge','Stihl'],desc:'Beispiel – bitte ersetzen oder löschen.',img:'',pl:[{v:'v1',qty:1,side:'rechts',h:'unten',room:'G2',txt:'',steps:[]}]}]});
+const STATIC=!(window.claude&&claude.use);
+const SAN=t=>String(t==null?'':t).replace(/[^\w.~:@+-]/g,''),okImg=u=>/^\/_blob\/[0-9a-f]{32}$/.test(u||'')||(STATIC&&/^(images\/[\w.-]+|data:image\/jpeg;base64,[A-Za-z0-9+\/=]+)$/.test(u||''))?u:'';
+const nI=(id,o)=>({id:SAN(id),name:String(o.name||''),syn:Array.isArray(o.syn)?o.syn.map(String):[],desc:String(o.desc||''),img:okImg(o.img),pl:(Array.isArray(o.pl)?o.pl:[]).map(p=>({v:SAN(p.v),qty:+p.qty||1,side:String(p.side||''),h:String(p.h||''),room:String(p.room||''),txt:String(p.txt||''),steps:(Array.isArray(p.steps)?p.steps:[]).map(t=>({img:okImg(t.img),c:String(t.c||'')}))}))});
+const nV=(id,o)=>({id:SAN(id),name:String(o.name||''),info:String(o.info||''),img:okImg(o.img),rooms:Object.fromEntries(Object.entries(o.rooms&&typeof o.rooms==='object'?o.rooms:{}).filter(([k])=>/^(G[1-8]|GR)$/.test(k)).map(([k,u])=>[k,okImg(u)]).filter(([k,u])=>u))});
+const nC=o=>({title:String(o.title||'Geräte-Finder'),sub:o.sub==null?'Wo ist was verlastet?':String(o.sub),accent:/^#[0-9a-f]{6}$/i.test(o.accent)?o.accent:'#c8102e',theme:['light','dark'].includes(o.theme)?o.theme:'auto'});
+const byName=(a,b)=>a.name.localeCompare(b.name,'de');
+let S={cfg:nC({}),vehicles:[],items:[]},DB=null,AS=null,ADMIN=false,LOAD=1,NOACC=0;
+
+let PREF='';try{PREF=localStorage.getItem('fw-theme')||''}catch(e){}
+const dark=()=>{const t=PREF||S.cfg.theme;return t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)};
+function applyTheme(){const r=document.documentElement,t=PREF||S.cfg.theme;if(t==='light'||t==='dark')r.setAttribute('data-theme',t);else r.removeAttribute('data-theme');const b=$('#tg');if(b){b.textContent=dark()?'☀️':'🌙';b.setAttribute('aria-label',dark()?'Zum hellen Design wechseln':'Zum dunklen Design wechseln')}}
+function toggleTheme(){PREF=dark()?'light':'dark';try{localStorage.setItem('fw-theme',PREF)}catch(e){}applyTheme()}
+let TX=null;
+document.addEventListener('touchstart',e=>{TX=e.target.closest&&e.target.closest('.viewer')?e.touches[0].clientX:null},{passive:true});
+document.addEventListener('touchend',e=>{if(TX==null)return;const dx=e.changedTouches[0].clientX-TX;TX=null;if(Math.abs(dx)<60)return;const b=$(dx<0?'#nx':'#pv');if(b&&!b.disabled&&!b.dataset.last)b.click()},{passive:true});
+const idb=(m,v)=>new Promise((res,rej)=>{const r=indexedDB.open('fw-finder',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onerror=()=>rej(r.error);r.onsuccess=()=>{const s=r.result.transaction('k',m==='get'?'readonly':'readwrite').objectStore('k'),q=m==='get'?s.get('d'):m==='put'?s.put(v,'d'):s.delete('d');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}});
+const fakeAS={upload:b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r({src:f.result});f.readAsDataURL(b)})};
+function draftSave(pub){clearTimeout(draftSave.t);draftSave.t=setTimeout(()=>idb('put',{cfg:S.cfg,vehicles:S.vehicles,items:S.items,pub:pub||0}).catch(()=>toast('Entwurf konnte nicht gespeichert werden.')),pub?0:300)}
+const fakeDB={doc:p=>{const[c,id]=p.split('/');return{
+ set:async d=>{if(c==='cfg')S.cfg=nC(d);else{const a=S[c],o=c==='items'?nI(id,d):nV(id,d),i=a.findIndex(x=>x.id===id);if(i<0)a.push(o);else a[i]=o;a.sort(byName)}draftSave()},
+ delete:async()=>{S[c]=S[c].filter(x=>x.id!==id);draftSave()}}}};
+const ghGet=()=>{try{return JSON.parse(localStorage.getItem('fw-gh'))||{}}catch(e){return{}}};
+function ghSet(k,v){const g=ghGet();g[k]=k==='repo'?v.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/+$/,''):v.trim();try{localStorage.setItem('fw-gh',JSON.stringify(g))}catch(e){toast('Einstellung konnte nicht gespeichert werden.')}}
+function ghCard(){const g=ghGet();return `<div class="card"><h2>GitHub-Veröffentlichung</h2><p class="mu">Deine Eingaben bleiben ein Entwurf in diesem Browser, bis du sie veröffentlichst. Repository und Token werden nur in diesem Browser gespeichert.</p><label>Repository<input value="${esc(g.repo)}" placeholder="name/feuerwehr-finder" onchange="ghSet('repo',this.value)"></label><label>Branch (leer lassen für automatisch)<input value="${esc(g.branch)}" placeholder="automatisch" onchange="ghSet('branch',this.value)"></label><label>Token<input type="password" autocomplete="off" value="${esc(g.token)}" onchange="ghSet('token',this.value)"></label><div class="btns"><button class="pri" onclick="pubGH()">Veröffentlichen</button><button class="dng" onclick="dropDraft()">Entwurf verwerfen</button></div></div>`}
+async function sha8(b64){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return[...new Uint8Array(await crypto.subtle.digest('SHA-256',u))].slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('')}
+let PUBBING=0,STATUS='',LIVE='';
+function stat(){const e=$('#st');if(e)e.textContent=(STATUS?STATUS+' ':'')+LIVE}
+async function liveCheck(){try{const r=await fetch('data.json?'+Date.now(),{cache:'no-store'}),d=await r.json();LIVE='Live-Seite: '+(d.items||[]).length+' Gegenstände, '+(d.vehicles||[]).length+' Fahrzeuge (Entwurf: '+S.items.length+', '+S.vehicles.length+').'}catch(e){LIVE='Live-Stand konnte nicht geprüft werden.'}stat()}
+async function pubGH(){
+ const g=ghGet();let br=g.branch;
+ if(!/^[\w.-]+\/[\w.-]+$/.test(g.repo||'')||!g.token){toast('Bitte zuerst Repository und Token eintragen.');go('cfg');return}
+ if(PUBBING)return;PUBBING=1;toast('Veröffentliche …');STATUS='Veröffentliche …';stat();
+ const H={Authorization:'Bearer '+g.token,Accept:'application/vnd.github+json','Content-Type':'application/json'},A='https://api.github.com/repos/'+g.repo;
+ const api=async(m,u,b)=>{const r=await fetch(A+u,{method:m,headers:H,body:b?JSON.stringify(b):undefined});if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,80));return r.json()};
+ try{
+  const ri=await api('GET','');br=br||ri.default_branch;
+  let head;try{head=(await api('GET','/git/ref/heads/'+br)).object.sha}catch(e){if(/^404/.test(String(e.message)))throw new Error('BR|'+br+'|'+ri.default_branch);throw e}
+  const cm=await api('GET','/git/commits/'+head),tr=await api('GET','/git/trees/'+cm.tree.sha+'?recursive=1');
+  const have={},used={},ents=[];tr.tree.forEach(t=>{if(t.type==='blob')have[t.path]=1});
+  const fx=async u=>{if(!u)return'';if(!u.startsWith('data:')){used[u]=1;return u}
+   const b=u.split(',')[1],f='images/'+await sha8(b)+'.jpg';
+   if(!have[f]&&!used[f])ents.push({path:f,mode:'100644',type:'blob',sha:(await api('POST','/git/blobs',{content:b,encoding:'base64'})).sha});
+   used[f]=1;return f};
+  const o={cfg:S.cfg,vehicles:[],items:[]};
+  for(const v of S.vehicles){const rm={};for(const k of Object.keys(v.rooms||{}))rm[k]=await fx(v.rooms[k]);o.vehicles.push({...v,img:await fx(v.img),rooms:rm})}
+  for(const i of S.items){const c={...i,img:await fx(i.img),pl:[]};for(const p of i.pl){const q={...p,steps:[]};for(const t of p.steps)q.steps.push({...t,img:await fx(t.img)});c.pl.push(q)}o.items.push(c)}
+  ents.push({path:'data.json',mode:'100644',type:'blob',content:JSON.stringify(o,null,1)});
+  Object.keys(have).forEach(f=>{if(/^images\/[^/]+\.jpg$/.test(f)&&!used[f])ents.push({path:f,mode:'100644',type:'blob',sha:null})});
+  const nt=await api('POST','/git/trees',{base_tree:cm.tree.sha,tree:ents}),nc=await api('POST','/git/commits',{message:'Daten aktualisiert',tree:nt.sha,parents:[head]});
+  await api('PATCH','/git/refs/heads/'+br,{sha:nc.sha});
+  draftSave(Date.now());toast('Veröffentlicht. In 1 bis 2 Minuten sehen es alle.');STATUS='Veröffentlicht um '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr. GitHub braucht noch 1 bis 2 Minuten.';stat();setTimeout(liveCheck,60000);setTimeout(liveCheck,150000);
+ }catch(e){const m=String(e.message||e);const t=(m.startsWith('BR|')?'Den Branch „'+m.split('|')[1]+'“ gibt es nicht. Der Standard-Branch heißt „'+m.split('|')[2]+'“. Lass das Feld Branch leer.':/^40[13]/.test(m)?'Token ungültig oder ohne Schreibrecht.':/^404/.test(m)?'Repository nicht gefunden. Prüfe name/repo und ob der Token für dieses Repository erstellt wurde.':/^409/.test(m)?'Das Repository ist noch leer. Lade zuerst index.html hoch.':'Veröffentlichen fehlgeschlagen: '+m.slice(0,60));toast(t);STATUS=t;stat()}
+ PUBBING=0;
+}
+function dropDraft(){if(!confirm('Entwurf verwerfen? Alle Änderungen seit der letzten Veröffentlichung gehen verloren.'))return;idb('del').then(()=>location.reload())}
+async function initStatic(){
+ ADMIN=location.hash==='#admin';addEventListener('hashchange',()=>location.reload());
+ let d=null;
+ if(ADMIN){try{d=await idb('get');if(d&&d.pub&&Date.now()-d.pub>6e5)d=null}catch(e){}}
+ if(!d){try{const r=await fetch('data.json',{cache:'no-cache'});if(r.ok)d=await r.json()}catch(e){}}
+ if(!d){LOAD=0;NOACC=1;ref();return}
+ S.cfg=nC(d.cfg||{});S.vehicles=(d.vehicles||[]).map(v=>nV(v.id,v)).sort(byName);S.items=(d.items||[]).map(i=>nI(i.id,i)).sort(byName);
+ if(ADMIN){DB=fakeDB;AS=fakeAS}
+ LOAD=0;ref();
+}
+let V={tab:'search',q:'',sel:null,ok:false,pl:null,step:0},D=null,DV=null;
+const wr=async f=>{try{await f()}catch(e){toast('Speichern nicht möglich'+(e&&e.code==='quota_exceeded'?': Speicher voll':': keine Berechtigung'))}};
+function save(){clearTimeout(save.t);save.t=setTimeout(()=>wr(()=>DB.doc('cfg/main').set(S.cfg)),600)}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',7000)}
+function readImg(f,max=1400){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>r(b),'image/jpeg',.8)};im.src=fr.result};fr.readAsDataURL(f)})}
+function annotate(blob){return new Promise(res=>{
+ const url=URL.createObjectURL(blob),im=new Image();
+ im.onerror=()=>{URL.revokeObjectURL(url);res(blob)};
+ im.onload=()=>{
+  const W=im.naturalWidth,H=im.naturalHeight,shapes=[],ov=document.createElement('div');
+  let tool='arrow',col='#ff2d2d',cur=null;
+  ov.id='ann';
+  ov.innerHTML='<p class="annh">Zum Markieren auf das Foto tippen und ziehen.</p><div class="annbar"><button data-t="arrow" class="on">Pfeil</button><button data-t="circle">Kreis</button><button data-c="#ff2d2d" class="sw on" style="background:#ff2d2d" aria-label="Rot"></button><button data-c="#ffd400" class="sw" style="background:#ffd400" aria-label="Gelb"></button><button data-c="#1e90ff" class="sw" style="background:#1e90ff" aria-label="Blau"></button></div><canvas></canvas><div class="annbar"><button id="annu">Rückgängig</button><button id="annx">Abbrechen</button><button id="anno" class="pri">Fertig</button></div>';
+  document.body.appendChild(ov);
+  const cv=ov.querySelector('canvas'),g=cv.getContext('2d'),lw=Math.max(4,Math.round(Math.max(W,H)/140));
+  cv.width=W;cv.height=H;
+  const close=v=>{ov.remove();URL.revokeObjectURL(url);res(v)};
+  const draw=()=>{g.drawImage(im,0,0,W,H);[...shapes,cur].filter(Boolean).forEach(s=>{
+   g.save();g.strokeStyle=g.fillStyle=s.c;g.lineWidth=lw;g.lineCap='round';g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=lw;g.beginPath();
+   if(s.t==='circle'){g.arc(s.x1,s.y1,Math.hypot(s.x2-s.x1,s.y2-s.y1),0,7);g.stroke()}
+   else{const a=Math.atan2(s.y2-s.y1,s.x2-s.x1),h=lw*4.5;g.moveTo(s.x1,s.y1);g.lineTo(s.x2,s.y2);g.stroke();g.beginPath();g.moveTo(s.x2,s.y2);g.lineTo(s.x2-h*Math.cos(a-.45),s.y2-h*Math.sin(a-.45));g.lineTo(s.x2-h*Math.cos(a+.45),s.y2-h*Math.sin(a+.45));g.closePath();g.fill()}
+   g.restore()})};
+  const pt=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}};
+  cv.onpointerdown=e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);const p=pt(e);cur={t:tool,c:col,x1:p.x,y1:p.y,x2:p.x,y2:p.y};draw()};
+  cv.onpointermove=e=>{if(!cur)return;const p=pt(e);cur.x2=p.x;cur.y2=p.y;draw()};
+  cv.onpointerup=e=>{if(!cur)return;const p=pt(e);cur.x2=p.x;cur.y2=p.y;if(Math.hypot(cur.x2-cur.x1,cur.y2-cur.y1)>lw*2)shapes.push(cur);cur=null;draw()};
+  cv.onpointercancel=()=>{cur=null;draw()};
+  ov.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+   if(b.dataset.t){tool=b.dataset.t;ov.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b))}
+   else if(b.dataset.c){col=b.dataset.c;ov.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b))}
+   else if(b.id==='annu'){shapes.pop();draw()}
+   else if(b.id==='annx')close(null);
+   else if(b.id==='anno'){if(!shapes.length)close(blob);else cv.toBlob(r=>close(r),'image/jpeg',.88)}};
+  draw();
+ };
+ im.src=url})}
+function pick(cb){if(!AS){toast('Bilder hochladen kann nur ein Admin.');return}const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=async()=>{if(i.files[0]){try{const b0=await readImg(i.files[0]),b=await annotate(b0);if(!b)return;toast('Bild wird hochgeladen …');const u=await AS.upload(b);cb(u.src||'/_blob/'+u.id);toast('Bild gespeichert')}catch(e){toast('Upload nicht möglich')}}};i.click()}
+const opts=(a,v)=>a.map(x=>`<option${x===v?' selected':''}>${x}</option>`).join('');
+const veh=id=>S.vehicles.find(v=>v.id===id)||{name:'?'};
+const sideOf=r=>{const m=/^G(\d+)$/.exec(r||'');return m?(m[1]%2?'Fahrerseite':'Beifahrerseite'):''};
+const loc=p=>{const a=[p.side,p.h&&p.h!=='–'?p.h:''].filter(Boolean),pos=a.length==2&&a[0]==='mitte'&&a[1]==='mitte'?'mittig':a.join(', '),l1=[p.room,sideOf(p.room)].filter(Boolean).join(' ');return `<span class="patch">${l1?`<b>${esc(l1)}</b>`:''}${pos?`<span>im Geräteraum ${esc(pos)}</span>`:''}</span>`};
+
+function render(){
+ const r=document.documentElement,c=S.cfg;
+ r.style.setProperty('--ac',c.accent);
+ applyTheme();$('#bar').innerHTML=STATIC&&ADMIN?'<div class="adm">Admin-Modus: Änderungen sind ein Entwurf, bis du veröffentlichst. <button class="pri" onclick="pubGH()">Veröffentlichen</button><div id="st" style="flex-basis:100%;font-weight:400"></div></div>':'';if(STATIC&&ADMIN){stat();liveCheck()}
+ $('#ttl').textContent=c.title;$('#sub').textContent=c.sub;
+ if(!ADMIN)V.tab='search';const T=ADMIN?[['search','Suchen'],['items','Gegenstände'],['vehicles','Fahrzeuge'],['cfg','Einstellungen']]:[];
+ $('#nav').innerHTML=T.map(t=>`<button class="${V.tab===t[0]?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('');
+ $('#app').innerHTML=({search:vSearch,items:vItems,vehicles:vVeh,cfg:vCfg})[V.tab]();
+ if(V.tab==='search')showList();
+}
+function go(t){V.tab=t;D=DV=null;render()}
+
+/* Suche */
+function vSearch(){return `<input id="q" class="big" type="search" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter')this.blur()" placeholder="Gegenstand suchen, z. B. Kettensäge" value="${esc(V.q)}" oninput="V.q=this.value;V.sel=null;V.ok=false;V.pl=null;showList()" autocomplete="off"><div id="out"></div>`}
+function showList(){
+ const o=$('#out');if(!o)return;
+ if(NOACC){o.innerHTML='<p class="mu">'+(STATIC?'Die Daten konnten nicht geladen werden. Bitte Seite neu laden.':'Die Daten sind nur nach Anmeldung bei Claude sichtbar. Bitte melde dich an und öffne den Link erneut.')+'</p>';return}
+ if(LOAD){o.innerHTML='<p class="mu">Daten werden geladen …</p>';return}
+ if(!S.items.length){o.innerHTML='<p class="mu">Noch keine Gegenstände eingetragen.'+(ADMIN?' Lege zuerst unter „Fahrzeuge“ und dann unter „Gegenstände“ los.':'')+'</p>';return}
+ const it=S.items.find(x=>x.id===V.sel);
+ if(!it){
+  const q=nz(V.q.trim());
+  
+  const r=S.items.map(x=>{let sc=0;[x.name,...x.syn].forEach(n=>{const m=nz(n);sc=Math.max(sc,m===q?3:m.startsWith(q)?2:m.includes(q)?1:0)});return{x,sc}}).filter(a=>a.sc).sort((a,b)=>b.sc-a.sc);
+  o.innerHTML=r.length?'<p class="mu">'+(q?r.length+' Treffer':'Alle Gegenstände ('+r.length+')')+'</p>'+r.map(a=>`<button class="card row" onclick="chooseItem('${a.x.id}')"><img src="${a.x.img||ph('Kein Bild')}" alt=""><div><b>${esc(a.x.name)}</b><small>${esc(a.x.syn.join(', '))}</small></div></button>`).join(''):'<p class="mu">Nichts gefunden. Unter „Gegenstände“ kannst du ein Synonym ergänzen.</p>';
+  return}
+ if(!V.ok){
+  o.innerHTML=`<p class="q">Ist das der richtige Gegenstand?</p><img class="hero" src="${it.img||ph('Kein Bild')}" alt="${esc(it.name)}"><h2 style="font-size:30px;margin-top:10px">${esc(it.name)}</h2><p class="mu">${esc(it.desc)}</p><div class="btns"><button class="pri" onclick="V.ok=true;showList()">Ja, richtig</button><button class="sec" onclick="V.sel=null;showList()">Nein, zurück zur Liste</button></div>`;return}
+ const p=V.pl!=null?it.pl[V.pl]:null;
+ if(!p){
+  o.innerHTML=`<h2 style="font-size:30px;margin:14px 0 4px">${esc(it.name)}</h2><p class="mu">Verlastet auf:</p>`+(it.pl.length?it.pl.map((p,i)=>`<button class="card" onclick="V.pl=${i};V.step=0;showList()"><span class="qty">${p.qty}×</span><h3 style="font-size:24px">${esc(veh(p.v).name)}</h3><div style="margin:4px 0">${loc(p)}</div>${p.txt?`<div>${esc(p.txt)}</div>`:''}<small>${p.steps.length||(veh(p.v).rooms||{})[p.room]?'Bildverlauf ansehen':'Kein Bildverlauf hinterlegt'}</small></button>`).join(''):'<p class="mu">Noch keinem Fahrzeug zugeordnet.</p>')+`<div class="btns"><button class="sec" onclick="V.ok=false;showList()">Zurück</button></div>`;return}
+ const v=veh(p.v),rp=v.rooms&&v.rooms[p.room]?{img:v.rooms[p.room],c:'Geräteraum '+p.room+(sideOf(p.room)?' ('+sideOf(p.room)+')':'')}:null,st0=[...(rp?[rp]:[]),...p.steps],st=st0.length?st0:[{img:v.img,c:p.txt||'Kein Bildverlauf hinterlegt'}],i=Math.min(V.step,st.length-1);
+ o.innerHTML=`<div class="viewer"><h2 style="font-size:28px;margin:14px 0 4px">${esc(it.name)} auf ${esc(v.name)}</h2><div>${loc(p)} ${p.qty}×</div><img src="${st[i].img||ph('Kein Bild')}" alt="" style="margin-top:10px"><p class="cap">${esc(st[i].c)}</p><small>Schritt ${i+1} von ${st.length}</small><div class="dots">${st.map((s,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><div class="btns"><button id="pv" class="sec" ${i?'':'disabled'} onclick="V.step=${i-1};showList()">Zurück</button><button id="nx" class="pri" ${i<st.length-1?'':'data-last="1"'} onclick="${i<st.length-1?`V.step=${i+1};showList()`:'newSearch()'}">Weiter</button></div><button class="sec" style="width:100%" onclick="V.pl=null;showList()">Zurück zu den Fahrzeugen</button></div>`;
+}
+function newSearch(){V.q='';V.sel=null;V.ok=false;V.pl=null;V.step=0;render();const q=$('#q');if(q)q.focus();window.scrollTo(0,0)}
+function chooseItem(id){V.sel=id;V.ok=false;V.pl=null;showList();window.scrollTo(0,0)}
+
+/* Gegenstände */
+function vItems(){
+ if(D)return fItem();
+ return `<button class="pri" onclick="newItem()">Neuer Gegenstand</button>`+S.items.map(i=>`<div class="card row"><img src="${i.img||ph('Kein Bild')}" alt=""><div><b>${esc(i.name)}</b><small>${i.pl.length} Fahrzeug(e)</small></div><button class="sec" onclick="editItem('${i.id}')">Bearbeiten</button></div>`).join('');
+}
+const newItem=()=>{D={id:uid(),name:'',syn:[],desc:'',img:'',pl:[],isNew:1};render()};
+const editItem=id=>{D=JSON.parse(JSON.stringify(S.items.find(i=>i.id===id)));render()};
+const P=v=>D.pl.find(x=>x.v===v);
+const vehOrder=()=>[...S.vehicles].sort((a,b)=>(!!P(b.id)-!!P(a.id))||byName(a,b));
+function fItem(){
+ return `<div class="card"><h2>${D.isNew?'Neuer Gegenstand':'Gegenstand bearbeiten'}</h2>
+<label>Name<input value="${esc(D.name)}" oninput="D.name=this.value"></label>
+<label>Synonyme, mit Komma getrennt<input value="${esc(D.syn.join(', '))}" placeholder="Kettensäge, Säge, Stihl" oninput="D.syn=this.value.split(',').map(s=>s.trim()).filter(Boolean)"></label>
+<label>Beschreibung<textarea oninput="D.desc=this.value">${esc(D.desc)}</textarea></label>
+<label>Großes Bild</label><img class="hero" style="max-height:220px" src="${D.img||ph('Kein Bild')}" alt=""><div class="btns"><button class="sec" onclick="pick(d=>{D.img=d;render()})">Bild wählen</button></div>
+<h3 style="font-size:24px">Auf welchen Fahrzeugen?</h3>`+
+ vehOrder().map((v,i,a)=>{const p=P(v.id),lab=i===0?(p?'Ausgewählt':'Fahrzeuge'):(!p&&P(a[i-1].id)?'Weitere Fahrzeuge':'');return (lab?`<p class="mu" style="margin:14px 0 0">${lab}</p>`:'')+`<div class="blk" id="vb-${v.id}"><label class="chk"><input type="checkbox" ${p?'checked':''} onchange="togV('${v.id}',this.checked)">${esc(v.name)}</label>`+(p?`<div class="g3"><label>Anzahl<input type="number" min="1" value="${p.qty}" oninput="P('${v.id}').qty=+this.value||1"></label><label>Seite im Raum<select onchange="P('${v.id}').side=this.value">${opts(SIDES,p.side)}</select></label><label>Höhe im Raum<select onchange="P('${v.id}').h=this.value">${opts(HS,p.h)}</select></label></div>
+<label>Geräteräume<select onchange="P('${v.id}').room=this.value==='–'?'':this.value">${opts(ROOMS,p.room||'–')}</select></label>
+<label>Hinweis<input value="${esc(p.txt)}" placeholder="z. B. Schublade 2, Fach links" oninput="P('${v.id}').txt=this.value"></label>
+<label>Bildverlauf</label>`+p.steps.map((s,i)=>`<div class="row" style="margin:6px 0"><img class="th" src="${s.img}" alt=""><div><input value="${esc(s.c)}" placeholder="Bildunterschrift" oninput="P('${v.id}').steps[${i}].c=this.value"></div><button class="dng" onclick="mvStep('${v.id}',${i},-1)">↑</button><button class="dng" onclick="rmStep('${v.id}',${i})">✕</button></div>`).join('')+
+`<div class="btns"><button class="sec" onclick="addStep('${v.id}')">Bild zum Bildverlauf</button><button class="sec" onclick="copyAll('${v.id}')">Angaben für alle Fahrzeuge übernehmen</button></div>`:'')+`</div>`}).join('')+
+`<div class="btns"><button class="pri" onclick="saveItem()">Speichern</button><button class="sec" onclick="D=null;render()">Abbrechen</button>${D.isNew?'':'<button class="dng" onclick="delItem()">Löschen</button>'}</div></div>`;
+}
+function togV(v,on){if(on&&!P(v))D.pl.push({v,qty:1,side:'rechts',h:'mitte',room:'',txt:'',steps:[]});if(!on)D.pl=D.pl.filter(x=>x.v!==v);render();if(on){const e=document.getElementById('vb-'+v);if(e)e.scrollIntoView({block:'center'})}}
+function addStep(v){pick(d=>{P(v).steps.push({img:d,c:''});render()})}
+function rmStep(v,i){P(v).steps.splice(i,1);render()}
+function mvStep(v,i,d){const a=P(v).steps,j=i+d;if(j<0)return;[a[i],a[j]]=[a[j],a[i]];render()}
+function copyAll(v){const s=P(v);S.vehicles.forEach(x=>{if(!P(x.id))D.pl.push({v:x.id,qty:s.qty,side:s.side,h:s.h,room:s.room||'',txt:s.txt,steps:[]})});render();toast('Auf alle Fahrzeuge übernommen. Den Bildverlauf bitte je Fahrzeug ergänzen.')}
+function saveItem(){
+ if(!D.name.trim()){toast('Bitte einen Namen eingeben.');return}
+ const o=JSON.parse(JSON.stringify(D));delete o.isNew;
+ const i=S.items.findIndex(x=>x.id===o.id);if(i<0)S.items.push(o);else S.items[i]=o;
+ wr(()=>DB.doc('items/'+o.id).set(o));D=null;V.sel=null;render();toast('Gespeichert')}
+function delItem(){if(!confirm('Gegenstand wirklich löschen?'))return;const id=D.id;S.items=S.items.filter(x=>x.id!==id);wr(()=>DB.doc('items/'+id).delete());D=null;V.sel=null;render()}
+
+/* Fahrzeuge */
+function vVeh(){
+ if(DV)return `<div class="card"><h2>Fahrzeug</h2><label>Name<input value="${esc(DV.name)}" placeholder="z. B. HLF 20" oninput="DV.name=this.value"></label><label>Funkrufname oder Hinweis<input value="${esc(DV.info)}" oninput="DV.info=this.value"></label><label>Übersichtsbild</label><img class="hero" style="max-height:200px" src="${DV.img||ph('Kein Bild')}" alt=""><div class="btns"><button class="sec" onclick="pick(d=>{DV.img=d;render()})">Bild wählen</button></div>${roomPics()}<div class="btns"><button class="pri" onclick="saveVeh()">Speichern</button><button class="sec" onclick="DV=null;render()">Abbrechen</button>${DV.isNew?'':'<button class="dng" onclick="delVeh()">Löschen</button>'}</div></div>`;
+ return `<button class="pri" onclick="DV={id:uid(),name:'',info:'',img:'',rooms:{},isNew:1};render()">Neues Fahrzeug</button>`+S.vehicles.map(v=>`<div class="card row"><img src="${v.img||ph('Kein Bild')}" alt=""><div><b>${esc(v.name)}</b><small>${esc(v.info)}</small></div><button class="sec" onclick="DV=JSON.parse(JSON.stringify(S.vehicles.find(x=>x.id==='${v.id}')));render()">Bearbeiten</button></div>`).join('');
+}
+function roomPics(){const r=DV.rooms||{};return '<h3 style="font-size:22px;margin-top:14px">Fotos der Geräteräume</h3><p class="mu">Ein Foto je Geräteraum. Es erscheint als erstes Bild im Bildverlauf.</p>'+ROOMS.slice(1).map(k=>`<div class="row" style="margin:8px 0"><img class="th" src="${r[k]||ph(k)}" alt=""><div><b>${k}</b><small>${sideOf(k)}</small></div><button class="sec" onclick="pick(d=>{DV.rooms=DV.rooms||{};DV.rooms['${k}']=d;render()})">${r[k]?'Ersetzen':'Foto'}</button>${r[k]?`<button class="dng" onclick="delete DV.rooms['${k}'];render()">✕</button>`:''}</div>`).join('')}
+function saveVeh(){if(!DV.name.trim()){toast('Bitte einen Namen eingeben.');return}const o={...DV};delete o.isNew;const i=S.vehicles.findIndex(x=>x.id===o.id);if(i<0)S.vehicles.push(o);else S.vehicles[i]=o;wr(()=>DB.doc('vehicles/'+o.id).set(o));DV=null;render()}
+function delVeh(){if(!confirm('Fahrzeug samt Zuordnungen löschen?'))return;const id=DV.id,ch=S.items.filter(i=>i.pl.some(p=>p.v===id));S.vehicles=S.vehicles.filter(v=>v.id!==id);ch.forEach(i=>i.pl=i.pl.filter(p=>p.v!==id));wr(async()=>{await DB.doc('vehicles/'+id).delete();for(const i of ch)await DB.doc('items/'+i.id).set(i)});DV=null;V.sel=null;render()}
+
+/* Einstellungen */
+function vCfg(){const c=S.cfg;return `<div class="card"><h2>Design</h2><label>Titel<input value="${esc(c.title)}" oninput="S.cfg.title=this.value;save();$('#ttl').textContent=this.value"></label><label>Untertitel<input value="${esc(c.sub)}" oninput="S.cfg.sub=this.value;save();$('#sub').textContent=this.value"></label><label>Hauptfarbe<input type="color" value="${c.accent}" oninput="S.cfg.accent=this.value;save();document.documentElement.style.setProperty('--ac',this.value)"></label><label>Standard-Darstellung<select onchange="S.cfg.theme=this.value;save();render()"><option value="auto"${c.theme==='auto'?' selected':''}>Automatisch</option><option value="light"${c.theme==='light'?' selected':''}>Hell</option><option value="dark"${c.theme==='dark'?' selected':''}>Dunkel</option></select></label></div>
+${STATIC?ghCard():'<p class="mu">Änderungen gelten sofort für alle, die die Seite öffnen.</p>'}`}
+function ref(){if(D||DV)return;const q=$('#q'),f=q&&document.activeElement===q;render();if(f){const n=$('#q');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}}}
+render();
+(async()=>{
+ const T=setTimeout(()=>{if(LOAD){LOAD=0;if(!DB)NOACC=1;ref()}},10000);
+ const fail=()=>{clearTimeout(T);LOAD=0;NOACC=1;ref()};
+ try{
+  if(STATIC)return initStatic();
+  const [db,us,as]=await Promise.all([claude.use('db'),claude.use('user'),claude.use('assets')]);
+  if(!db)return fail();
+  DB=db;AS=as;ADMIN=!!(us&&await us.canEdit());
+  let n=0;const ok=()=>{if(++n>=3){LOAD=0;clearTimeout(T)}ref()};
+  db.collection('items').onSnapshot(q=>{S.items=q.docs.map(d=>nI(d.id,d.data()||{})).sort(byName);ok()},fail);
+  db.collection('vehicles').onSnapshot(q=>{S.vehicles=q.docs.map(d=>nV(d.id,d.data()||{})).sort(byName);ok()},fail);
+  db.doc('cfg/main').onSnapshot(d=>{if(d.exists)S.cfg=nC(d.data()||{});ok()},fail);
+ }catch(e){fail()}
+})();
+</script>
+</body>
+</html>
