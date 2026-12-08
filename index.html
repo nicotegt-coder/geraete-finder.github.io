@@ -81,7 +81,7 @@ button,select{touch-action:manipulation}
 <div id="toast" role="status"></div>
 <button id="tg" type="button" onclick="toggleTheme()"></button>
 <script>
-const K='fw-finder-v1',SIDES=['links','mitte','rechts'],HS=['oben','mitte','unten','–'],ROOMS=['–','G1','G2','G3','G4','G5','G6','G7','G8','GR'];
+const K='fw-finder-v1',SIDES=['links','mitte','rechts'],HS=['oben','mitte','unten','–'],ALLROOMS=['G1','G2','G3','G4','G5','G6','G7','G8','GR','Mannschaftsraum','Fahrerraum','Heckklappe'],PRESET={g:['G1','G2','G3','G4','G5','G6','G7','G8','GR','Mannschaftsraum','Fahrerraum'],k:['Mannschaftsraum','Fahrerraum','Heckklappe']};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const nz=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').replace(/ae|oe|ue/g,m=>m[0]);
@@ -93,7 +93,7 @@ const demo=()=>({cfg:{title:'Geräte-Finder',sub:'Wo ist was verlastet?',accent:
 const STATIC=!(window.claude&&claude.use);
 const SAN=t=>String(t==null?'':t).replace(/[^\w.~:@+-]/g,''),okImg=u=>/^\/_blob\/[0-9a-f]{32}$/.test(u||'')||(STATIC&&/^(images\/[\w.-]+|data:image\/jpeg;base64,[A-Za-z0-9+\/=]+)$/.test(u||''))?u:'';
 const nI=(id,o)=>({id:SAN(id),name:String(o.name||''),syn:Array.isArray(o.syn)?o.syn.map(String):[],desc:String(o.desc||''),img:okImg(o.img),pl:(Array.isArray(o.pl)?o.pl:[]).map(p=>({v:SAN(p.v),qty:+p.qty||1,side:String(p.side||''),h:String(p.h||''),room:String(p.room||''),txt:String(p.txt||''),steps:(Array.isArray(p.steps)?p.steps:[]).map(t=>({img:okImg(t.img),c:String(t.c||'')}))}))});
-const nV=(id,o)=>({id:SAN(id),name:String(o.name||''),info:String(o.info||''),img:okImg(o.img),rooms:Object.fromEntries(Object.entries(o.rooms&&typeof o.rooms==='object'?o.rooms:{}).filter(([k])=>/^(G[1-8]|GR)$/.test(k)).map(([k,u])=>[k,okImg(u)]).filter(([k,u])=>u))});
+const nV=(id,o)=>({id:SAN(id),name:String(o.name||''),info:String(o.info||''),img:okImg(o.img),rooms:Object.fromEntries(Object.entries(o.rooms&&typeof o.rooms==='object'?o.rooms:{}).filter(([k])=>ALLROOMS.includes(k)).map(([k,u])=>[k,okImg(u)]).filter(([k,u])=>u)),avail:Array.isArray(o.avail)?ALLROOMS.filter(k=>o.avail.includes(k)):ALLROOMS.slice(0,9)});
 const nC=o=>({title:String(o.title||'Geräte-Finder'),sub:o.sub==null?'Wo ist was verlastet?':String(o.sub),accent:/^#[0-9a-f]{6}$/i.test(o.accent)?o.accent:'#c8102e',theme:['light','dark'].includes(o.theme)?o.theme:'auto'});
 const byName=(a,b)=>a.name.localeCompare(b.name,'de');
 let S={cfg:nC({}),vehicles:[],items:[]},DB=null,AS=null,ADMIN=false,LOAD=1,NOACC=0;
@@ -195,7 +195,8 @@ function pick(cb){if(!AS){toast('Bilder hochladen kann nur ein Admin.');return}c
 const opts=(a,v)=>a.map(x=>`<option${x===v?' selected':''}>${x}</option>`).join('');
 const veh=id=>S.vehicles.find(v=>v.id===id)||{name:'?'};
 const sideOf=r=>{const m=/^G(\d+)$/.exec(r||'');return m?(m[1]%2?'Fahrerseite':'Beifahrerseite'):''};
-const loc=p=>{const a=[p.side,p.h&&p.h!=='–'?p.h:''].filter(Boolean),pos=a.length==2&&a[0]==='mitte'&&a[1]==='mitte'?'mittig':a.join(', '),l1=[p.room,sideOf(p.room)].filter(Boolean).join(' ');return `<span class="patch">${l1?`<b>${esc(l1)}</b>`:''}${pos?`<span>im Geräteraum ${esc(pos)}</span>`:''}</span>`};
+const inWord=r=>r==='Mannschaftsraum'?'im Mannschaftsraum':r==='Fahrerraum'?'im Fahrerraum':r==='Heckklappe'?'an der Heckklappe':'im Geräteraum';
+const loc=p=>{const a=[p.side,p.h&&p.h!=='–'?p.h:''].filter(Boolean),pos=a.length==2&&a[0]==='mitte'&&a[1]==='mitte'?'mittig':a.join(', '),l1=[p.room,sideOf(p.room)].filter(Boolean).join(' ');return `<span class="patch">${l1?`<b>${esc(l1)}</b>`:''}${pos?`<span>${inWord(p.room)} ${esc(pos)}</span>`:''}</span>`};
 
 function render(){
  const r=document.documentElement,c=S.cfg;
@@ -228,7 +229,7 @@ function showList(){
  const p=V.pl!=null?it.pl[V.pl]:null;
  if(!p){
   o.innerHTML=`<h2 style="font-size:30px;margin:14px 0 4px">${esc(it.name)}</h2><p class="mu">Verlastet auf:</p>`+(it.pl.length?it.pl.map((p,i)=>`<button class="card" onclick="V.pl=${i};V.step=0;showList()"><span class="qty">${p.qty}×</span><h3 style="font-size:24px">${esc(veh(p.v).name)}</h3><div style="margin:4px 0">${loc(p)}</div>${p.txt?`<div>${esc(p.txt)}</div>`:''}<small>${p.steps.length||(veh(p.v).rooms||{})[p.room]?'Bildverlauf ansehen':'Kein Bildverlauf hinterlegt'}</small></button>`).join(''):'<p class="mu">Noch keinem Fahrzeug zugeordnet.</p>')+`<div class="btns"><button class="sec" onclick="V.ok=false;showList()">Zurück</button></div>`;return}
- const v=veh(p.v),rp=v.rooms&&v.rooms[p.room]?{img:v.rooms[p.room],c:'Geräteraum '+p.room+(sideOf(p.room)?' ('+sideOf(p.room)+')':'')}:null,st0=[...(rp?[rp]:[]),...p.steps],st=st0.length?st0:[{img:v.img,c:p.txt||'Kein Bildverlauf hinterlegt'}],i=Math.min(V.step,st.length-1);
+ const v=veh(p.v),rp=v.rooms&&v.rooms[p.room]?{img:v.rooms[p.room],c:(/^G/.test(p.room)?'Geräteraum ':'')+p.room+(sideOf(p.room)?' ('+sideOf(p.room)+')':'')}:null,st0=[...(rp?[rp]:[]),...p.steps],st=st0.length?st0:[{img:v.img,c:p.txt||'Kein Bildverlauf hinterlegt'}],i=Math.min(V.step,st.length-1);
  o.innerHTML=`<div class="viewer"><h2 style="font-size:28px;margin:14px 0 4px">${esc(it.name)} auf ${esc(v.name)}</h2><div>${loc(p)} ${p.qty}×</div><img src="${st[i].img||ph('Kein Bild')}" alt="" style="margin-top:10px"><p class="cap">${esc(st[i].c)}</p><small>Schritt ${i+1} von ${st.length}</small><div class="dots">${st.map((s,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><div class="btns"><button id="pv" class="sec" ${i?'':'disabled'} onclick="V.step=${i-1};showList()">Zurück</button><button id="nx" class="pri" ${i<st.length-1?'':'data-last="1"'} onclick="${i<st.length-1?`V.step=${i+1};showList()`:'newSearch()'}">Weiter</button></div><button class="sec" style="width:100%" onclick="V.pl=null;showList()">Zurück zu den Fahrzeugen</button></div>`;
 }
 function newSearch(){V.q='';V.sel=null;V.ok=false;V.pl=null;V.step=0;render();const q=$('#q');if(q)q.focus();window.scrollTo(0,0)}
@@ -242,6 +243,7 @@ function vItems(){
 const newItem=()=>{D={id:uid(),name:'',syn:[],desc:'',img:'',pl:[],isNew:1};render()};
 const editItem=id=>{D=JSON.parse(JSON.stringify(S.items.find(i=>i.id===id)));render()};
 const P=v=>D.pl.find(x=>x.v===v);
+const roomOpts=(v,p)=>{const a=v.avail||[];return['–',...(p.room&&!a.includes(p.room)?[...a,p.room]:a)]};
 const vehOrder=()=>[...S.vehicles].sort((a,b)=>(!!P(b.id)-!!P(a.id))||byName(a,b));
 function fItem(){
  return `<div class="card"><h2>${D.isNew?'Neuer Gegenstand':'Gegenstand bearbeiten'}</h2>
@@ -251,7 +253,7 @@ function fItem(){
 <label>Großes Bild</label><img class="hero" style="max-height:220px" src="${D.img||ph('Kein Bild')}" alt=""><div class="btns"><button class="sec" onclick="pick(d=>{D.img=d;render()})">Bild wählen</button></div>
 <h3 style="font-size:24px">Auf welchen Fahrzeugen?</h3>`+
  vehOrder().map((v,i,a)=>{const p=P(v.id),lab=i===0?(p?'Ausgewählt':'Fahrzeuge'):(!p&&P(a[i-1].id)?'Weitere Fahrzeuge':'');return (lab?`<p class="mu" style="margin:14px 0 0">${lab}</p>`:'')+`<div class="blk" id="vb-${v.id}"><label class="chk"><input type="checkbox" ${p?'checked':''} onchange="togV('${v.id}',this.checked)">${esc(v.name)}</label>`+(p?`<div class="g3"><label>Anzahl<input type="number" min="1" value="${p.qty}" oninput="P('${v.id}').qty=+this.value||1"></label><label>Seite im Raum<select onchange="P('${v.id}').side=this.value">${opts(SIDES,p.side)}</select></label><label>Höhe im Raum<select onchange="P('${v.id}').h=this.value">${opts(HS,p.h)}</select></label></div>
-<label>Geräteräume<select onchange="P('${v.id}').room=this.value==='–'?'':this.value">${opts(ROOMS,p.room||'–')}</select></label>
+<label>Geräteräume<select onchange="P('${v.id}').room=this.value==='–'?'':this.value">${opts(roomOpts(v,p),p.room||'–')}</select></label>
 <label>Hinweis<input value="${esc(p.txt)}" placeholder="z. B. Schublade 2, Fach links" oninput="P('${v.id}').txt=this.value"></label>
 <label>Bildverlauf</label>`+p.steps.map((s,i)=>`<div class="row" style="margin:6px 0"><img class="th" src="${s.img}" alt=""><div><input value="${esc(s.c)}" placeholder="Bildunterschrift" oninput="P('${v.id}').steps[${i}].c=this.value"></div><button class="dng" onclick="mvStep('${v.id}',${i},-1)">↑</button><button class="dng" onclick="rmStep('${v.id}',${i})">✕</button></div>`).join('')+
 `<div class="btns"><button class="sec" onclick="addStep('${v.id}')">Bild zum Bildverlauf</button><button class="sec" onclick="copyAll('${v.id}')">Angaben für alle Fahrzeuge übernehmen</button></div>`:'')+`</div>`}).join('')+
@@ -271,10 +273,13 @@ function delItem(){if(!confirm('Gegenstand wirklich löschen?'))return;const id=
 
 /* Fahrzeuge */
 function vVeh(){
- if(DV)return `<div class="card"><h2>Fahrzeug</h2><label>Name<input value="${esc(DV.name)}" placeholder="z. B. HLF 20" oninput="DV.name=this.value"></label><label>Funkrufname oder Hinweis<input value="${esc(DV.info)}" oninput="DV.info=this.value"></label><label>Übersichtsbild</label><img class="hero" style="max-height:200px" src="${DV.img||ph('Kein Bild')}" alt=""><div class="btns"><button class="sec" onclick="pick(d=>{DV.img=d;render()})">Bild wählen</button></div>${roomPics()}<div class="btns"><button class="pri" onclick="saveVeh()">Speichern</button><button class="sec" onclick="DV=null;render()">Abbrechen</button>${DV.isNew?'':'<button class="dng" onclick="delVeh()">Löschen</button>'}</div></div>`;
- return `<button class="pri" onclick="DV={id:uid(),name:'',info:'',img:'',rooms:{},isNew:1};render()">Neues Fahrzeug</button>`+S.vehicles.map(v=>`<div class="card row"><img src="${v.img||ph('Kein Bild')}" alt=""><div><b>${esc(v.name)}</b><small>${esc(v.info)}</small></div><button class="sec" onclick="DV=JSON.parse(JSON.stringify(S.vehicles.find(x=>x.id==='${v.id}')));render()">Bearbeiten</button></div>`).join('');
+ if(DV)return `<div class="card"><h2>Fahrzeug</h2><label>Name<input value="${esc(DV.name)}" placeholder="z. B. HLF 20" oninput="DV.name=this.value"></label><label>Funkrufname oder Hinweis<input value="${esc(DV.info)}" oninput="DV.info=this.value"></label><label>Übersichtsbild</label><img class="hero" style="max-height:200px" src="${DV.img||ph('Kein Bild')}" alt=""><div class="btns"><button class="sec" onclick="pick(d=>{DV.img=d;render()})">Bild wählen</button></div>${roomSet()}${roomPics()}<div class="btns"><button class="pri" onclick="saveVeh()">Speichern</button><button class="sec" onclick="DV=null;render()">Abbrechen</button>${DV.isNew?'':'<button class="dng" onclick="delVeh()">Löschen</button>'}</div></div>`;
+ return `<button class="pri" onclick="DV={id:uid(),name:'',info:'',img:'',rooms:{},avail:PRESET.g.slice(),isNew:1};render()">Neues Fahrzeug</button>`+S.vehicles.map(v=>`<div class="card row"><img src="${v.img||ph('Kein Bild')}" alt=""><div><b>${esc(v.name)}</b><small>${esc(v.info)}</small></div><button class="sec" onclick="DV=JSON.parse(JSON.stringify(S.vehicles.find(x=>x.id==='${v.id}')));render()">Bearbeiten</button></div>`).join('');
 }
-function roomPics(){const r=DV.rooms||{};return '<h3 style="font-size:22px;margin-top:14px">Fotos der Geräteräume</h3><p class="mu">Ein Foto je Geräteraum. Es erscheint als erstes Bild im Bildverlauf.</p>'+ROOMS.slice(1).map(k=>`<div class="row" style="margin:8px 0"><img class="th" src="${r[k]||ph(k)}" alt=""><div><b>${k}</b><small>${sideOf(k)}</small></div><button class="sec" onclick="pick(d=>{DV.rooms=DV.rooms||{};DV.rooms['${k}']=d;render()})">${r[k]?'Ersetzen':'Foto'}</button>${r[k]?`<button class="dng" onclick="delete DV.rooms['${k}'];render()">✕</button>`:''}</div>`).join('')}
+function roomSet(){const a=DV.avail||[];return '<h3 style="font-size:22px;margin-top:14px">Räume dieses Fahrzeugs</h3><p class="mu">Setze Haken bei den Räumen, die es gibt.</p><div class="btns"><button class="sec" onclick="avPre(\'g\')">Großfahrzeug</button><button class="sec" onclick="avPre(\'k\')">Kleinfahrzeug</button></div><div class="g3">'+ALLROOMS.map(k=>`<label class="chk" style="font-size:16px"><input type="checkbox" ${a.includes(k)?'checked':''} onchange="avTog('${k}',this.checked)">${k}</label>`).join('')+'</div>'}
+function avPre(t){DV.avail=ALLROOMS.filter(r=>PRESET[t].includes(r));render()}
+function avTog(k,on){const s=new Set(DV.avail||[]);on?s.add(k):s.delete(k);DV.avail=ALLROOMS.filter(r=>s.has(r));render()}
+function roomPics(){const r=DV.rooms||{};return '<h3 style="font-size:22px;margin-top:14px">Fotos der Geräteräume</h3><p class="mu">Ein Foto je Geräteraum. Es erscheint als erstes Bild im Bildverlauf.</p>'+(DV.avail||[]).map(k=>`<div class="row" style="margin:8px 0"><img class="th" src="${r[k]||ph(k)}" alt=""><div><b>${k}</b><small>${sideOf(k)}</small></div><button class="sec" onclick="pick(d=>{DV.rooms=DV.rooms||{};DV.rooms['${k}']=d;render()})">${r[k]?'Ersetzen':'Foto'}</button>${r[k]?`<button class="dng" onclick="delete DV.rooms['${k}'];render()">✕</button>`:''}</div>`).join('')}
 function saveVeh(){if(!DV.name.trim()){toast('Bitte einen Namen eingeben.');return}const o={...DV};delete o.isNew;const i=S.vehicles.findIndex(x=>x.id===o.id);if(i<0)S.vehicles.push(o);else S.vehicles[i]=o;wr(()=>DB.doc('vehicles/'+o.id).set(o));DV=null;render()}
 function delVeh(){if(!confirm('Fahrzeug samt Zuordnungen löschen?'))return;const id=DV.id,ch=S.items.filter(i=>i.pl.some(p=>p.v===id));S.vehicles=S.vehicles.filter(v=>v.id!==id);ch.forEach(i=>i.pl=i.pl.filter(p=>p.v!==id));wr(async()=>{await DB.doc('vehicles/'+id).delete();for(const i of ch)await DB.doc('items/'+i.id).set(i)});DV=null;V.sel=null;render()}
 
