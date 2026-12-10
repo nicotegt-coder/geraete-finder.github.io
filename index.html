@@ -5,75 +5,105 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#c8102e">
 <title>Feuerwehr Geräte-Finder</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap">
 <style>
-:root{--bg:#f3f1ee;--card:#fff;--tx:#1c1c1e;--mu:#68686f;--bd:#dedad5;--hi:#f2d200;--ac:#c8102e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151517;--card:#1f1f23;--tx:#f1f1f3;--mu:#9b9ba4;--bd:#35353b;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#151517;--card:#1f1f23;--tx:#f1f1f3;--mu:#9b9ba4;--bd:#35353b;color-scheme:dark}
-*{box-sizing:border-box}
+:root{--bg:#f3f4f7;--card:#fff;--tx:#14161b;--mu:#667085;--bd:#e6e8ee;--hi:#ffd84d;--ac:#d4132b;--soft:#eceef3;--acs:#fdeaec;--sh:0 1px 2px rgba(16,24,40,.05),0 6px 20px rgba(16,24,40,.06);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0e11;--card:#16181d;--tx:#eceef3;--mu:#98a0ae;--bd:#262a33;--soft:#232730;--acs:#33191d;--sh:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d0e11;--card:#16181d;--tx:#eceef3;--mu:#98a0ae;--bd:#262a33;--soft:#232730;--acs:#33191d;--sh:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}
+@supports (color:color-mix(in srgb,red,blue)){:root{--acs:color-mix(in srgb,var(--ac) 11%,var(--card))}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
-body{background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;margin:0;letter-spacing:.01em}
-header{background:var(--ac);color:#fff;padding:14px 16px 0;border-bottom:5px solid var(--hi)}
-header h1{font-size:30px;line-height:1.1}
-header p{margin:2px 0 10px;opacity:.9;font-size:14px}
-nav{display:flex;gap:2px;overflow-x:auto}
-nav button{background:transparent;color:#fff;border:0;padding:9px 14px;font:inherit;font-weight:600;border-radius:8px 8px 0 0;cursor:pointer;white-space:nowrap}
-nav button.on{background:var(--bg);color:var(--tx)}
-main{max-width:760px;margin:0 auto;padding:16px 16px 88px}
-button{font:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--hi);outline-offset:1px}
-.big{width:100%;font-size:22px;padding:16px;border:2px solid var(--tx);border-radius:10px;background:var(--card);color:var(--tx)}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;margin:10px 0;width:100%;text-align:left;color:inherit}
-.row{display:flex;gap:12px;align-items:center}
-.row>div{flex:1;min-width:0}
-.row img{width:72px;height:56px;object-fit:cover;border-radius:6px;background:var(--bd)}
-.row small,.mu{color:var(--mu)}
+body{background:var(--bg);color:var(--tx);font:16px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:700;margin:0;letter-spacing:-.02em;line-height:1.15}
 small{display:block}
-.hero{width:100%;max-height:60vh;object-fit:contain;background:var(--card);border:1px solid var(--bd);border-radius:10px}
-.pri,.sec,.dng{min-height:48px;border-radius:8px;padding:11px 16px;border:2px solid var(--ac);font-weight:600}
-.pri{background:var(--ac);color:#fff}
-.sec{background:transparent;color:var(--tx);border-color:var(--bd)}
-.dng{background:transparent;color:var(--ac)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);padding:14px 16px 8px;border-bottom:1px solid var(--bd)}
+@supports (backdrop-filter:blur(8px)){header{background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:saturate(1.5) blur(16px);backdrop-filter:saturate(1.5) blur(16px)}}
+header>*{max-width:720px;margin-left:auto;margin-right:auto}
+header h1{font-size:24px;display:flex;align-items:center;gap:10px}
+header h1::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--ac);transform:rotate(45deg);flex:none}
+header p{margin:2px 0 0;color:var(--mu);font-size:14px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;background:transparent;color:var(--mu);border:0;padding:9px 15px;font:inherit;font-weight:600;font-size:14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--tx);color:var(--bg)}
+main{max-width:720px;margin:0 auto;padding:16px 16px 96px}
+#bar{max-width:720px;margin:0 auto;padding:12px 16px 0}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--ac) 45%,transparent);outline-offset:2px}
+.sbox{position:relative}
+.sbox svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:22px;height:22px;stroke:var(--mu);fill:none;stroke-width:2;stroke-linecap:round;pointer-events:none}
+.big{width:100%;height:56px;font-size:17px;padding:0 16px 0 48px;border:1px solid var(--bd);border-radius:18px;background:var(--card);color:var(--tx);box-shadow:var(--sh)}
+.big:focus{border-color:var(--ac);outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 18%,transparent),var(--sh)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.pill{flex:none;min-height:40px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 14px;border-radius:999px;font-weight:600;font-size:14px}
+.pill span{color:var(--mu);font-weight:500;margin-left:4px}
+.pill.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.pill.on span{color:#ffffffcc}
+.sech{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:22px 4px 4px;font-weight:700}
+.sech span{font-weight:500;margin-left:6px}
+.card{display:block;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;margin:10px 0;width:100%;text-align:left;color:inherit;box-shadow:var(--sh)}
+button.card{transition:transform .12s ease,box-shadow .12s ease;font:inherit}
+button.card:active{transform:scale(.985)}
+@media (hover:hover){button.card:hover{box-shadow:0 2px 4px rgba(16,24,40,.06),0 10px 28px rgba(16,24,40,.12)}}
+.row{display:flex!important;gap:14px;align-items:center}
+.row>div{flex:1;min-width:0}
+.row img{width:64px;height:64px;object-fit:cover;border-radius:12px;background:var(--soft);flex:none}
+.row b{font-weight:600}
+.row small,.mu{color:var(--mu)}
+.chev{width:18px;height:18px;stroke:var(--mu);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hero{width:100%;max-height:60vh;object-fit:contain;background:var(--card);border:1px solid var(--bd);border-radius:20px;box-shadow:var(--sh)}
+.pri,.sec,.dng{min-height:48px;border-radius:14px;padding:11px 18px;border:0;font-weight:600}
+.pri{background:var(--ac);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--ac) 32%,transparent)}
+.sec{background:var(--soft);color:var(--tx)}
+.dng{background:var(--acs);color:var(--ac)}
+button:disabled{opacity:.45}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
 .btns>*{flex:1;min-width:140px}
-.q{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:26px;font-weight:700;margin-top:16px}
-.chip{display:inline-block;background:var(--hi);color:#1c1c1e;border-radius:6px;padding:2px 9px;font-weight:600;font-size:14px;margin-right:6px}
-.patch{display:inline-block;background:var(--hi);color:#1c1c1e;border-radius:6px;padding:6px 12px;font-weight:600;line-height:1.3}
-.patch b{display:block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:24px;line-height:1.15}
-.patch span{display:block;font-size:15px}
-.qty{float:right;color:var(--mu);font-weight:600}
-label{display:block;font-size:14px;color:var(--mu);margin:10px 0 0}
-input,select,textarea{display:block;width:100%;font:inherit;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);margin-top:3px}
-input[type=checkbox]{display:inline-block;width:auto;margin:0 8px 0 0}
-input[type=color]{height:42px;padding:2px}
-label.chk{color:var(--tx);font-weight:600;font-size:17px;margin:0}
-textarea{min-height:70px}
-.blk{border-left:5px solid var(--hi);padding:4px 0 8px 12px;margin:14px 0}
+.q{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:16px}
+.qty{float:right;background:var(--soft);color:var(--tx);padding:2px 11px;border-radius:999px;font-weight:700;font-size:14px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mu);margin:12px 0 0}
+input,select,textarea{display:block;width:100%;font:inherit;padding:11px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);margin-top:4px}
+input[type=checkbox]{display:inline-block;width:auto;margin:0 8px 0 0;accent-color:var(--ac)}
+input[type=color]{height:44px;padding:3px}
+label.chk{color:var(--tx);font-weight:600;font-size:16px;margin:0}
+textarea{min-height:76px}
+.blk{border:1px solid var(--bd);border-radius:16px;padding:6px 14px 10px;margin:12px 0;background:var(--card)}
 .g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
 .th{width:56px!important;height:44px!important}
-.viewer img{width:100%;max-height:62vh;max-height:62dvh;object-fit:contain;background:var(--card);border:1px solid var(--bd);border-radius:10px}
-.cap{font-size:19px;margin:10px 0 0;font-weight:600}
-.dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
-.dots i{width:10px;height:10px;border-radius:50%;background:var(--bd)}
-.dots i.on{background:var(--ac)}
-button,select{touch-action:manipulation}
-#tg{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;border:1px solid var(--bd);background:var(--card);font-size:22px;line-height:1;padding:0;box-shadow:0 2px 8px #0003;z-index:5}
-.adm{background:var(--hi);color:#1c1c1e;padding:8px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;font-weight:600}
-.adm .pri{min-height:36px;padding:6px 12px;background:#1c1c1e;border-color:#1c1c1e;color:#fff}
-@media(max-width:480px){header h1{font-size:26px}.q{font-size:23px}.btns>*{min-width:100%}}
+.patch{display:inline-block;background:var(--hi);color:#1c1c1e;border-radius:12px;padding:8px 13px;font-weight:600;line-height:1.25}
+.patch b{display:block;font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.patch span{display:block;font-size:14px;font-weight:500}
+.viewer img{width:100%;max-height:62vh;max-height:62dvh;object-fit:contain;background:var(--card);border:1px solid var(--bd);border-radius:20px;box-shadow:var(--sh)}
+.cap{font-size:19px;margin:12px 0 0;font-weight:600}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.dots i{width:8px;height:8px;border-radius:99px;background:var(--bd);transition:width .2s}
+.dots i.on{width:22px;background:var(--ac)}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rg .card{margin:0;text-align:center}
+.adm{background:var(--hi);color:#1c1c1e;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;font-weight:600;border-radius:16px}
+.adm .pri{min-height:36px;padding:6px 14px;background:#1c1c1e;color:#fff;box-shadow:none;border-radius:999px}
+details.card>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.tgl{position:relative;display:inline-block;width:56px;height:32px;flex:none;touch-action:pan-y;margin:0}
+.tgl input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;background:transparent;opacity:0;cursor:pointer}
+.tgl span{position:absolute;inset:0;border-radius:16px;background:var(--bd);transition:background .2s;pointer-events:none}
+.tgl span::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0005;transition:transform .2s}
+.tgl input:checked+span{background:var(--ac)}
+.tgl input:checked+span::after{transform:translateX(24px)}
+.tgl input:focus-visible+span{outline:3px solid var(--hi);outline-offset:2px}
 #ann{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
-#ann canvas{max-width:100%;max-height:62vh;max-height:62dvh;touch-action:none;border-radius:6px;background:#000}
+#ann canvas{max-width:100%;max-height:62vh;max-height:62dvh;touch-action:none;border-radius:12px;background:#000}
 .annh{color:#ddd;margin:0;font-size:15px;text-align:center}
 .annbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
-.annbar button{min-height:44px;padding:8px 14px;border-radius:8px;border:2px solid #fff;background:transparent;color:#fff;font-weight:600}
+.annbar button{min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid #fff;background:transparent;color:#fff;font-weight:600}
 .annbar button[data-t].on{background:#fff;color:#000}
 .annbar .sw{width:44px;min-width:44px;padding:0;border-radius:50%}
 .annbar .sw.on{outline:3px solid #fff;outline-offset:3px}
 .annbar .pri{background:var(--ac);border-color:var(--ac)}
-.rg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.rg .card{margin:0;text-align:center}
-#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:8px;display:none}
+#tg{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;border:1px solid var(--bd);background:var(--card);font-size:21px;line-height:1;padding:0;box-shadow:var(--sh);z-index:5}
+@supports (backdrop-filter:blur(8px)){#tg{background:color-mix(in srgb,var(--card) 80%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:12px 18px;border-radius:14px;display:none;max-width:min(92vw,440px);font-weight:500;box-shadow:0 10px 30px #0005;z-index:30;text-align:center}
+@media(max-width:480px){header h1{font-size:21px}.q{font-size:23px}.btns>*{min-width:100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -83,7 +113,7 @@ button,select{touch-action:manipulation}
 <div id="toast" role="status"></div>
 <button id="tg" type="button" onclick="toggleTheme()"></button>
 <script>
-const K='fw-finder-v1',SIDES=['links','mitte','rechts'],HS=['oben','mitte','unten','–'],ALLROOMS=['G1','G2','G3','G4','G5','G6','G7','G8','GR','Mannschaftsraum','Fahrerraum','Heckklappe'],PRESET={g:['G1','G2','G3','G4','G5','G6','G7','G8','GR','Mannschaftsraum','Fahrerraum'],k:['Mannschaftsraum','Fahrerraum','Heckklappe']},PAIRS={'G1/G2':['G1','G2'],'G3/G4':['G3','G4'],'G5/G6':['G5','G6'],'G7/G8':['G7','G8']};
+const K='fw-finder-v1',SIDES=['–','links','mitte','rechts'],HS=['oben','mitte','unten','–'],ALLROOMS=['G1','G2','G3','G4','G5','G6','G7','G8','GR','Mannschaftsraum','Fahrerraum','Heckklappe'],PRESET={g:['G1','G2','G3','G4','G5','G6','G7','G8','GR','Mannschaftsraum','Fahrerraum'],k:['Mannschaftsraum','Fahrerraum','Heckklappe']},PAIRS={'G1/G2':['G1','G2'],'G3/G4':['G3','G4'],'G5/G6':['G5','G6'],'G7/G8':['G7','G8']};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const nz=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').replace(/ae|oe|ue/g,m=>m[0]);
@@ -93,10 +123,11 @@ const demo=()=>({cfg:{title:'Geräte-Finder',sub:'Wo ist was verlastet?',accent:
  vehicles:[{id:'v1',name:'HLF 20',info:'Beispiel-Fahrzeug',img:''},{id:'v2',name:'MTF',info:'Beispiel-Fahrzeug',img:''}],
  items:[{id:'i1',name:'Motorkettensäge',syn:['Kettensäge','Säge','Stihl'],desc:'Beispiel – bitte ersetzen oder löschen.',img:'',pl:[{v:'v1',qty:1,side:'rechts',h:'unten',room:'G2',txt:'',steps:[]}]}]});
 const STATIC=!(window.claude&&claude.use);
+const CH='<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',SRCH='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
 const SAN=t=>String(t==null?'':t).replace(/[^\w.~:@+-]/g,''),okImg=u=>/^\/_blob\/[0-9a-f]{32}$/.test(u||'')||(STATIC&&/^(images\/[\w.-]+|data:image\/jpeg;base64,[A-Za-z0-9+\/=]+)$/.test(u||''))?u:'';
-const nI=(id,o)=>({id:SAN(id),name:String(o.name||''),syn:Array.isArray(o.syn)?o.syn.map(String):[],desc:String(o.desc||''),img:okImg(o.img),pl:(Array.isArray(o.pl)?o.pl:[]).map(p=>({v:SAN(p.v),qty:+p.qty||1,side:String(p.side||''),h:String(p.h||''),room:String(p.room||''),txt:String(p.txt||''),steps:(Array.isArray(p.steps)?p.steps:[]).map(t=>({img:okImg(t.img),c:String(t.c||'')}))}))});
+const nI=(id,o)=>({id:SAN(id),name:String(o.name||''),syn:Array.isArray(o.syn)?o.syn.map(String):[],desc:String(o.desc||''),grp:String(o.grp||'').slice(0,60),img:okImg(o.img),pl:(Array.isArray(o.pl)?o.pl:[]).map(p=>({v:SAN(p.v),qty:+p.qty||1,side:String(p.side||''),h:String(p.h||''),room:String(p.room||''),txt:String(p.txt||''),steps:(Array.isArray(p.steps)?p.steps:[]).map(t=>({img:okImg(t.img),c:String(t.c||'')}))}))});
 const nV=(id,o)=>({id:SAN(id),name:String(o.name||''),info:String(o.info||''),img:okImg(o.img),rooms:Object.fromEntries(Object.entries(o.rooms&&typeof o.rooms==='object'?o.rooms:{}).filter(([k])=>ALLROOMS.includes(k)).map(([k,u])=>[k,okImg(u)]).filter(([k,u])=>u)),avail:canon(Array.isArray(o.avail)?o.avail:PRESET.g)});
-const nC=o=>({title:String(o.title||'Geräte-Finder'),sub:o.sub==null?'Wo ist was verlastet?':String(o.sub),accent:/^#[0-9a-f]{6}$/i.test(o.accent)?o.accent:'#c8102e',theme:['light','dark'].includes(o.theme)?o.theme:'auto'});
+const nC=o=>({title:String(o.title||'Geräte-Finder'),sub:o.sub==null?'Wo ist was verlastet?':String(o.sub),accent:/^#[0-9a-f]{6}$/i.test(o.accent)?o.accent:'#c8102e',theme:['light','dark'].includes(o.theme)?o.theme:'auto',groups:(Array.isArray(o.groups)?o.groups:[]).map(g=>String(g).trim().slice(0,60)).filter((g,i,a)=>g&&a.indexOf(g)===i).slice(0,60),lock:(o.lock&&/^[A-Za-z0-9+\/=]{4,200}$/.test(o.lock.salt||'')&&/^[A-Za-z0-9+\/=]{20,200}$/.test(o.lock.hash||''))?{salt:o.lock.salt,iter:Math.min(Math.max(parseInt(o.lock.iter)||2e5,1e4),1e6),hash:o.lock.hash}:null});
 const byName=(a,b)=>a.name.localeCompare(b.name,'de');
 let S={cfg:nC({}),vehicles:[],items:[]},DB=null,AS=null,ADMIN=false,LOAD=1,NOACC=0;
 
@@ -146,18 +177,48 @@ async function pubGH(){
  }catch(e){const m=String(e.message||e);const t=(m.startsWith('BR|')?'Den Branch „'+m.split('|')[1]+'“ gibt es nicht. Der Standard-Branch heißt „'+m.split('|')[2]+'“. Lass das Feld Branch leer.':/^40[13]/.test(m)?'Token ungültig oder ohne Schreibrecht.':/^404/.test(m)?'Repository nicht gefunden. Prüfe name/repo und ob der Token für dieses Repository erstellt wurde.':/^409/.test(m)?'Das Repository ist noch leer. Lade zuerst index.html hoch.':'Veröffentlichen fehlgeschlagen: '+m.slice(0,60));toast(t);STATUS=t;stat()}
  PUBBING=0;
 }
+const b64=u=>btoa(String.fromCharCode(...u)),unb=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function pbk(pw,salt,iter){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);return b64(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:unb(salt),iterations:iter},k,256)))}
+async function mkLock(pw){const salt=b64(crypto.getRandomValues(new Uint8Array(16))),iter=2e5;return{salt,iter,hash:await pbk(pw,salt,iter)}}
+function lockCard(){return `<div class="card"><h2>Passwortschutz</h2><div class="row"><div><b>Admin-Bereich mit Passwort schützen</b><small>${S.cfg.lock?'An: Beim Öffnen mit #admin wird das Passwort abgefragt.':'Aus: Jeder, der #admin kennt, sieht den Editor.'}</small></div><label class="tgl"><input type="checkbox" role="switch" aria-label="Passwortschutz" ${S.cfg.lock?'checked':''} onchange="lockTog(this.checked)"><span></span></label></div><p class="mu">Gilt für alle, sobald du veröffentlichst. Die Live-Seite ändern kann ohnehin nur, wer deinen GitHub-Token hat. Der Passwortschutz sperrt nur den Editor.</p></div>`}
+async function lockTog(on){
+ if(on){
+  const a=prompt('Neues Admin-Passwort (mindestens 8 Zeichen)');
+  if(a===null||a===''){render();return}
+  if(a.length<8){toast('Das Passwort braucht mindestens 8 Zeichen.');render();return}
+  if(prompt('Passwort wiederholen')!==a){toast('Die Passwörter stimmen nicht überein.');render();return}
+  toast('Passwort wird gesetzt …');S.cfg.lock=await mkLock(a);try{sessionStorage.setItem('fw-ok',S.cfg.lock.hash)}catch(e){}
+ }else{
+  if(!confirm('Passwortschutz wirklich ausschalten?')){render();return}
+  S.cfg.lock=null;
+ }
+ save();render();
+ const g=ghGet();
+ if(g.repo&&g.token&&confirm('Jetzt veröffentlichen, damit die Änderung für alle gilt? Dabei werden auch deine anderen Änderungen veröffentlicht.'))pubGH();else toast('Gilt für alle, sobald du veröffentlichst.');
+}
+let SW=null,SWD=0;
+document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('.tgl');SW=t?{t,x:e.clientX}:null},{passive:true});
+document.addEventListener('pointerup',e=>{if(!SW)return;const dx=e.clientX-SW.x,i=SW.t.querySelector('input');if(Math.abs(dx)>14&&i&&!i.disabled){SWD=1;setTimeout(()=>SWD=0,80);if(i.checked!==(dx>0)){i.checked=dx>0;i.dispatchEvent(new Event('change',{bubbles:true}))}}SW=null});
+document.addEventListener('click',e=>{if(SWD&&e.target.closest&&e.target.closest('.tgl')){e.preventDefault();e.stopPropagation();SWD=0}},true);
 function dropDraft(){if(!confirm('Entwurf verwerfen? Alle Änderungen seit der letzten Veröffentlichung gehen verloren.'))return;idb('del').then(()=>location.reload())}
 async function initStatic(){
  ADMIN=location.hash==='#admin';addEventListener('hashchange',()=>location.reload());
- let d=null;
+ let d=null,live=null;
+ try{const r=await fetch('data.json',{cache:'no-cache'});if(r.ok)live=await r.json()}catch(e){}
  if(ADMIN){try{d=await idb('get');if(d&&d.pub&&Date.now()-d.pub>6e5)d=null}catch(e){}}
- if(!d){try{const r=await fetch('data.json',{cache:'no-cache'});if(r.ok)d=await r.json()}catch(e){}}
- if(!d){LOAD=0;NOACC=1;ref();return}
- S.cfg=nC(d.cfg||{});S.vehicles=(d.vehicles||[]).map(v=>nV(v.id,v)).sort(byName);S.items=(d.items||[]).map(i=>nI(i.id,i)).sort(byName);
+ const lock=live?nC(live.cfg||{}).lock:(d?nC(d.cfg||{}).lock:null);
+ if(ADMIN&&lock&&sessionStorage.getItem('fw-ok')!==lock.hash){
+  let ok=false;
+  for(let t=0;t<3&&!ok;t++){const pw=prompt('Admin-Passwort'+(t?' (falsch, noch '+(3-t)+(t===2?' Versuch)':' Versuche)'):''));if(pw===null)break;try{ok=(await pbk(pw,lock.salt,lock.iter))===lock.hash}catch(e){}}
+  if(ok){try{sessionStorage.setItem('fw-ok',lock.hash)}catch(e){}}else{ADMIN=false;d=null;toast('Admin-Bereich gesperrt.')}
+ }
+ const src=d||live;
+ if(!src){LOAD=0;NOACC=1;ref();return}
+ S.cfg=nC(src.cfg||{});S.vehicles=(src.vehicles||[]).map(v=>nV(v.id,v)).sort(byName);S.items=(src.items||[]).map(i=>nI(i.id,i)).sort(byName);
  if(ADMIN){DB=fakeDB;AS=fakeAS}
  LOAD=0;ref();
 }
-let V={tab:'search',q:'',sel:null,ok:false,pl:null,step:0},D=null,DV=null;
+let V={tab:'search',q:'',sel:null,ok:false,pl:null,step:0,g:'*'},D=null,DV=null;
 const wr=async f=>{try{await f()}catch(e){toast('Speichern nicht möglich'+(e&&e.code==='quota_exceeded'?': Speicher voll':': keine Berechtigung'))}};
 function save(){clearTimeout(save.t);save.t=setTimeout(()=>wr(()=>DB.doc('cfg/main').set(S.cfg)),600)}
 function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',7000)}
@@ -198,7 +259,7 @@ const opts=(a,v)=>a.map(x=>`<option${x===v?' selected':''}>${x}</option>`).join(
 const veh=id=>S.vehicles.find(v=>v.id===id)||{name:'?'};
 const sideOf=r=>{const m=/^G(\d+)$/.exec(r||'');return m?(m[1]%2?'Fahrerseite':'Beifahrerseite'):''};
 const inWord=r=>r==='Mannschaftsraum'?'im Mannschaftsraum':r==='Fahrerraum'?'im Fahrerraum':r==='Heckklappe'?'an der Heckklappe':'im Geräteraum';
-const loc=p=>{const a=[p.side,p.h&&p.h!=='–'?p.h:''].filter(Boolean),pos=a.length==2&&a[0]==='mitte'&&a[1]==='mitte'?'mittig':a.join(', '),l1=[p.room,sideOf(p.room)].filter(Boolean).join(' ');return `<span class="patch">${l1?`<b>${esc(l1)}</b>`:''}${pos?`<span>${inWord(p.room)} ${esc(pos)}</span>`:''}</span>`};
+const loc=p=>{const a=[p.side&&p.side!=='–'?p.side:'',p.h&&p.h!=='–'?p.h:''].filter(Boolean),pos=a.length==2&&a[0]==='mitte'&&a[1]==='mitte'?'mittig':a.join(', '),l1=[p.room,sideOf(p.room)].filter(Boolean).join(' ');return `<span class="patch">${l1?`<b>${esc(l1)}</b>`:''}${pos?`<span>${inWord(p.room)} ${esc(pos)}</span>`:''}</span>`};
 
 function render(){
  const r=document.documentElement,c=S.cfg;
@@ -213,9 +274,16 @@ function render(){
 function go(t){V.tab=t;D=DV=null;V.from=null;if(t==='browse'){B.v=null;B.r=null}render()}
 
 /* Suche */
-function vSearch(){return `<input id="q" class="big" type="search" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter')this.blur()" placeholder="Gegenstand suchen, z. B. Kettensäge" value="${esc(V.q)}" oninput="V.q=this.value;V.from=null;V.sel=null;V.ok=false;V.pl=null;showList()" autocomplete="off"><div id="out"></div>`}
+function vSearch(){return `<div class="sbox">${SRCH}<input id="q" class="big" type="search" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter')this.blur()" placeholder="Gegenstand suchen …" value="${esc(V.q)}" oninput="V.q=this.value;V.from=null;V.sel=null;V.ok=false;V.pl=null;showList()" autocomplete="off"></div><div id="chips" class="chips"></div><div id="out"></div>`}
+const gOf=i=>S.cfg.groups.includes(i.grp)?i.grp:'';
+function chipsHtml(){const G=S.cfg.groups;if(!G.length)return'';
+ const n=g=>S.items.filter(i=>g==='*'||gOf(i)===g).length,c=(k,l,i)=>`<button class="pill${V.g===k?' on':''}" onclick="setG(${i})">${esc(l)}<span>${n(k)}</span></button>`;
+ return c('*','Alle',-1)+G.map((g,i)=>c(g,g,i)).join('')+(S.items.some(i=>!gOf(i))?c('','Ohne Gruppe',-2):'')}
+function setG(i){const G=S.cfg.groups;V.g=i===-1?'*':i===-2?'':G[i];V.sel=null;V.ok=false;V.pl=null;V.from=null;showList()}
 function showList(){
  const o=$('#out');if(!o)return;
+ if(V.g!=='*'&&V.g!==''&&!S.cfg.groups.includes(V.g))V.g='*';
+ const ch=$('#chips');if(ch){ch.innerHTML=chipsHtml();ch.style.display=V.sel?'none':''}
  if(NOACC){o.innerHTML='<p class="mu">'+(STATIC?'Die Daten konnten nicht geladen werden. Bitte Seite neu laden.':'Die Daten sind nur nach Anmeldung bei Claude sichtbar. Bitte melde dich an und öffne den Link erneut.')+'</p>';return}
  if(LOAD){o.innerHTML='<p class="mu">Daten werden geladen …</p>';return}
  if(!S.items.length){o.innerHTML='<p class="mu">Noch keine Gegenstände eingetragen.'+(ADMIN?' Lege zuerst unter „Fahrzeuge“ und dann unter „Gegenstände“ los.':'')+'</p>';return}
@@ -223,47 +291,121 @@ function showList(){
  if(!it){
   const q=nz(V.q.trim());
   
-  const r=S.items.map(x=>{let sc=0;[x.name,...x.syn].forEach(n=>{const m=nz(n);sc=Math.max(sc,m===q?3:m.startsWith(q)?2:m.includes(q)?1:0)});return{x,sc}}).filter(a=>a.sc).sort((a,b)=>b.sc-a.sc);
-  o.innerHTML=r.length?'<p class="mu">'+(q?r.length+' Treffer':'Alle Gegenstände ('+r.length+')')+'</p>'+r.map(a=>`<button class="card row" onclick="chooseItem('${a.x.id}')"><img src="${a.x.img||ph('Kein Bild')}" alt=""><div><b>${esc(a.x.name)}</b><small>${esc(a.x.syn.join(', '))}</small></div></button>`).join(''):'<p class="mu">Nichts gefunden. Unter „Gegenstände“ kannst du ein Synonym ergänzen.</p>';
+  const pool=V.g==='*'?S.items:S.items.filter(i=>gOf(i)===V.g);
+  const r=pool.map(x=>{let sc=0;[x.name,...x.syn].forEach(n=>{const m=nz(n);sc=Math.max(sc,m===q?3:m.startsWith(q)?2:m.includes(q)?1:0)});return{x,sc}}).filter(a=>a.sc).sort((a,b)=>b.sc-a.sc);
+  const card=a=>`<button class="card row" onclick="chooseItem('${a.x.id}')"><img src="${a.x.img||ph('Kein Bild')}" alt=""><div><b>${esc(a.x.name)}</b><small>${esc(a.x.syn.join(', '))}</small></div>${CH}</button>`;
+  if(!r.length)o.innerHTML='<p class="mu">Nichts gefunden. Unter „Gegenstände verwalten“ kannst du ein Synonym ergänzen.</p>';
+  else if(!q&&V.g==='*'&&S.cfg.groups.length)o.innerHTML=[...S.cfg.groups,''].map(g=>[g,r.filter(a=>gOf(a.x)===g)]).filter(x=>x[1].length).map(([g,l])=>`<h3 class="sech">${esc(g||'Ohne Gruppe')}<span>${l.length}</span></h3>`+l.map(card).join('')).join('');
+  else o.innerHTML='<p class="mu">'+(q?r.length+' Treffer':(V.g==='*'?'Alle Gegenstände':V.g===''?'Ohne Gruppe':esc(V.g))+' ('+r.length+')')+'</p>'+r.map(card).join('');
   return}
  if(!V.ok){
   o.innerHTML=`<p class="q">Ist das der richtige Gegenstand?</p><img class="hero" src="${it.img||ph('Kein Bild')}" alt="${esc(it.name)}"><h2 style="font-size:30px;margin-top:10px">${esc(it.name)}</h2><p class="mu">${esc(it.desc)}</p><div class="btns"><button class="pri" onclick="V.ok=true;showList()">Ja, richtig</button><button class="sec" onclick="V.sel=null;showList()">Nein, zurück zur Liste</button></div>`;return}
  const p=V.pl!=null?it.pl[V.pl]:null;
  if(!p){
-  o.innerHTML=`<h2 style="font-size:30px;margin:14px 0 4px">${esc(it.name)}</h2><p class="mu">Verlastet auf:</p>`+(it.pl.length?it.pl.map((p,i)=>`<button class="card" onclick="V.pl=${i};V.step=0;showList()"><span class="qty">${p.qty}×</span><h3 style="font-size:24px">${esc(veh(p.v).name)}</h3><div style="margin:4px 0">${loc(p)}</div>${p.txt?`<div>${esc(p.txt)}</div>`:''}<small>${p.steps.length||(veh(p.v).rooms||{})[p.room]?'Bildverlauf ansehen':'Kein Bildverlauf hinterlegt'}</small></button>`).join(''):'<p class="mu">Noch keinem Fahrzeug zugeordnet.</p>')+`<div class="btns"><button class="sec" onclick="V.ok=false;showList()">Zurück</button></div>`;return}
- const v=veh(p.v),rp=v.rooms&&v.rooms[p.room]?{img:v.rooms[p.room],c:(/^G/.test(p.room)?'Geräteraum ':'')+p.room+(sideOf(p.room)?' ('+sideOf(p.room)+')':'')}:null,st0=[...(rp?[rp]:[]),...p.steps],st=st0.length?st0:[{img:v.img,c:p.txt||'Kein Bildverlauf hinterlegt'}],i=Math.min(V.step,st.length-1);
+  o.innerHTML=`<h2 style="font-size:30px;margin:14px 0 4px">${esc(it.name)}</h2><p class="mu">Verlastet auf:</p>`+(it.pl.length?it.pl.map((p,i)=>{const v=veh(p.v),ri=(v.rooms||{})[p.room];return `<button class="card row" onclick="V.pl=${i};V.step=0;showList()">${ri?`<img src="${ri}" alt="">`:''}<div><span class="qty">${p.qty}×</span><h3 style="font-size:24px">${esc(v.name)}</h3><div style="margin:4px 0">${loc(p)}</div>${p.txt?`<div>${esc(p.txt)}</div>`:''}<small>${p.steps.length?'Bildverlauf ansehen':'Kein Bildverlauf hinterlegt'}</small></div>${CH}</button>`}).join(''):'<p class="mu">Noch keinem Fahrzeug zugeordnet.</p>')+`<div class="btns"><button class="sec" onclick="V.ok=false;showList()">Zurück</button></div>`;return}
+ const v=veh(p.v),st=p.steps.length?p.steps:[{img:(v.rooms&&v.rooms[p.room])||v.img,c:p.txt||'Kein Bildverlauf hinterlegt'}],i=Math.min(V.step,st.length-1);
  o.innerHTML=`<div class="viewer"><h2 style="font-size:28px;margin:14px 0 4px">${esc(it.name)} auf ${esc(v.name)}</h2><div>${loc(p)} ${p.qty}×</div><img src="${st[i].img||ph('Kein Bild')}" alt="" style="margin-top:10px"><p class="cap">${esc(st[i].c)}</p><small>Schritt ${i+1} von ${st.length}</small><div class="dots">${st.map((s,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><div class="btns"><button id="pv" class="sec" ${i?'':'disabled'} onclick="V.step=${i-1};showList()">Zurück</button><button id="nx" class="pri" ${i<st.length-1?'':'data-last="1"'} onclick="${i<st.length-1?`V.step=${i+1};showList()`:'newSearch()'}">Weiter</button></div><button class="sec" style="width:100%" onclick="${V.from==='browse'?'newSearch()':'V.pl=null;showList()'}">${V.from==='browse'?'Zurück zum Raum':'Zurück zu den Fahrzeugen'}</button></div>`;
 }
 let B={v:null,r:null};
 const plural=n=>n===1?'1 Gegenstand':n+' Gegenstände';
-const posTxt=q=>[q.side,q.h&&q.h!=='–'?q.h:''].filter(Boolean).join(', ');
+const posTxt=q=>[q.side&&q.side!=='–'?q.side:'',q.h&&q.h!=='–'?q.h:''].filter(Boolean).join(', ');
 function openPl(id,pi){V.tab='search';V.q='';V.sel=id;V.ok=true;V.pl=pi;V.step=0;V.from='browse';render();window.scrollTo(0,0)}
 function vBrowse(){
  if(LOAD)return'<p class="mu">Daten werden geladen …</p>';
  if(NOACC)return'<p class="mu">Die Daten konnten nicht geladen werden. Bitte Seite neu laden.</p>';
  const v=S.vehicles.find(x=>x.id===B.v);
- if(!v){B.v=null;B.r=null;return S.vehicles.length?S.vehicles.map(x=>`<button class="card row" onclick="B.v='${x.id}';B.r=null;render();window.scrollTo(0,0)"><img src="${x.img||ph('Kein Bild')}" alt=""><div><b>${esc(x.name)}</b><small>${esc(x.info)}</small></div></button>`).join(''):'<p class="mu">Noch keine Fahrzeuge eingetragen.</p>'}
+ if(!v){B.v=null;B.r=null;return S.vehicles.length?S.vehicles.map(x=>`<button class="card row" onclick="B.v='${x.id}';B.r=null;render();window.scrollTo(0,0)"><img src="${x.img||ph('Kein Bild')}" alt=""><div><b>${esc(x.name)}</b><small>${esc(x.info)}</small></div>${CH}</button>`).join(''):'<p class="mu">Noch keine Fahrzeuge eingetragen.</p>'}
  const here=k=>S.items.map(i=>({i,pi:i.pl.findIndex(p=>p.v===v.id&&p.room===k)})).filter(a=>a.pi>=0);
  if(!B.r||!v.avail.includes(B.r)){
   B.r=null;
-  const rb=k=>`<button class="card" onclick="B.r='${k}';render();window.scrollTo(0,0)"><b>${k}</b><small>${plural(here(k).length)}${v.rooms[k]?' · Foto':''}</small></button>`;
+  const rb=k=>`<button class="card" onclick="B.r='${k}';render();window.scrollTo(0,0)">${v.rooms[k]?`<img src="${v.rooms[k]}" alt="" style="width:100%;height:56px;object-fit:cover;border-radius:6px;margin-bottom:6px">`:''}<b>${k}</b><small>${plural(here(k).length)}</small></button>`;
   const pairs=Object.values(PAIRS).filter(m=>v.avail.includes(m[0])),others=v.avail.filter(k=>!/^G[1-8]$/.test(k));
   return `<button class="sec" onclick="B.v=null;render()">Alle Fahrzeuge</button><h2 style="font-size:30px;margin:12px 0 4px">${esc(v.name)}</h2><p class="mu">${esc(v.info)}</p>${v.img?`<img class="hero" style="max-height:40vh" src="${v.img}" alt="">`:''}`
    +(pairs.length?`<div class="rg" style="margin-top:12px"><span class="mu">Fahrerseite</span><span class="mu">Beifahrerseite</span>${pairs.map(m=>rb(m[0])+rb(m[1])).join('')}</div>`:'')
    +`<div class="rg" style="margin-top:12px">${others.map(rb).join('')}</div>`}
  const ph1=v.rooms[B.r],its=here(B.r),sd=sideOf(B.r);
  return `<button class="sec" onclick="B.r=null;render()">Zurück zu ${esc(v.name)}</button><h2 style="font-size:30px;margin:12px 0 4px">${/^G/.test(B.r)?'Geräteraum ':''}${B.r}${sd?' ('+sd+')':''}</h2><p class="mu">${esc(v.name)}</p>${ph1?`<img class="hero" src="${ph1}" alt="">`:'<p class="mu">Für diesen Raum ist noch kein Foto hinterlegt.</p>'}<h3 style="font-size:22px;margin:14px 0 0">Inhalt (${its.length})</h3>`
-  +(its.length?its.map(a=>{const q=a.i.pl[a.pi],t=posTxt(q);return `<button class="card row" onclick="openPl('${a.i.id}',${a.pi})"><img src="${a.i.img||ph('Kein Bild')}" alt=""><div><b>${esc(a.i.name)}</b><small>${q.qty}×${t?' · '+esc(t):''}</small></div></button>`}).join(''):'<p class="mu">Noch keine Gegenstände eingetragen.</p>');
+  +(its.length?its.map(a=>{const q=a.i.pl[a.pi],t=posTxt(q);return `<button class="card row" onclick="openPl('${a.i.id}',${a.pi})"><img src="${a.i.img||ph('Kein Bild')}" alt=""><div><b>${esc(a.i.name)}</b><small>${q.qty}×${t?' · '+esc(t):''}</small></div>${CH}</button>`}).join(''):'<p class="mu">Noch keine Gegenstände eingetragen.</p>');
 }
+/* Text-Import */
+let IMP={txt:'',res:null};
+const nsp=t=>nz(String(t)).replace(/\s+/g,'');
+const EX='# Ein Gegenstand pro Absatz, Absätze durch eine Leerzeile trennen.\n# Zeilen mit # davor werden ignoriert.\n\nFahrzeug: HLF 20\nInfo: Beispiel\nRäume: G1/G2, G3/G4, GR, Mannschaftsraum\n\nFahrzeug: MTF\nRäume: Kleinfahrzeug\n\nMotorkettensäge\nGruppe: Motorgeräte\nSynonyme: Kettensäge, Säge, Stihl\nBeschreibung: Benzinbetrieben\nHLF 20: G3, rechts, unten, 2x\nMTF: Heckklappe, mitte\n\nAxt\nGruppe: Handwerkzeug\nSynonyme: Beil\nHLF 20: G4, links oben, Hinweis: im Halter';
+function parsePl(rest,v,name,warn){
+ const o={v:v.id,qty:1,side:'–',h:'–',room:'',txt:'',steps:[]},SW=['links','mitte','rechts'],HW=['oben','mitte','unten'];
+ let r=rest;const hm=r.match(/hinweis\s*:\s*(.*)$/i);if(hm){o.txt=hm[1].trim();r=r.slice(0,hm.index)}
+ r.split(',').map(t=>t.trim()).filter(Boolean).forEach(t=>{
+  const m=t.match(/^(\d+)\s*[x×]?$/i)||t.match(/^[x×]\s*(\d+)$/i);
+  if(m){o.qty=Math.max(1,parseInt(m[1]));return}
+  const rm=ALLROOMS.find(x=>nsp(x)===nsp(t));if(rm){o.room=rm;return}
+  const w=t.toLowerCase().split(/\s+/);
+  if(w.every(x=>SW.includes(x)||HW.includes(x))){w.forEach(x=>{if(x==='links'||x==='rechts')o.side=x;else if(x==='oben'||x==='unten')o.h=x;else if(o.side==='–')o.side=x;else o.h=x});return}
+  o.txt=o.txt?o.txt+', '+t:t});
+ if(o.room&&!(v.avail||[]).includes(o.room))warn.push(name+': '+v.name+' hat keinen Raum „'+o.room+'“ (Haken beim Fahrzeug fehlt).');
+ return o}
+function parseTxt(txt){
+ const out={vehicles:[],items:[],warn:[],nV:0,uV:0,nI:0,uI:0};
+ const blocks=txt.replace(/\r/g,'').split(/\n[ \t]*\n/).map(b=>b.split('\n').map(l=>l.trim()).filter(l=>l&&l[0]!=='#')).filter(b=>b.length);
+ const gset=new Set(),VM=S.vehicles.map(v=>JSON.parse(JSON.stringify(v))),touched=new Set(),isNew=new Set(),fv=n=>VM.find(v=>nsp(v.name)===nsp(n));
+ blocks.filter(b=>/^fahrzeug\s*:/i.test(b[0])).forEach(b=>{
+  const name=b[0].replace(/^fahrzeug\s*:\s*/i,'').trim();if(!name){out.warn.push('Ein Fahrzeug ohne Namen wurde übersprungen.');return}
+  let v=fv(name);if(!v){v={id:uid(),name,info:'',img:'',rooms:{},avail:canon(PRESET.g)};VM.push(v);isNew.add(v.id)}
+  touched.add(v.id);
+  b.slice(1).forEach(l=>{
+   const m=l.match(/^([^:]+?)\s*:\s*(.*)$/);if(!m){out.warn.push(name+': Zeile „'+l+'“ nicht verstanden.');return}
+   const k=nz(m[1]);
+   if(k==='info')v.info=m[2];
+   else if(k==='raume'||k==='raum'){const set=new Set();
+    m[2].split(/[,;]/).map(t=>t.trim()).filter(Boolean).forEach(t=>{const n=nsp(t),pk=Object.keys(PAIRS).find(x=>nsp(x)===n),rm=ALLROOMS.find(x=>nsp(x)===n);
+     if(n==='grossfahrzeug')PRESET.g.forEach(x=>set.add(x));else if(n==='kleinfahrzeug')PRESET.k.forEach(x=>set.add(x));
+     else if(pk)PAIRS[pk].forEach(x=>set.add(x));else if(rm)set.add(rm);else out.warn.push(name+': Raum „'+t+'“ unbekannt.')});
+    v.avail=canon([...set])}
+   else out.warn.push(name+': „'+m[1]+'“ nicht verstanden.')})});
+ blocks.filter(b=>!/^fahrzeug\s*:/i.test(b[0])).forEach(b=>{
+  const name=b[0].replace(/^gegenstand\s*:\s*/i,'').trim(),ex=S.items.find(i=>nsp(i.name)===nsp(name));
+  const it=ex?JSON.parse(JSON.stringify(ex)):{id:uid(),name,syn:[],desc:'',img:'',pl:[]};
+  b.slice(1).forEach(l=>{
+   const m=l.match(/^([^:]+?)\s*:\s*(.*)$/);if(!m){out.warn.push(name+': Zeile „'+l+'“ nicht verstanden.');return}
+   const k=nz(m[1]);
+   if(k==='synonym'||k==='synonyme'){m[2].split(/[,;]/).map(t=>t.trim()).filter(Boolean).forEach(t=>{if(nz(t)!==nz(it.name)&&!it.syn.some(x=>nz(x)===nz(t)))it.syn.push(t)})}
+   else if(k==='beschreibung')it.desc=m[2];
+   else if(k==='gruppe'||k==='obergruppe'){it.grp=m[2].trim().slice(0,60);if(it.grp&&!S.cfg.groups.includes(it.grp))gset.add(it.grp)}
+   else{const v=fv(m[1]);if(!v){out.warn.push(name+': Fahrzeug „'+m[1]+'“ nicht gefunden.');return}
+    const pl=parsePl(m[2],v,name,out.warn),i=it.pl.findIndex(p=>p.v===v.id);
+    if(i<0)it.pl.push(pl);else{pl.steps=it.pl[i].steps;it.pl[i]=pl}}});
+  if(ex)out.uI++;else out.nI++;out.items.push(it)});
+ out.groups=[...gset];out.vehicles=VM.filter(v=>touched.has(v.id));out.nV=out.vehicles.filter(v=>isNew.has(v.id)).length;out.uV=out.vehicles.length-out.nV;
+ return out}
+function toTxt(){
+ const vs=S.vehicles.map(v=>{const a=v.avail||[],pr=Object.keys(PAIRS).filter(k=>a.includes(PAIRS[k][0])),ot=a.filter(r=>!/^G[1-8]$/.test(r)&&r!=='Fahrerraum');return 'Fahrzeug: '+v.name+(v.info?'\nInfo: '+v.info:'')+'\nRäume: '+([...pr,...ot].join(', ')||'Fahrerraum')});
+ const its=S.items.map(i=>[i.name,gOf(i)?'Gruppe: '+gOf(i):'',i.syn.length?'Synonyme: '+i.syn.join(', '):'',i.desc?'Beschreibung: '+i.desc:'',...i.pl.map(p=>{const v=S.vehicles.find(x=>x.id===p.v);return v?v.name+': '+[p.room,p.side&&p.side!=='–'?p.side:'',p.h&&p.h!=='–'?p.h:'',p.qty>1?p.qty+'x':'',p.txt?'Hinweis: '+p.txt:''].filter(Boolean).join(', '):''})].filter(Boolean).join('\n'));
+ return [...vs,...its].join('\n\n')}
+function impFile(){const i=document.createElement('input');i.type='file';i.accept='.txt,text/plain';i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{IMP.txt=String(r.result);IMP.res=null;render()};r.readAsText(f,'utf-8')};i.click()}
+function impView(){const r=IMP.res;if(!r)return'';
+ return `<div class="card" style="margin:12px 0 0"><b>Vorschau</b><p>${r.nI} neue und ${r.uI} aktualisierte Gegenstände, ${r.nV} neue und ${r.uV} aktualisierte Fahrzeuge.</p>`+(r.warn.length?'<p class="mu">Hinweise:</p><ul style="padding-left:20px;margin:0">'+r.warn.slice(0,15).map(w=>`<li>${esc(w)}</li>`).join('')+(r.warn.length>15?`<li>… und ${r.warn.length-15} weitere</li>`:'')+'</ul>':'')+(r.items.length||r.vehicles.length?'<div class="btns"><button class="pri" onclick="doImport()">Jetzt importieren</button></div>':'<p class="mu">Nichts zum Importieren gefunden.</p>')+'</div>'}
+function impCard(){return `<details class="card" ${IMP.txt||IMP.res?'open':''}><summary>Aus Text importieren</summary><p class="mu">Ein Gegenstand pro Absatz, Absätze durch eine Leerzeile trennen. Der Knopf „Beispiel einfügen“ zeigt das Format.</p><textarea style="min-height:200px" placeholder="Hier Text einfügen oder eine TXT-Datei wählen …" oninput="IMP.txt=this.value;IMP.res=null">${esc(IMP.txt)}</textarea><div class="btns"><button class="sec" onclick="impFile()">TXT-Datei wählen</button><button class="sec" onclick="IMP.txt=EX;IMP.res=null;render()">Beispiel einfügen</button><button class="sec" onclick="IMP.txt=toTxt();IMP.res=null;render()">Vorhandenes als Text</button></div><div class="btns"><button class="pri" onclick="IMP.res=parseTxt(IMP.txt);render()">Prüfen</button></div>${impView()}</details>`}
+function doImport(){const r=IMP.res;if(!r){toast('Bitte zuerst auf „Prüfen“ klicken.');return}
+ (r.groups||[]).forEach(g=>{if(!S.cfg.groups.includes(g))S.cfg.groups.push(g)});if((r.groups||[]).length)save();
+ r.vehicles.forEach(v=>{const i=S.vehicles.findIndex(x=>x.id===v.id);if(i<0)S.vehicles.push(v);else S.vehicles[i]=v;wr(()=>DB.doc('vehicles/'+v.id).set(v))});
+ r.items.forEach(o=>{const i=S.items.findIndex(x=>x.id===o.id);if(i<0)S.items.push(o);else S.items[i]=o;wr(()=>DB.doc('items/'+o.id).set(o))});
+ S.vehicles.sort(byName);S.items.sort(byName);IMP={txt:'',res:null};render();toast('Import fertig: '+r.items.length+' Gegenstände, '+r.vehicles.length+' Fahrzeuge.')}
 function newSearch(){if(V.from==='browse'){V.from=null;V.sel=null;V.ok=false;V.pl=null;V.step=0;V.tab='browse';render();window.scrollTo(0,0);return}V.q='';V.sel=null;V.ok=false;V.pl=null;V.step=0;render();const q=$('#q');if(q)q.focus();window.scrollTo(0,0)}
 function chooseItem(id){V.from=null;V.sel=id;V.ok=false;V.pl=null;showList();window.scrollTo(0,0)}
 
 /* Gegenstände */
+function grpSave(ch){save();(ch||[]).forEach(o=>wr(()=>DB.doc('items/'+o.id).set(o)))}
+function grpAdd(){const t=$('#gnew'),n=(t&&t.value||'').trim().slice(0,60);if(!n)return;if(S.cfg.groups.includes(n)){toast('Die Gruppe gibt es schon.');return}S.cfg.groups.push(n);grpSave();render()}
+function grpRename(i,v){v=v.trim().slice(0,60);const old=S.cfg.groups[i];if(!v||v===old||S.cfg.groups.includes(v)){render();return}S.cfg.groups[i]=v;const ch=S.items.filter(x=>x.grp===old);ch.forEach(x=>x.grp=v);grpSave(ch);render()}
+function grpMove(i,d){const g=S.cfg.groups,j=i+d;if(j<0||j>=g.length)return;[g[i],g[j]]=[g[j],g[i]];grpSave();render()}
+function grpDel(i){const old=S.cfg.groups[i];if(!confirm('Gruppe „'+old+'“ löschen? Die Gegenstände bleiben erhalten und stehen dann ohne Gruppe.'))return;S.cfg.groups.splice(i,1);const ch=S.items.filter(x=>x.grp===old);ch.forEach(x=>x.grp='');grpSave(ch);render()}
+function setGrp(sel){if(sel.value==='__new'){const n=(prompt('Name der neuen Obergruppe')||'').trim().slice(0,60);if(n){if(!S.cfg.groups.includes(n)){S.cfg.groups.push(n);save()}D.grp=n}render();return}D.grp=sel.value}
+let GOPEN=false;
+function grpCard(){return `<details class="card" ${GOPEN?'open':''} ontoggle="GOPEN=this.open"><summary>Obergruppen verwalten</summary><p class="mu">Mit Obergruppen sortierst du die Gegenstände, z. B. „Atemschutz“ oder „Beleuchtung“. Bei der Suche lassen sie sich per Antippen filtern.</p>`+S.cfg.groups.map((g,i)=>`<div class="row" style="margin:8px 0"><div><input value="${esc(g)}" aria-label="Gruppenname" onchange="grpRename(${i},this.value)"></div><button class="sec" aria-label="nach oben" onclick="grpMove(${i},-1)">↑</button><button class="sec" aria-label="nach unten" onclick="grpMove(${i},1)">↓</button><button class="dng" aria-label="löschen" onclick="grpDel(${i})">✕</button></div>`).join('')+`<div class="row" style="margin-top:12px"><div><input id="gnew" placeholder="Neue Obergruppe"></div><button class="pri" onclick="grpAdd()">Hinzufügen</button></div></details>`}
 function vItems(){
  if(D)return fItem();
- return `<button class="pri" onclick="newItem()">Neuer Gegenstand</button>`+S.items.map(i=>`<div class="card row"><img src="${i.img||ph('Kein Bild')}" alt=""><div><b>${esc(i.name)}</b><small>${i.pl.length} Fahrzeug(e)</small></div><button class="sec" onclick="editItem('${i.id}')">Bearbeiten</button></div>`).join('');
+ return `<button class="pri" onclick="newItem()">Neuer Gegenstand</button>`+grpCard()+impCard()+S.items.map(i=>`<div class="card row"><img src="${i.img||ph('Kein Bild')}" alt=""><div><b>${esc(i.name)}</b><small>${i.pl.length} Fahrzeug(e)${gOf(i)?' · '+esc(gOf(i)):''}</small></div><button class="sec" onclick="editItem('${i.id}')">Bearbeiten</button></div>`).join('');
 }
-const newItem=()=>{D={id:uid(),name:'',syn:[],desc:'',img:'',pl:[],isNew:1};render()};
+const newItem=()=>{D={id:uid(),name:'',syn:[],desc:'',img:'',pl:[],grp:'',isNew:1};render()};
 const editItem=id=>{D=JSON.parse(JSON.stringify(S.items.find(i=>i.id===id)));render()};
 const P=v=>D.pl.find(x=>x.v===v);
 const roomOpts=(v,p)=>{const a=v.avail||[];return['–',...(p.room&&!a.includes(p.room)?[...a,p.room]:a)]};
@@ -272,6 +414,7 @@ function fItem(){
  return `<div class="card"><h2>${D.isNew?'Neuer Gegenstand':'Gegenstand bearbeiten'}</h2>
 <label>Name<input value="${esc(D.name)}" oninput="D.name=this.value"></label>
 <label>Synonyme, mit Komma getrennt<input value="${esc(D.syn.join(', '))}" placeholder="Kettensäge, Säge, Stihl" oninput="D.syn=this.value.split(',').map(s=>s.trim()).filter(Boolean)"></label>
+<label>Obergruppe<select onchange="setGrp(this)"><option value="">–</option>${S.cfg.groups.map(g=>`<option${D.grp===g?' selected':''}>${esc(g)}</option>`).join('')}<option value="__new">+ Neue Gruppe …</option></select></label>
 <label>Beschreibung<textarea oninput="D.desc=this.value">${esc(D.desc)}</textarea></label>
 <label>Großes Bild</label><img class="hero" style="max-height:220px" src="${D.img||ph('Kein Bild')}" alt=""><div class="btns"><button class="sec" onclick="pick(d=>{D.img=d;render()})">Bild wählen</button></div>
 <h3 style="font-size:24px">Auf welchen Fahrzeugen?</h3>`+
@@ -299,10 +442,10 @@ function vVeh(){
  if(DV)return `<div class="card"><h2>Fahrzeug</h2><label>Name<input value="${esc(DV.name)}" placeholder="z. B. HLF 20" oninput="DV.name=this.value"></label><label>Funkrufname oder Hinweis<input value="${esc(DV.info)}" oninput="DV.info=this.value"></label><label>Übersichtsbild</label><img class="hero" style="max-height:200px" src="${DV.img||ph('Kein Bild')}" alt=""><div class="btns"><button class="sec" onclick="pick(d=>{DV.img=d;render()})">Bild wählen</button></div>${roomSet()}${roomPics()}<div class="btns"><button class="pri" onclick="saveVeh()">Speichern</button><button class="sec" onclick="DV=null;render()">Abbrechen</button>${DV.isNew?'':'<button class="dng" onclick="delVeh()">Löschen</button>'}</div></div>`;
  return `<button class="pri" onclick="DV={id:uid(),name:'',info:'',img:'',rooms:{},avail:canon(PRESET.g),isNew:1};render()">Neues Fahrzeug</button>`+S.vehicles.map(v=>`<div class="card row"><img src="${v.img||ph('Kein Bild')}" alt=""><div><b>${esc(v.name)}</b><small>${esc(v.info)}</small></div><button class="sec" onclick="DV=JSON.parse(JSON.stringify(S.vehicles.find(x=>x.id==='${v.id}')));render()">Bearbeiten</button></div>`).join('');
 }
-function canon(a){const s=new Set(a);Object.values(PAIRS).forEach(m=>{if(m.some(x=>s.has(x)))m.forEach(x=>s.add(x))});s.add('Mannschaftsraum');s.add('Fahrerraum');if(s.has('GR'))s.delete('Heckklappe');return ALLROOMS.filter(r=>s.has(r))}
+function canon(a){const s=new Set(a);Object.values(PAIRS).forEach(m=>{if(m.some(x=>s.has(x)))m.forEach(x=>s.add(x))});s.add('Fahrerraum');if(s.has('GR'))s.delete('Heckklappe');return ALLROOMS.filter(r=>s.has(r))}
 function roomSet(){const a=new Set(DV.avail||[]),gr=a.has('GR');
  const cb=(k,lab,dis)=>`<label class="chk" style="font-size:16px"><input type="checkbox" ${(k.includes('/')?a.has(k.slice(0,2)):a.has(k))?'checked':''} ${dis?'disabled':''} onchange="avTog('${k}',this.checked)">${lab||k}</label>`;
- return '<h3 style="font-size:22px;margin-top:14px">Räume dieses Fahrzeugs</h3><p class="mu">Setze Haken bei den Räumen, die es gibt. G1/G2, G3/G4 usw. gehören immer paarweise zusammen. Mannschaftsraum und Fahrerraum sind bei jedem Fahrzeug dabei. Die Heckklappe gibt es nur ohne GR.</p><div class="btns"><button class="sec" onclick="avPre(\'g\')">Großfahrzeug</button><button class="sec" onclick="avPre(\'k\')">Kleinfahrzeug</button></div><div class="g3">'+Object.keys(PAIRS).map(k=>cb(k)).join('')+cb('GR')+cb('Heckklappe','Heckklappe'+(gr?' (nur ohne GR)':''),gr)+'</div>'}
+ return '<h3 style="font-size:22px;margin-top:14px">Räume dieses Fahrzeugs</h3><p class="mu">Setze Haken bei den Räumen, die es gibt. G1/G2, G3/G4 usw. gehören immer paarweise zusammen. Der Fahrerraum ist bei jedem Fahrzeug dabei. Die Heckklappe gibt es nur ohne GR.</p><div class="btns"><button class="sec" onclick="avPre(\'g\')">Großfahrzeug</button><button class="sec" onclick="avPre(\'k\')">Kleinfahrzeug</button></div><div class="g3">'+Object.keys(PAIRS).map(k=>cb(k)).join('')+cb('GR')+cb('Mannschaftsraum')+cb('Heckklappe','Heckklappe'+(gr?' (nur ohne GR)':''),gr)+'</div>'}
 function avPre(t){DV.avail=canon(PRESET[t]);render()}
 function avTog(k,on){const s=new Set(DV.avail||[]);(PAIRS[k]||[k]).forEach(x=>on?s.add(x):s.delete(x));if(on&&k==='GR')s.delete('Heckklappe');DV.avail=canon([...s]);render()}
 function roomPics(){const r=DV.rooms||{};return '<h3 style="font-size:22px;margin-top:14px">Fotos der Geräteräume</h3><p class="mu">Ein Foto je Geräteraum. Es erscheint als erstes Bild im Bildverlauf.</p>'+(DV.avail||[]).map(k=>`<div class="row" style="margin:8px 0"><img class="th" src="${r[k]||ph(k)}" alt=""><div><b>${k}</b><small>${sideOf(k)}</small></div><button class="sec" onclick="pick(d=>{DV.rooms=DV.rooms||{};DV.rooms['${k}']=d;render()})">${r[k]?'Ersetzen':'Foto'}</button>${r[k]?`<button class="dng" onclick="delete DV.rooms['${k}'];render()">✕</button>`:''}</div>`).join('')}
@@ -311,7 +454,7 @@ function delVeh(){if(!confirm('Fahrzeug samt Zuordnungen löschen?'))return;cons
 
 /* Einstellungen */
 function vCfg(){const c=S.cfg;return `<div class="card"><h2>Design</h2><label>Titel<input value="${esc(c.title)}" oninput="S.cfg.title=this.value;save();$('#ttl').textContent=this.value"></label><label>Untertitel<input value="${esc(c.sub)}" oninput="S.cfg.sub=this.value;save();$('#sub').textContent=this.value"></label><label>Hauptfarbe<input type="color" value="${c.accent}" oninput="S.cfg.accent=this.value;save();document.documentElement.style.setProperty('--ac',this.value)"></label><label>Standard-Darstellung<select onchange="S.cfg.theme=this.value;save();render()"><option value="auto"${c.theme==='auto'?' selected':''}>Automatisch</option><option value="light"${c.theme==='light'?' selected':''}>Hell</option><option value="dark"${c.theme==='dark'?' selected':''}>Dunkel</option></select></label></div>
-${STATIC?ghCard():'<p class="mu">Änderungen gelten sofort für alle, die die Seite öffnen.</p>'}`}
+${STATIC?lockCard()+ghCard():'<p class="mu">Änderungen gelten sofort für alle, die die Seite öffnen.</p>'}`}
 function ref(){if(D||DV)return;const q=$('#q'),f=q&&document.activeElement===q;render();if(f){const n=$('#q');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}}}
 render();
 (async()=>{
