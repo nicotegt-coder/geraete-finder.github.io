@@ -4,7 +4,15 @@
   "sub": "Wo ist was verlastet?",
   "accent": "#e2000f",
   "theme": "auto",
-  "groups": [],
+  "groups": [
+   "Alle",
+   "VU",
+   "Messtechnik",
+   "Atemschutz",
+   "Technische Hilfeleistung",
+   "Brandbekämpfung",
+   "Strom/Licht"
+  ],
   "lock": null
  },
  "vehicles": [
@@ -304,7 +312,7 @@
     "Sprung"
    ],
    "desc": "",
-   "grp": "",
+   "grp": "Technische Hilfeleistung",
    "img": "",
    "pl": [
     {
