@@ -8,7 +8,7 @@
    "VU",
    "Messtechnik",
    "Atemschutz",
-   "Technische Hilfeleistung",
+   "TH",
    "Brandbekämpfung",
    "Strom/Licht"
   ],
@@ -311,7 +311,7 @@
     "Sprung"
    ],
    "desc": "",
-   "grp": "Technische Hilfeleistung",
+   "grp": "TH",
    "img": "",
    "pl": [
     {
