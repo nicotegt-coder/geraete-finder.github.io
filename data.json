@@ -3,7 +3,9 @@
   "title": "Geräte-Finder",
   "sub": "Wo ist was verlastet?",
   "accent": "#e2000f",
-  "theme": "auto"
+  "theme": "auto",
+  "groups": [],
+  "lock": null
  },
  "vehicles": [
   {
@@ -19,10 +21,6 @@
     "G4",
     "G5",
     "G6",
-    "G7",
-    "G8",
-    "GR",
-    "Mannschaftsraum",
     "Fahrerraum"
    ]
   },
@@ -33,17 +31,9 @@
    "img": "images/85d37fc8c2d83606.jpg",
    "rooms": {},
    "avail": [
-    "G1",
-    "G2",
-    "G3",
-    "G4",
-    "G5",
-    "G6",
-    "G7",
-    "G8",
-    "GR",
     "Mannschaftsraum",
-    "Fahrerraum"
+    "Fahrerraum",
+    "Heckklappe"
    ]
   },
   {
@@ -53,17 +43,8 @@
    "img": "",
    "rooms": {},
    "avail": [
-    "G1",
-    "G2",
-    "G3",
-    "G4",
-    "G5",
-    "G6",
-    "G7",
-    "G8",
-    "GR",
-    "Mannschaftsraum",
-    "Fahrerraum"
+    "Fahrerraum",
+    "Heckklappe"
    ]
   },
   {
@@ -79,8 +60,6 @@
     "G4",
     "G5",
     "G6",
-    "G7",
-    "G8",
     "GR",
     "Mannschaftsraum",
     "Fahrerraum"
@@ -95,12 +74,6 @@
    "avail": [
     "G1",
     "G2",
-    "G3",
-    "G4",
-    "G5",
-    "G6",
-    "G7",
-    "G8",
     "GR",
     "Mannschaftsraum",
     "Fahrerraum"
@@ -121,8 +94,6 @@
     "G4",
     "G5",
     "G6",
-    "G7",
-    "G8",
     "GR",
     "Mannschaftsraum",
     "Fahrerraum"
@@ -139,10 +110,6 @@
     "G2",
     "G3",
     "G4",
-    "G5",
-    "G6",
-    "G7",
-    "G8",
     "GR",
     "Mannschaftsraum",
     "Fahrerraum"
@@ -155,17 +122,9 @@
    "img": "images/6138209f4614fc7d.jpg",
    "rooms": {},
    "avail": [
-    "G1",
-    "G2",
-    "G3",
-    "G4",
-    "G5",
-    "G6",
-    "G7",
-    "G8",
-    "GR",
     "Mannschaftsraum",
-    "Fahrerraum"
+    "Fahrerraum",
+    "Heckklappe"
    ]
   },
   {
@@ -175,15 +134,6 @@
    "img": "images/20dbc6be818e513b.jpg",
    "rooms": {},
    "avail": [
-    "G1",
-    "G2",
-    "G3",
-    "G4",
-    "G5",
-    "G6",
-    "G7",
-    "G8",
-    "GR",
     "Mannschaftsraum",
     "Fahrerraum"
    ]
@@ -215,16 +165,6 @@
    "img": "images/10c552e1387204d6.jpg",
    "rooms": {},
    "avail": [
-    "G1",
-    "G2",
-    "G3",
-    "G4",
-    "G5",
-    "G6",
-    "G7",
-    "G8",
-    "GR",
-    "Mannschaftsraum",
     "Fahrerraum"
    ]
   }
@@ -238,6 +178,7 @@
     "Spreizer"
    ],
    "desc": "",
+   "grp": "",
    "img": "",
    "pl": [
     {
@@ -268,6 +209,7 @@
     "Handsäge"
    ],
    "desc": "Zum durchtrennen von Ästen",
+   "grp": "",
    "img": "images/bmx3u9lhl2.jpg",
    "pl": [
     {
@@ -309,6 +251,7 @@
     "Motorsäge"
    ],
    "desc": "Motorkettensäge zum durchtrennen von Holz.",
+   "grp": "",
    "img": "images/bmx3u9lhl2.jpg",
    "pl": [
     {
@@ -340,6 +283,7 @@
     "Tool"
    ],
    "desc": "",
+   "grp": "",
    "img": "",
    "pl": [
     {
@@ -360,6 +304,7 @@
     "Sprung"
    ],
    "desc": "",
+   "grp": "",
    "img": "",
    "pl": [
     {
