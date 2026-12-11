@@ -6,83 +6,122 @@
 <meta name="theme-color" content="#c8102e">
 <title>Feuerwehr Geräte-Finder</title>
 <style>
-:root{--bg:#f3f4f7;--card:#fff;--tx:#14161b;--mu:#667085;--bd:#e6e8ee;--hi:#ffd84d;--ac:#d4132b;--soft:#eceef3;--acs:#fdeaec;--sh:0 1px 2px rgba(16,24,40,.05),0 6px 20px rgba(16,24,40,.06);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0e11;--card:#16181d;--tx:#eceef3;--mu:#98a0ae;--bd:#262a33;--soft:#232730;--acs:#33191d;--sh:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0d0e11;--card:#16181d;--tx:#eceef3;--mu:#98a0ae;--bd:#262a33;--soft:#232730;--acs:#33191d;--sh:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}
+:root{--bg:#f2f5fb;--card:#fff;--tx:#161a24;--mu:#64708a;--bd:#e3e8f2;--hi:#ffd84d;--ac:#e11d48;--ac2:#ff8a3d;--soft:#e9eefa;--acs:#fde7ec;--sh:0 1px 2px rgba(20,30,60,.05),0 8px 24px rgba(20,30,60,.08);--top:150px;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0e16;--card:#151a26;--tx:#edf0f7;--mu:#98a3bb;--bd:#252c3d;--soft:#212939;--acs:#35171f;--sh:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0e16;--card:#151a26;--tx:#edf0f7;--mu:#98a3bb;--bd:#252c3d;--soft:#212939;--acs:#35171f;--sh:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.4);color-scheme:dark}
 @supports (color:color-mix(in srgb,red,blue)){:root{--acs:color-mix(in srgb,var(--ac) 11%,var(--card))}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
-body{background:var(--bg);color:var(--tx);font:16px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-weight:700;margin:0;letter-spacing:-.02em;line-height:1.15}
+body{background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+@supports (background:color-mix(in srgb,red,blue)){body{background:radial-gradient(900px 340px at 85% -120px,color-mix(in srgb,var(--ac2) 16%,transparent),transparent),radial-gradient(700px 300px at -10% 120px,color-mix(in srgb,#6366f1 9%,transparent),transparent),var(--bg)}}
+h1,h2,h3{font-weight:800;margin:0;letter-spacing:-.02em;line-height:1.15}
 small{display:block}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);padding:14px 16px 8px;border-bottom:1px solid var(--bd)}
-@supports (backdrop-filter:blur(8px)){header{background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:saturate(1.5) blur(16px);backdrop-filter:saturate(1.5) blur(16px)}}
-header>*{max-width:720px;margin-left:auto;margin-right:auto}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:linear-gradient(120deg,var(--ac),#ff7a45);color:#fff;padding:14px 16px 10px;box-shadow:0 6px 20px rgba(225,29,72,.22)}
+@supports (color:color-mix(in srgb,red,blue)){header{background:linear-gradient(120deg,var(--ac) 0%,color-mix(in srgb,var(--ac) 55%,#ff9f43) 100%);box-shadow:0 6px 20px color-mix(in srgb,var(--ac) 28%,transparent)}}
+header>*{max-width:880px;margin-left:auto;margin-right:auto}
 header h1{font-size:24px;display:flex;align-items:center;gap:10px}
-header h1::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--ac);transform:rotate(45deg);flex:none}
-header p{margin:2px 0 0;color:var(--mu);font-size:14px}
-nav{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+header h1::before{content:"";width:13px;height:13px;border-radius:4px;background:var(--hi);transform:rotate(45deg);flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+header p{margin:2px 0 0;color:#ffffffd9;font-size:14px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
-nav button{flex:none;background:transparent;color:var(--mu);border:0;padding:9px 15px;font:inherit;font-weight:600;font-size:14px;border-radius:999px;cursor:pointer;white-space:nowrap}
-nav button.on{background:var(--tx);color:var(--bg)}
-main{max-width:720px;margin:0 auto;padding:16px 16px 96px}
-#bar{max-width:720px;margin:0 auto;padding:12px 16px 0}
+nav button{flex:none;background:rgba(255,255,255,.16);color:#fff;border:0;padding:8px 15px;font:inherit;font-weight:700;font-size:14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+nav button.on{background:#fff;color:var(--ac)}
+main{max-width:880px;margin:0 auto;padding:16px 16px 96px}
+#bar{max-width:880px;margin:0 auto;padding:12px 16px 0}
 button{font:inherit;cursor:pointer;touch-action:manipulation}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--ac) 45%,transparent);outline-offset:2px}
 .sbox{position:relative}
-.sbox svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:22px;height:22px;stroke:var(--mu);fill:none;stroke-width:2;stroke-linecap:round;pointer-events:none}
-.big{width:100%;height:56px;font-size:17px;padding:0 16px 0 48px;border:1px solid var(--bd);border-radius:18px;background:var(--card);color:var(--tx);box-shadow:var(--sh)}
-.big:focus{border-color:var(--ac);outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 18%,transparent),var(--sh)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.sbox svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:22px;height:22px;stroke:var(--ac);fill:none;stroke-width:2.2;stroke-linecap:round;pointer-events:none}
+.big{width:100%;height:56px;font-size:17px;padding:0 16px 0 48px;border:2px solid transparent;border-radius:18px;background:var(--card);color:var(--tx);box-shadow:var(--sh)}
+.big:focus{border-color:var(--ac);outline:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.pill{flex:none;min-height:40px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 14px;border-radius:999px;font-weight:600;font-size:14px}
-.pill span{color:var(--mu);font-weight:500;margin-left:4px}
-.pill.on{background:var(--ac);border-color:var(--ac);color:#fff}
-.pill.on span{color:#ffffffcc}
-.sech{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:22px 4px 4px;font-weight:700}
-.sech span{font-weight:500;margin-left:6px}
+.pill{flex:none;min-height:40px;border:2px solid transparent;background:var(--card);color:var(--tx);padding:6px 14px;border-radius:999px;font-weight:700;font-size:14px;box-shadow:var(--sh);display:flex;align-items:center}
+.pill i{width:10px;height:10px;border-radius:50%;background:var(--c,var(--ac));margin-right:8px;flex:none}
+.pill span{color:var(--mu);font-weight:600;margin-left:6px}
+.pill.on{background:var(--c,var(--ac));color:#fff}
+.pill.on i{background:#fff}
+.pill.on span{color:#ffffffd0}
+.sech{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--c,var(--mu));margin:22px 4px 4px;font-weight:800}
+.sech::before{content:"";width:14px;height:4px;border-radius:2px;background:var(--c,var(--mu))}
+.sech span{color:var(--mu);font-weight:600}
 .card{display:block;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;margin:10px 0;width:100%;text-align:left;color:inherit;box-shadow:var(--sh)}
+.card.g{border-left:6px solid var(--c,transparent)}
 button.card{transition:transform .12s ease,box-shadow .12s ease;font:inherit}
 button.card:active{transform:scale(.985)}
-@media (hover:hover){button.card:hover{box-shadow:0 2px 4px rgba(16,24,40,.06),0 10px 28px rgba(16,24,40,.12)}}
+@media (hover:hover){button.card:hover{box-shadow:0 2px 4px rgba(20,30,60,.06),0 12px 30px rgba(20,30,60,.14)}}
 .row{display:flex!important;gap:14px;align-items:center}
 .row>div{flex:1;min-width:0}
-.row img{width:64px;height:64px;object-fit:cover;border-radius:12px;background:var(--soft);flex:none}
-.row b{font-weight:600}
+.row img{width:64px;height:64px;object-fit:cover;border-radius:14px;background:var(--soft);flex:none}
+.row b{font-weight:700}
 .row small,.mu{color:var(--mu)}
-.chev{width:18px;height:18px;stroke:var(--mu);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.chev{width:18px;height:18px;stroke:var(--ac);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .hero{width:100%;max-height:60vh;object-fit:contain;background:var(--card);border:1px solid var(--bd);border-radius:20px;box-shadow:var(--sh)}
-.pri,.sec,.dng{min-height:48px;border-radius:14px;padding:11px 18px;border:0;font-weight:600}
-.pri{background:var(--ac);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--ac) 32%,transparent)}
+.pri,.sec,.dng{min-height:48px;border-radius:14px;padding:11px 18px;border:0;font-weight:700}
+.pri{background:linear-gradient(135deg,var(--ac),#ff7a45);color:#fff;box-shadow:0 8px 18px color-mix(in srgb,var(--ac) 30%,transparent)}
+@supports (color:color-mix(in srgb,red,blue)){.pri{background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#ff9f43))}}
 .sec{background:var(--soft);color:var(--tx)}
 .dng{background:var(--acs);color:var(--ac)}
-button:disabled{opacity:.45}
+button:disabled{opacity:.4}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
 .btns>*{flex:1;min-width:140px}
-.q{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:16px}
-.qty{float:right;background:var(--soft);color:var(--tx);padding:2px 11px;border-radius:999px;font-weight:700;font-size:14px}
-label{display:block;font-size:13px;font-weight:600;color:var(--mu);margin:12px 0 0}
+.q{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-top:16px}
+.qty,.qty2{float:right;background:var(--hi);color:#1c1c1e;padding:2px 11px;border-radius:999px;font-weight:800;font-size:14px}
+.qty2{float:none;margin-left:10px;display:inline-block;vertical-align:middle}
+label{display:block;font-size:13px;font-weight:700;color:var(--mu);margin:12px 0 0}
 input,select,textarea{display:block;width:100%;font:inherit;padding:11px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);margin-top:4px}
 input[type=checkbox]{display:inline-block;width:auto;margin:0 8px 0 0;accent-color:var(--ac)}
 input[type=color]{height:44px;padding:3px}
 label.chk{color:var(--tx);font-weight:600;font-size:16px;margin:0}
 textarea{min-height:76px}
-.blk{border:1px solid var(--bd);border-radius:16px;padding:6px 14px 10px;margin:12px 0;background:var(--card)}
+.blk{border:1px solid var(--bd);border-left:5px solid var(--hi);border-radius:16px;padding:6px 14px 10px;margin:12px 0;background:var(--card)}
 .g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
 .th{width:56px!important;height:44px!important}
-.patch{display:inline-block;background:var(--hi);color:#1c1c1e;border-radius:12px;padding:8px 13px;font-weight:600;line-height:1.25}
-.patch b{display:block;font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.patch{display:inline-block;background:var(--hi);color:#1c1c1e;border-radius:12px;padding:7px 12px;font-weight:600;line-height:1.25}
+.patch b{display:block;font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
 .patch span{display:block;font-size:14px;font-weight:500}
-.viewer img{width:100%;max-height:62vh;max-height:62dvh;object-fit:contain;background:var(--card);border:1px solid var(--bd);border-radius:20px;box-shadow:var(--sh)}
-.cap{font-size:19px;margin:12px 0 0;font-weight:600}
-.dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
+/* Einseiten-Ansicht */
+.stage{display:flex;flex-direction:column;gap:10px;height:calc(100vh - var(--top) - 14px);height:calc(100dvh - var(--top) - 14px);min-height:340px;max-height:900px}
+.stage .top{flex:none}
+.stage .top h2{font-size:26px}
+.kick{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ac);font-weight:800;display:block}
+.tag{display:inline-block;background:var(--c,var(--ac));color:#fff;border-radius:999px;padding:2px 11px;font-size:13px;font-weight:700;margin-top:6px}
+.row2{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.x{background:var(--soft);color:var(--tx);border:0;border-radius:50%;width:40px;height:40px;font-size:18px;flex:none;line-height:1}
+.fill{flex:1;min-height:0;display:flex}
+.fill img,.fill .noimg{width:100%;height:100%;object-fit:contain;border-radius:20px;background:var(--card);box-shadow:var(--sh);border:1px solid var(--bd)}
+.fill .noimg{display:flex;align-items:center;justify-content:center;color:var(--mu);font-weight:600;text-align:center;padding:16px}
+.foot{display:flex;gap:10px;flex:none}
+.foot>*{flex:1}
+.capbox{flex:none;text-align:center}
+.cap{font-size:18px;margin:0;font-weight:700}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:8px}
 .dots i{width:8px;height:8px;border-radius:99px;background:var(--bd);transition:width .2s}
 .dots i.on{width:22px;background:var(--ac)}
-.rg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.rg .card{margin:0;text-align:center}
+.scroll{overflow:auto;min-height:0;-webkit-overflow-scrolling:touch}
+.scroll.grow{flex:1}
+.scroll.cap40{flex:none;max-height:38%}
+.clip{margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:none}
+.rooms{flex:none}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rg .rl{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin:2px 2px 0}
+.rtile{display:flex!important;align-items:center;gap:10px;padding:7px 10px;margin:0;border-left:6px solid var(--c);border-radius:14px;text-align:left;min-height:52px}
+.rtile img{width:48px;height:36px;object-fit:cover;border-radius:8px;flex:none}
+.rtile b{display:block;line-height:1.1}
+.rtile small{font-size:12px;color:var(--mu)}
+/* breite Fahrzeug-Kacheln */
+.vgrid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.vgrid{grid-template-columns:1fr 1fr}}
+.vtile{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,var(--c),#1f2937);box-shadow:var(--sh);text-align:left;color:#fff}
+@supports (color:color-mix(in srgb,red,blue)){.vtile{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 45%,#000))}}
+.vtile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vtile .ini{position:absolute;right:18px;top:8px;font-size:54px;font-weight:900;opacity:.25;letter-spacing:-.04em}
+.vt-over{position:absolute;left:0;right:0;bottom:0;padding:38px 16px 14px;background:linear-gradient(to top,rgba(0,0,0,.72),transparent)}
+.vt-over b{font-size:22px;font-weight:800;letter-spacing:-.01em;display:block}
+.vt-over small{opacity:.9;font-size:13px}
 .adm{background:var(--hi);color:#1c1c1e;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;font-weight:600;border-radius:16px}
 .adm .pri{min-height:36px;padding:6px 14px;background:#1c1c1e;color:#fff;box-shadow:none;border-radius:999px}
-details.card>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details.card>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .tgl{position:relative;display:inline-block;width:56px;height:32px;flex:none;touch-action:pan-y;margin:0}
 .tgl input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;background:transparent;opacity:0;cursor:pointer}
 .tgl span{position:absolute;inset:0;border-radius:16px;background:var(--bd);transition:background .2s;pointer-events:none}
@@ -99,10 +138,16 @@ details.card>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex
 .annbar .sw{width:44px;min-width:44px;padding:0;border-radius:50%}
 .annbar .sw.on{outline:3px solid #fff;outline-offset:3px}
 .annbar .pri{background:var(--ac);border-color:var(--ac)}
-#tg{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;border:1px solid var(--bd);background:var(--card);font-size:21px;line-height:1;padding:0;box-shadow:var(--sh);z-index:5}
-@supports (backdrop-filter:blur(8px)){#tg{background:color-mix(in srgb,var(--card) 80%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}}
+#tg{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;border:2px solid var(--bd);background:var(--card);font-size:21px;line-height:1;padding:0;box-shadow:var(--sh);z-index:5}
+body.detail #tg{display:none}
+body.detail header{padding:8px 16px 6px}
+body.detail header p{display:none}
+body.detail header h1{font-size:19px}
+body.detail nav{padding:8px 0 2px}
+body.detail main{padding:12px 16px 8px}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:12px 18px;border-radius:14px;display:none;max-width:min(92vw,440px);font-weight:500;box-shadow:0 10px 30px #0005;z-index:30;text-align:center}
-@media(max-width:480px){header h1{font-size:21px}.q{font-size:23px}.btns>*{min-width:100%}}
+@media(min-width:700px){#out{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}#out>.sech,#out>p,#out>.stage{grid-column:1/-1}}
+@media(max-width:480px){header h1{font-size:21px}.q{font-size:23px}.btns>*{min-width:100%}.foot>*{min-width:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -124,6 +169,8 @@ const demo=()=>({cfg:{title:'Geräte-Finder',sub:'Wo ist was verlastet?',accent:
  items:[{id:'i1',name:'Motorkettensäge',syn:['Kettensäge','Säge','Stihl'],desc:'Beispiel – bitte ersetzen oder löschen.',img:'',pl:[{v:'v1',qty:1,side:'rechts',h:'unten',room:'G2',txt:'',steps:[]}]}]});
 const STATIC=!(window.claude&&claude.use);
 const CH='<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',SRCH='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+const PAL=['#e11d48','#f97316','#d99a00','#16a34a','#0ea5e9','#6366f1','#a855f7','#ec4899','#14b8a6'];
+const gcol=n=>PAL[[...String(n)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7)%PAL.length];
 const SAN=t=>String(t==null?'':t).replace(/[^\w.~:@+-]/g,''),okImg=u=>/^\/_blob\/[0-9a-f]{32}$/.test(u||'')||(STATIC&&/^(images\/[\w.-]+|data:image\/jpeg;base64,[A-Za-z0-9+\/=]+)$/.test(u||''))?u:'';
 const nI=(id,o)=>({id:SAN(id),name:String(o.name||''),syn:Array.isArray(o.syn)?o.syn.map(String):[],desc:String(o.desc||''),grp:String(o.grp||'').slice(0,60),img:okImg(o.img),pl:(Array.isArray(o.pl)?o.pl:[]).map(p=>({v:SAN(p.v),qty:+p.qty||1,side:String(p.side||''),h:String(p.h||''),room:String(p.room||''),txt:String(p.txt||''),steps:(Array.isArray(p.steps)?p.steps:[]).map(t=>({img:okImg(t.img),c:String(t.c||'')}))}))});
 const nV=(id,o)=>({id:SAN(id),name:String(o.name||''),info:String(o.info||''),img:okImg(o.img),rooms:Object.fromEntries(Object.entries(o.rooms&&typeof o.rooms==='object'?o.rooms:{}).filter(([k])=>ALLROOMS.includes(k)).map(([k,u])=>[k,okImg(u)]).filter(([k,u])=>u)),avail:canon(Array.isArray(o.avail)?o.avail:PRESET.g)});
@@ -269,7 +316,7 @@ function render(){
  if(!ADMIN&&!['search','browse'].includes(V.tab))V.tab='search';const T=[['search','Suchen'],['browse','Fahrzeuge'],...(ADMIN?[['items','Gegenstände verwalten'],['vehicles','Fahrzeuge verwalten'],['cfg','Einstellungen']]:[])];
  $('#nav').innerHTML=T.map(t=>`<button class="${V.tab===t[0]?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('');
  $('#app').innerHTML=({search:vSearch,browse:vBrowse,items:vItems,vehicles:vVeh,cfg:vCfg})[V.tab]();
- if(V.tab==='search')showList();
+ if(V.tab==='search')showList();setDetail();
 }
 function go(t){V.tab=t;D=DV=null;V.from=null;if(t==='browse'){B.v=null;B.r=null}render()}
 
@@ -277,10 +324,11 @@ function go(t){V.tab=t;D=DV=null;V.from=null;if(t==='browse'){B.v=null;B.r=null}
 function vSearch(){return `<div class="sbox">${SRCH}<input id="q" class="big" type="search" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter')this.blur()" placeholder="Gegenstand suchen …" value="${esc(V.q)}" oninput="V.q=this.value;V.from=null;V.sel=null;V.ok=false;V.pl=null;showList()" autocomplete="off"></div><div id="chips" class="chips"></div><div id="out"></div>`}
 const gOf=i=>S.cfg.groups.includes(i.grp)?i.grp:'';
 function chipsHtml(){const G=S.cfg.groups;if(!G.length)return'';
- const n=g=>S.items.filter(i=>g==='*'||gOf(i)===g).length,c=(k,l,i)=>`<button class="pill${V.g===k?' on':''}" onclick="setG(${i})">${esc(l)}<span>${n(k)}</span></button>`;
- return c('*','Alle',-1)+G.map((g,i)=>c(g,g,i)).join('')+(S.items.some(i=>!gOf(i))?c('','Ohne Gruppe',-2):'')}
+ const n=g=>S.items.filter(i=>g==='*'||gOf(i)===g).length,c=(k,l,i,col)=>`<button class="pill${V.g===k?' on':''}" style="--c:${col}" onclick="setG(${i})"><i></i>${esc(l)}<span>${n(k)}</span></button>`;
+ return c('*','Alle',-1,'#e11d48')+G.map((g,i)=>c(g,g,i,gcol(g))).join('')+(S.items.some(i=>!gOf(i))?c('','Ohne Gruppe',-2,'#64748b'):'')}
 function setG(i){const G=S.cfg.groups;V.g=i===-1?'*':i===-2?'':G[i];V.sel=null;V.ok=false;V.pl=null;V.from=null;showList()}
-function showList(){
+function showList(){showList0();setDetail()}
+function showList0(){
  const o=$('#out');if(!o)return;
  if(V.g!=='*'&&V.g!==''&&!S.cfg.groups.includes(V.g))V.g='*';
  const ch=$('#chips');if(ch){ch.innerHTML=chipsHtml();ch.style.display=V.sel?'none':''}
@@ -293,18 +341,18 @@ function showList(){
   
   const pool=V.g==='*'?S.items:S.items.filter(i=>gOf(i)===V.g);
   const r=pool.map(x=>{let sc=0;[x.name,...x.syn].forEach(n=>{const m=nz(n);sc=Math.max(sc,m===q?3:m.startsWith(q)?2:m.includes(q)?1:0)});return{x,sc}}).filter(a=>a.sc).sort((a,b)=>b.sc-a.sc);
-  const card=a=>`<button class="card row" onclick="chooseItem('${a.x.id}')"><img src="${a.x.img||ph('Kein Bild')}" alt=""><div><b>${esc(a.x.name)}</b><small>${esc(a.x.syn.join(', '))}</small></div>${CH}</button>`;
+  const card=a=>`<button class="card row g" style="--c:${gOf(a.x)?gcol(gOf(a.x)):'transparent'}" onclick="chooseItem('${a.x.id}')"><img src="${a.x.img||ph('Kein Bild')}" alt=""><div><b>${esc(a.x.name)}</b><small>${esc(a.x.syn.join(', '))}</small></div>${CH}</button>`;
   if(!r.length)o.innerHTML='<p class="mu">Nichts gefunden. Unter „Gegenstände verwalten“ kannst du ein Synonym ergänzen.</p>';
-  else if(!q&&V.g==='*'&&S.cfg.groups.length)o.innerHTML=[...S.cfg.groups,''].map(g=>[g,r.filter(a=>gOf(a.x)===g)]).filter(x=>x[1].length).map(([g,l])=>`<h3 class="sech">${esc(g||'Ohne Gruppe')}<span>${l.length}</span></h3>`+l.map(card).join('')).join('');
+  else if(!q&&V.g==='*'&&S.cfg.groups.length)o.innerHTML=[...S.cfg.groups,''].map(g=>[g,r.filter(a=>gOf(a.x)===g)]).filter(x=>x[1].length).map(([g,l])=>`<h3 class="sech" style="--c:${g?gcol(g):'#94a3b8'}">${esc(g||'Ohne Gruppe')}<span>${l.length}</span></h3>`+l.map(card).join('')).join('');
   else o.innerHTML='<p class="mu">'+(q?r.length+' Treffer':(V.g==='*'?'Alle Gegenstände':V.g===''?'Ohne Gruppe':esc(V.g))+' ('+r.length+')')+'</p>'+r.map(card).join('');
   return}
  if(!V.ok){
-  o.innerHTML=`<p class="q">Ist das der richtige Gegenstand?</p><img class="hero" src="${it.img||ph('Kein Bild')}" alt="${esc(it.name)}"><h2 style="font-size:30px;margin-top:10px">${esc(it.name)}</h2><p class="mu">${esc(it.desc)}</p><div class="btns"><button class="pri" onclick="V.ok=true;showList()">Ja, richtig</button><button class="sec" onclick="V.sel=null;showList()">Nein, zurück zur Liste</button></div>`;return}
+  o.innerHTML=`<div class="stage"><div class="top"><span class="kick">Ist das der richtige Gegenstand?</span><h2>${esc(it.name)}</h2>${gOf(it)?`<span class="tag" style="--c:${gcol(gOf(it))}">${esc(gOf(it))}</span>`:''}</div><div class="fill"><img src="${it.img||ph('Kein Bild')}" alt="${esc(it.name)}"></div>${it.desc?`<p class="mu clip">${esc(it.desc)}</p>`:''}<div class="foot"><button class="pri" onclick="V.ok=true;showList()">Ja, richtig</button><button class="sec" onclick="V.sel=null;showList()">Nein</button></div></div>`;return}
  const p=V.pl!=null?it.pl[V.pl]:null;
  if(!p){
-  o.innerHTML=`<h2 style="font-size:30px;margin:14px 0 4px">${esc(it.name)}</h2><p class="mu">Verlastet auf:</p>`+(it.pl.length?it.pl.map((p,i)=>{const v=veh(p.v),ri=(v.rooms||{})[p.room];return `<button class="card row" onclick="V.pl=${i};V.step=0;showList()">${ri?`<img src="${ri}" alt="">`:''}<div><span class="qty">${p.qty}×</span><h3 style="font-size:24px">${esc(v.name)}</h3><div style="margin:4px 0">${loc(p)}</div>${p.txt?`<div>${esc(p.txt)}</div>`:''}<small>${p.steps.length?'Bildverlauf ansehen':'Kein Bildverlauf hinterlegt'}</small></div>${CH}</button>`}).join(''):'<p class="mu">Noch keinem Fahrzeug zugeordnet.</p>')+`<div class="btns"><button class="sec" onclick="V.ok=false;showList()">Zurück</button></div>`;return}
+  o.innerHTML=`<div class="stage"><div class="top"><span class="kick">Verlastet auf</span><h2>${esc(it.name)}</h2></div><div class="scroll grow">`+(it.pl.length?it.pl.map((p,i)=>{const v=veh(p.v),ri=(v.rooms||{})[p.room];return `<button class="card row" onclick="V.pl=${i};V.step=0;showList()">${ri?`<img src="${ri}" alt="">`:''}<div><span class="qty">${p.qty}×</span><h3 style="font-size:22px">${esc(v.name)}</h3><div style="margin:4px 0">${loc(p)}</div>${p.txt?`<div>${esc(p.txt)}</div>`:''}<small>${p.steps.length?'Bildverlauf ansehen':'Kein Bildverlauf hinterlegt'}</small></div>${CH}</button>`}).join(''):'<p class="mu">Noch keinem Fahrzeug zugeordnet.</p>')+`</div><div class="foot"><button class="sec" onclick="V.ok=false;showList()">Zurück</button></div></div>`;return}
  const v=veh(p.v),st=p.steps.length?p.steps:[{img:(v.rooms&&v.rooms[p.room])||v.img,c:p.txt||'Kein Bildverlauf hinterlegt'}],i=Math.min(V.step,st.length-1);
- o.innerHTML=`<div class="viewer"><h2 style="font-size:28px;margin:14px 0 4px">${esc(it.name)} auf ${esc(v.name)}</h2><div>${loc(p)} ${p.qty}×</div><img src="${st[i].img||ph('Kein Bild')}" alt="" style="margin-top:10px"><p class="cap">${esc(st[i].c)}</p><small>Schritt ${i+1} von ${st.length}</small><div class="dots">${st.map((s,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><div class="btns"><button id="pv" class="sec" ${i?'':'disabled'} onclick="V.step=${i-1};showList()">Zurück</button><button id="nx" class="pri" ${i<st.length-1?'':'data-last="1"'} onclick="${i<st.length-1?`V.step=${i+1};showList()`:'newSearch()'}">Weiter</button></div><button class="sec" style="width:100%" onclick="${V.from==='browse'?'newSearch()':'V.pl=null;showList()'}">${V.from==='browse'?'Zurück zum Raum':'Zurück zu den Fahrzeugen'}</button></div>`;
+ o.innerHTML=`<div class="stage viewer"><div class="top"><div class="row2"><div><span class="kick">${esc(v.name)}</span><h2>${esc(it.name)}</h2></div><button class="x" aria-label="Schließen" onclick="${V.from==='browse'?'newSearch()':'V.pl=null;showList()'}">✕</button></div><div style="margin-top:6px">${loc(p)}<span class="qty2">${p.qty}×</span></div></div><div class="fill"><img src="${st[i].img||ph('Kein Bild')}" alt=""></div><div class="capbox"><p class="cap">${esc(st[i].c)}</p><div class="dots">${st.map((s,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div></div><div class="foot"><button id="pv" class="sec" ${i?'':'disabled'} onclick="V.step=${i-1};showList()">Zurück</button><button id="nx" class="pri" ${i<st.length-1?'':'data-last="1"'} onclick="${i<st.length-1?`V.step=${i+1};showList()`:'newSearch()'}">Weiter</button></div></div>`;
 }
 let B={v:null,r:null};
 const plural=n=>n===1?'1 Gegenstand':n+' Gegenstände';
@@ -314,18 +362,22 @@ function vBrowse(){
  if(LOAD)return'<p class="mu">Daten werden geladen …</p>';
  if(NOACC)return'<p class="mu">Die Daten konnten nicht geladen werden. Bitte Seite neu laden.</p>';
  const v=S.vehicles.find(x=>x.id===B.v);
- if(!v){B.v=null;B.r=null;return S.vehicles.length?S.vehicles.map(x=>`<button class="card row" onclick="B.v='${x.id}';B.r=null;render();window.scrollTo(0,0)"><img src="${x.img||ph('Kein Bild')}" alt=""><div><b>${esc(x.name)}</b><small>${esc(x.info)}</small></div>${CH}</button>`).join(''):'<p class="mu">Noch keine Fahrzeuge eingetragen.</p>'}
+ if(!v){B.v=null;B.r=null;return S.vehicles.length?'<div class="vgrid">'+S.vehicles.map(x=>`<button class="vtile" style="--c:${gcol(x.name)}" onclick="B.v='${x.id}';B.r=null;render()">${x.img?`<img src="${x.img}" alt="">`:`<span class="ini">${esc(x.name.replace(/[^A-Za-z0-9ÄÖÜäöü]/g,'').slice(0,3).toUpperCase())}</span>`}<div class="vt-over"><b>${esc(x.name)}</b>${x.info?`<small>${esc(x.info)}</small>`:''}</div></button>`).join('')+'</div>':'<p class="mu">Noch keine Fahrzeuge eingetragen.</p>'}
  const here=k=>S.items.map(i=>({i,pi:i.pl.findIndex(p=>p.v===v.id&&p.room===k)})).filter(a=>a.pi>=0);
  if(!B.r||!v.avail.includes(B.r)){
   B.r=null;
-  const rb=k=>`<button class="card" onclick="B.r='${k}';render();window.scrollTo(0,0)">${v.rooms[k]?`<img src="${v.rooms[k]}" alt="" style="width:100%;height:56px;object-fit:cover;border-radius:6px;margin-bottom:6px">`:''}<b>${k}</b><small>${plural(here(k).length)}</small></button>`;
+  const col=k=>sideOf(k)==='Fahrerseite'?'#2563eb':sideOf(k)==='Beifahrerseite'?'#16a34a':'#a855f7';
+  const rb=k=>`<button class="card rtile" style="--c:${col(k)}" onclick="B.r='${k}';render()">${v.rooms[k]?`<img src="${v.rooms[k]}" alt="">`:''}<div><b>${k}</b><small>${plural(here(k).length)}</small></div></button>`;
   const pairs=Object.values(PAIRS).filter(m=>v.avail.includes(m[0])),others=v.avail.filter(k=>!/^G[1-8]$/.test(k));
-  return `<button class="sec" onclick="B.v=null;render()">Alle Fahrzeuge</button><h2 style="font-size:30px;margin:12px 0 4px">${esc(v.name)}</h2><p class="mu">${esc(v.info)}</p>${v.img?`<img class="hero" style="max-height:40vh" src="${v.img}" alt="">`:''}`
-   +(pairs.length?`<div class="rg" style="margin-top:12px"><span class="mu">Fahrerseite</span><span class="mu">Beifahrerseite</span>${pairs.map(m=>rb(m[0])+rb(m[1])).join('')}</div>`:'')
-   +`<div class="rg" style="margin-top:12px">${others.map(rb).join('')}</div>`}
+  return `<div class="stage"><div class="top"><div class="row2"><div><span class="kick">Fahrzeug</span><h2>${esc(v.name)}</h2>${v.info?`<small class="mu">${esc(v.info)}</small>`:''}</div><button class="x" aria-label="Zurück" onclick="B.v=null;render()">✕</button></div></div>`
+   +`<div class="fill">${v.img?`<img src="${v.img}" alt="">`:'<div class="noimg">Kein Fahrzeugfoto hinterlegt</div>'}</div><div class="rooms">`
+   +(pairs.length?`<div class="rg"><span class="rl" style="color:#2563eb">Fahrerseite</span><span class="rl" style="color:#16a34a">Beifahrerseite</span>${pairs.map(m=>rb(m[0])+rb(m[1])).join('')}</div>`:'')
+   +(others.length?`<div class="rg" style="margin-top:8px">${others.map(rb).join('')}</div>`:'')+`</div></div>`}
  const ph1=v.rooms[B.r],its=here(B.r),sd=sideOf(B.r);
- return `<button class="sec" onclick="B.r=null;render()">Zurück zu ${esc(v.name)}</button><h2 style="font-size:30px;margin:12px 0 4px">${/^G/.test(B.r)?'Geräteraum ':''}${B.r}${sd?' ('+sd+')':''}</h2><p class="mu">${esc(v.name)}</p>${ph1?`<img class="hero" src="${ph1}" alt="">`:'<p class="mu">Für diesen Raum ist noch kein Foto hinterlegt.</p>'}<h3 style="font-size:22px;margin:14px 0 0">Inhalt (${its.length})</h3>`
-  +(its.length?its.map(a=>{const q=a.i.pl[a.pi],t=posTxt(q);return `<button class="card row" onclick="openPl('${a.i.id}',${a.pi})"><img src="${a.i.img||ph('Kein Bild')}" alt=""><div><b>${esc(a.i.name)}</b><small>${q.qty}×${t?' · '+esc(t):''}</small></div>${CH}</button>`}).join(''):'<p class="mu">Noch keine Gegenstände eingetragen.</p>');
+ return `<div class="stage"><div class="top"><div class="row2"><div><span class="kick">${esc(v.name)}</span><h2>${/^G/.test(B.r)?'Geräteraum ':''}${B.r}${sd?' · '+sd:''}</h2></div><button class="x" aria-label="Zurück" onclick="B.r=null;render()">✕</button></div></div>`
+  +`<div class="fill">${ph1?`<img src="${ph1}" alt="">`:'<div class="noimg">Für diesen Raum ist noch kein Foto hinterlegt</div>'}</div>`
+  +`<div class="scroll cap40"><span class="kick" style="margin:0 2px 2px">Inhalt (${its.length})</span>`
+  +(its.length?its.map(a=>{const q=a.i.pl[a.pi],t=posTxt(q);return `<button class="card row g" style="--c:${gOf(a.i)?gcol(gOf(a.i)):'transparent'};margin:6px 0;padding:10px" onclick="openPl('${a.i.id}',${a.pi})"><img src="${a.i.img||ph('Kein Bild')}" alt="" style="width:44px;height:44px"><div><b>${esc(a.i.name)}</b><small>${q.qty}×${t?' · '+esc(t):''}</small></div>${CH}</button>`}).join(''):'<p class="mu" style="margin:6px 2px">Noch keine Gegenstände eingetragen.</p>')+`</div></div>`;
 }
 /* Text-Import */
 let IMP={txt:'',res:null};
@@ -389,18 +441,24 @@ function doImport(){const r=IMP.res;if(!r){toast('Bitte zuerst auf „Prüfen“
  r.vehicles.forEach(v=>{const i=S.vehicles.findIndex(x=>x.id===v.id);if(i<0)S.vehicles.push(v);else S.vehicles[i]=v;wr(()=>DB.doc('vehicles/'+v.id).set(v))});
  r.items.forEach(o=>{const i=S.items.findIndex(x=>x.id===o.id);if(i<0)S.items.push(o);else S.items[i]=o;wr(()=>DB.doc('items/'+o.id).set(o))});
  S.vehicles.sort(byName);S.items.sort(byName);IMP={txt:'',res:null};render();toast('Import fertig: '+r.items.length+' Gegenstände, '+r.vehicles.length+' Fahrzeuge.')}
+function setTop(){const m=document.querySelector('main');if(m)document.documentElement.style.setProperty('--top',Math.round(m.getBoundingClientRect().top+window.scrollY+12)+'px')}
+function setDetail(){const d=(V.tab==='search'&&!!V.sel)||(V.tab==='browse'&&!!B.v),was=document.body.classList.contains('detail');
+ document.body.classList.toggle('detail',d);const sb=document.querySelector('.sbox');if(sb)sb.style.display=V.tab==='search'&&V.sel?'none':'';
+ if(d&&!was)window.scrollTo(0,0);setTop()}
+addEventListener('resize',setTop);
 function newSearch(){if(V.from==='browse'){V.from=null;V.sel=null;V.ok=false;V.pl=null;V.step=0;V.tab='browse';render();window.scrollTo(0,0);return}V.q='';V.sel=null;V.ok=false;V.pl=null;V.step=0;render();const q=$('#q');if(q)q.focus();window.scrollTo(0,0)}
 function chooseItem(id){V.from=null;V.sel=id;V.ok=false;V.pl=null;showList();window.scrollTo(0,0)}
 
 /* Gegenstände */
 function grpSave(ch){save();(ch||[]).forEach(o=>wr(()=>DB.doc('items/'+o.id).set(o)))}
+function grpItem(i,id,on){const g=S.cfg.groups[i],x=S.items.find(y=>y.id===id);if(!x)return;x.grp=on?g:(x.grp===g?'':x.grp);wr(()=>DB.doc('items/'+id).set(x));const c=$('#gc'+i);if(c)c.textContent=S.items.filter(y=>y.grp===g).length}
 function grpAdd(){const t=$('#gnew'),n=(t&&t.value||'').trim().slice(0,60);if(!n)return;if(S.cfg.groups.includes(n)){toast('Die Gruppe gibt es schon.');return}S.cfg.groups.push(n);grpSave();render()}
 function grpRename(i,v){v=v.trim().slice(0,60);const old=S.cfg.groups[i];if(!v||v===old||S.cfg.groups.includes(v)){render();return}S.cfg.groups[i]=v;const ch=S.items.filter(x=>x.grp===old);ch.forEach(x=>x.grp=v);grpSave(ch);render()}
 function grpMove(i,d){const g=S.cfg.groups,j=i+d;if(j<0||j>=g.length)return;[g[i],g[j]]=[g[j],g[i]];grpSave();render()}
 function grpDel(i){const old=S.cfg.groups[i];if(!confirm('Gruppe „'+old+'“ löschen? Die Gegenstände bleiben erhalten und stehen dann ohne Gruppe.'))return;S.cfg.groups.splice(i,1);const ch=S.items.filter(x=>x.grp===old);ch.forEach(x=>x.grp='');grpSave(ch);render()}
 function setGrp(sel){if(sel.value==='__new'){const n=(prompt('Name der neuen Obergruppe')||'').trim().slice(0,60);if(n){if(!S.cfg.groups.includes(n)){S.cfg.groups.push(n);save()}D.grp=n}render();return}D.grp=sel.value}
-let GOPEN=false;
-function grpCard(){return `<details class="card" ${GOPEN?'open':''} ontoggle="GOPEN=this.open"><summary>Obergruppen verwalten</summary><p class="mu">Mit Obergruppen sortierst du die Gegenstände, z. B. „Atemschutz“ oder „Beleuchtung“. Bei der Suche lassen sie sich per Antippen filtern.</p>`+S.cfg.groups.map((g,i)=>`<div class="row" style="margin:8px 0"><div><input value="${esc(g)}" aria-label="Gruppenname" onchange="grpRename(${i},this.value)"></div><button class="sec" aria-label="nach oben" onclick="grpMove(${i},-1)">↑</button><button class="sec" aria-label="nach unten" onclick="grpMove(${i},1)">↓</button><button class="dng" aria-label="löschen" onclick="grpDel(${i})">✕</button></div>`).join('')+`<div class="row" style="margin-top:12px"><div><input id="gnew" placeholder="Neue Obergruppe"></div><button class="pri" onclick="grpAdd()">Hinzufügen</button></div></details>`}
+let GOPEN=false,GSEL=-1;
+function grpCard(){return `<details class="card" ${GOPEN?'open':''} ontoggle="GOPEN=this.open"><summary>Obergruppen verwalten</summary><p class="mu">Mit Obergruppen sortierst du die Gegenstände, z. B. „Atemschutz“ oder „Beleuchtung“. Bei der Suche lassen sie sich per Antippen filtern.</p>`+S.cfg.groups.map((g,i)=>`<div class="row" style="margin:8px 0"><div><input value="${esc(g)}" aria-label="Gruppenname" onchange="grpRename(${i},this.value)"></div><button class="sec" aria-label="nach oben" onclick="grpMove(${i},-1)">↑</button><button class="sec" aria-label="nach unten" onclick="grpMove(${i},1)">↓</button><button class="dng" aria-label="löschen" onclick="grpDel(${i})">✕</button></div><button class="pill" style="--c:${gcol(g)};margin:0 0 8px" onclick="GSEL=GSEL===${i}?-1:${i};render()"><i></i>Gegenstände wählen<span id="gc${i}">${S.items.filter(x=>x.grp===g).length}</span></button>`+(GSEL===i?`<div class="card" style="margin:0 0 10px;max-height:260px;overflow:auto">`+(S.items.length?S.items.map(x=>`<label class="chk" style="display:block;padding:6px 0"><input type="checkbox" ${x.grp===g?'checked':''} onchange="grpItem(${i},'${x.id}',this.checked)">${esc(x.name)}${x.grp&&x.grp!==g?` <span class="mu">(${esc(x.grp)})</span>`:''}</label>`).join(''):'<p class="mu">Noch keine Gegenstände.</p>')+`</div>`:'')).join('')+`<div class="row" style="margin-top:12px"><div><input id="gnew" placeholder="Neue Obergruppe"></div><button class="pri" onclick="grpAdd()">Hinzufügen</button></div></details>`}
 function vItems(){
  if(D)return fItem();
  return `<button class="pri" onclick="newItem()">Neuer Gegenstand</button>`+grpCard()+impCard()+S.items.map(i=>`<div class="card row"><img src="${i.img||ph('Kein Bild')}" alt=""><div><b>${esc(i.name)}</b><small>${i.pl.length} Fahrzeug(e)${gOf(i)?' · '+esc(gOf(i)):''}</small></div><button class="sec" onclick="editItem('${i.id}')">Bearbeiten</button></div>`).join('');
