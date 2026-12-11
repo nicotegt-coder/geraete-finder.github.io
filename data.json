@@ -10,7 +10,7 @@
    "Atemschutz",
    "TH",
    "Brandbekämpfung",
-   "Strom/Licht"
+   "Rollwägen"
   ],
   "lock": null
  },
@@ -185,7 +185,7 @@
     "Spreizer"
    ],
    "desc": "",
-   "grp": "",
+   "grp": "VU",
    "img": "",
    "pl": [
     {
