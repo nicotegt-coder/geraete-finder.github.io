@@ -12,7 +12,11 @@
    "Brandbekämpfung",
    "Strom/Licht"
   ],
-  "lock": null
+  "lock": {
+   "salt": "IFTmYsS7xui2WtyrCz6jlA==",
+   "iter": 200000,
+   "hash": "PBI1AgxQHA09WE9WaLclztiXjFqFPDZ5IPntd8qQWSw="
+  }
  },
  "vehicles": [
   {
