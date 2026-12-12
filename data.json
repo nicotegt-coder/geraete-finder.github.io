@@ -1,7 +1,7 @@
 {
  "cfg": {
   "title": "Geräte-Finder",
-  "sub": "Wo ist was verlastet?",
+  "sub": "",
   "accent": "#e2000f",
   "theme": "auto",
   "groups": [
@@ -242,8 +242,17 @@
      "qty": 1,
      "side": "rechts",
      "h": "mitte",
-     "room": "G1",
-     "txt": "hinter dem Auszug",
+     "room": "",
+     "txt": "Hecklappe",
+     "steps": []
+    },
+    {
+     "v": "v3qwcj9",
+     "qty": 1,
+     "side": "rechts",
+     "h": "mitte",
+     "room": "G3",
+     "txt": "An der Wand",
      "steps": []
     }
    ]
@@ -300,6 +309,55 @@
      "h": "oben",
      "room": "G1",
      "txt": "am Auszug",
+     "steps": []
+    }
+   ]
+  },
+  {
+   "id": "rzs2dsx",
+   "name": "Notstromaggregat",
+   "syn": [
+    "Notstrom",
+    "Aggregat"
+   ],
+   "desc": "",
+   "grp": "",
+   "img": "",
+   "pl": [
+    {
+     "v": "ux1ve2b",
+     "qty": 1,
+     "side": "mitte",
+     "h": "unten",
+     "room": "G2",
+     "txt": "",
+     "steps": []
+    },
+    {
+     "v": "1t80bil",
+     "qty": 1,
+     "side": "–",
+     "h": "unten",
+     "room": "",
+     "txt": "G2 mitte",
+     "steps": []
+    },
+    {
+     "v": "1fbx751",
+     "qty": 1,
+     "side": "mitte",
+     "h": "mitte",
+     "room": "",
+     "txt": "Rollwagen Licht Gruppe: Rollwägen",
+     "steps": []
+    },
+    {
+     "v": "4b8rj2x",
+     "qty": 1,
+     "side": "mitte",
+     "h": "mitte",
+     "room": "G2",
+     "txt": "",
      "steps": []
     }
    ]
