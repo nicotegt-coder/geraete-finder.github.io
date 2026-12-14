@@ -207,14 +207,14 @@ body.detail main{padding:12px 16px 8px}
 <button id="tg" type="button" onclick="toggleTheme()"></button>
 
 <script>
-const K='fw-finder-v1',SIDES=['–','links','mitte','rechts'],HS=['oben','mitte','unten','–'],ALLROOMS=['G1','G2','G3','G4','G5','G6','G7','G8','GR','Mannschaftsraum','Fahrerraum','Heckklappe'],PRESET={g:['G1','G2','G3','G4','G5','G6','G7','G8','GR','Mannschaftsraum','Fahrerraum','Heckklappe'],k:['Mannschaftsraum','Fahrerraum','Heckklappe']},PAIRS={'G1/G2':['G1','G2'],'G3/G4':['G3','G4'],'G5/G6':['G5','G6'],'G7/G8':['G7','G8']};
+const K='fw-finder-v1',SIDES=['–','links','mitte','rechts'],HS=['oben','mitte','unten','–'],ALLROOMS=['G1','G2','G3','G4','G5','G6','G7','G8','GR','Mannschaftsraum','Fahrerraum','Heckklappe','Rollwagen Typ A','Rollwagen Typ B','Rollwagen Typ C','Rollwagen Typ D'],PRESET={g:['G1','G2','G3','G4','G5','G6','G7','G8','GR','Mannschaftsraum','Fahrerraum','Heckklappe'],k:['Mannschaftsraum','Fahrerraum','Heckklappe']},PAIRS={'G1/G2':['G1','G2'],'G3/G4':['G3','G4'],'G5/G6':['G5','G6'],'G7/G8':['G7','G8']};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const nz=s=>String(s==null?'':s).toLowerCase().normalize('NFD').replace(/[\u0300-\u36f]/g,'').replace(/ß/g,'ss').replace(/ae|oe|ue/g,m=>m[0]);
 const uid=()=>Math.random().toString(36).slice(2,9);
 const ph=t=>'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#8883"/><text x="200" y="158" font-size="22" text-anchor="middle" fill="#888" font-family="sans-serif">'+t+'</text></svg>');
 const demo=()=>({cfg:{title:'Geräte-Finder',sub:'Wo ist was verlastet?',accent:'#c8102e',theme:'auto'},vehicles:[{id:'v1',name:'HLF 20',info:'Beispiel-Fahrzeug',img:''},{id:'v2',name:'MTF',info:'Beispiel-Fahrzeug',img:''}],items:[{id:'i1',name:'Motorkettensäge',syn:['Kettensäge','Säge','Stihl'],desc:'Beispiel – bitte ersetzen oder löschen.',img:'',pl:[{v:'v1',qty:1,side:'rechts',h:'unten',room:'G2',txt:'',steps:[]}]}]};
-const STATIC=!(window.claude&&claude.use);
+const STATIC=true;
 const CH='<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',SRCH='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
 const PAL=['#e11d48','#f97316','#d99a00','#16a34a','#0ea5e9','#6366f1','#a855f7','#ec4899','#14b8a6'];
 const gcol=n=>PAL[[...String(n)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7)%PAL.length];
@@ -241,7 +241,7 @@ const fakeDB={doc:p=>{const[c,id]=p.split('/');return{
 const ghGet=()=>{try{return JSON.parse(localStorage.getItem('fw-gh'))||{}}catch(e){return{}}};
 function ghSet(k,v){const g=ghGet();g[k]=k==='repo'?v.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/+$/,''):v.trim();try{localStorage.setItem('fw-gh',JSON.stringify(g))}catch(e){toast('Einstellung konnte nicht gespeichert werden.')}}
 function ghCard(){const g=ghGet();return `<div class="card"><h2>GitHub-Veröffentlichung</h2><p class="mu">Deine Eingaben bleiben ein Entwurf in diesem Browser, bis du sie veröffentlichst. Repository und Token werden nur in diesem Browser gespeichert.</p><label>Repository<input value="${esc(g.repo)}" placeholder="name/feuerwehr-finder" onchange="ghSet('repo',this.value)"></label><label>Branch (leer lassen für automatisch)<input value="${esc(g.branch)}" placeholder="automatisch" onchange="ghSet('branch',this.value)"></label><label>Token<input type="password" autocomplete="off" value="${esc(g.token)}" onchange="ghSet('token',this.value)"></label><div class="btns"><button class="pri" onclick="pubGH()">Veröffentlichen</button><button class="dng" onclick="dropDraft()">Entwurf verwerfen</button></div></div>`}
-async function sha8(b64){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(u);return[...new Uint8Array(await crypto.subtle.digest('SHA-256',u))].slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function sha8(b64){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return[...new Uint8Array(await crypto.subtle.digest('SHA-256',u))].slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('')}
 let PUBBING=0,STATUS='',LIVE='';
 function stat(){const e=$('#st');if(e)e.textContent=(STATUS?STATUS+' ':'')+LIVE}
 async function liveCheck(){try{const r=await fetch('data.json?'+Date.now(),{cache:'no-store'}),d=await r.json();LIVE='Live-Seite: '+(d.items||[]).length+' Gegenstände, '+(d.vehicles||[]).length+' Fahrzeuge (Entwurf: '+S.items.length+', '+S.vehicles.length+').'}catch(e){LIVE='Live-Stand konnte nicht geprüft werden.'}stat()}
@@ -360,9 +360,9 @@ function render(){
  r.style.setProperty('--ac',c.accent);
  applyTheme();$('#bar').innerHTML=STATIC&&ADMIN?'<div class="adm">Admin-Modus: Änderungen sind ein Entwurf, bis du veröffentlichst. <button class="pri" onclick="pubGH()">Veröffentlichen</button><div id="st" style="flex-basis:100%;font-weight:400"></div></div>':'';if(STATIC&&ADMIN){stat();liveCheck()}
  $('#ttl').textContent=c.title;$('#sub').textContent=c.sub;
- if(!ADMIN&&!['search','browse'].includes(V.tab))V.tab='search';const T=[['search','Suchen'],['browse','Fahrzeuge'],...(ADMIN?[['items','Gegenstände verwalten'],['vehicles','Fahrzeuge verwalten'],['cfg','Einstellungen']]:[])];
+ if(!ADMIN&&!['search','browse'].includes(V.tab))V.tab='search';const T=[['search','Suchen'],['browse','Fahrzeuge'],['game','Übung'],...(ADMIN?[['items','Gegenstände verwalten'],['vehicles','Fahrzeuge verwalten'],['cfg','Einstellungen']]:[])];
  $('#nav').innerHTML=T.map(t=>`<button class="${V.tab===t[0]?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('');
- $('#app').innerHTML=({search:vSearch,browse:vBrowse,items:vItems,vehicles:vVeh,cfg:vCfg,game:vGame})[V.tab]();
+ $('#app').innerHTML=({search:vSearch,browse:vBrowse,game:vGame,items:vItems,vehicles:vVeh,cfg:vCfg})[V.tab]();
  if(V.tab==='search')showList();setDetail();
 }
 function go(t){V.tab=t;D=DV=null;V.from=null;if(t==='browse'){B.v=null;B.r=null}render()}
@@ -426,10 +426,25 @@ function vBrowse(){
 /* Gegenstände verwalten */
 function vItems(){
  const itemCard=(item,del)=>`<div class="card"><div class="row"><img src="${item.img||ph('Kein Bild')}" alt=""><div><b>${esc(item.name)}</b><small>Syn: ${esc(item.syn.join(', ')) || '—'} | Gruppe: ${esc(item.grp)||'—'}</small></div>${CH}</div>${item.desc?`<p class="mu">${esc(item.desc)}</p>`:''}${del||''}</div>`;
- const form=`<div class="card" id="iform"><h2>${D?esc(D.name)+' bearbeiten':'Neuer Gegenstand'}</h2><label>Name<input value="${esc(D?D.name:'')}" oninput="D.name=this.value"></label><label>Synonyme (kommagetrennt)<input value="${esc((D?D.syn:[]).join(', '))}" oninput="D.syn=this.value.split(',').map(s=>s.trim())" placeholder="z.B. Kettensäge, Sägen, Stihl"></label><label>Beschreibung<textarea oninput="D.desc=this.value">${esc(D?D.desc:'')}</textarea></label><label>Farbe (Gruppe)<input type="color" value="${gcol(D?D.grp:'x')}" onchange="S.cfg.groups.push(this.value);S.cfg.groups=[...new Set(S.cfg.groups)];save();render()"></label><label>Farbe / Gruppe<select onchange="D.grp=this.value;save()">${opts([...new Set(S.cfg.groups)],D?D.grp:'')}</select></label><label>Bild<button class="sec" onclick="pick(u=>{D.img=u;save();render()})">Foto hochladen</button></label>${D?`<div class="btns"><button class="pri" onclick="saveItem()">Speichern</button><button class="sec" onclick="D=null;render()">Abbrechen</button>${D.img?`<button class="dng" onclick="D.img='';save();render()">Bild entfernen</button>`:''}</div>`:''}</div>`;
- const placeForm=D&&D.pl.length===0?`<div class="card" id="pform"><h3>Verlastet auf</h3><label>Fahrzeug<select onchange="D._nv=this.value">${opts(S.vehicles.map(v=>({value:v.id,text:esc(v.name)})),D._nv||'')}</select></label><div id="pfields"></div><div class="btns"><button class="pri" onclick="addPlace()">Hinzufügen</button></div></div>`:'';
+ const form=D?`<div class="card" id="iform"><h2>${esc(D.name)+' bearbeiten'}</h2><label>Name<input value="${esc(D.name)}" oninput="D.name=this.value"></label><label>Synonyme (kommagetrennt)<input value="${esc((D.syn||[]).join(', '))}" oninput="D.syn=this.value.split(',').map(s=>s.trim())" placeholder="z.B. Kettensäge, Sägen, Stihl"></label><label>Beschreibung<textarea oninput="D.desc=this.value">${esc(D.desc)}</textarea></label><label>Farbe (Gruppe)<input type="color" value="${gcol(D.grp||'x')}" onchange="S.cfg.groups.push(this.value);S.cfg.groups=[...new Set(S.cfg.groups)];save();render()"></label><label>Farbe / Gruppe<select onchange="D.grp=this.value;save()">${opts([...new Set(S.cfg.groups)],D.grp)}</select></label><label>Bild<button class="sec" onclick="pick(u=>{D.img=u;save();render()})">Foto hochladen</button></label><div class="btns"><button class="pri" onclick="saveItem()">Speichern</button><button class="sec" onclick="D=null;render()">Abbrechen</button>${D.img?`<button class="dng" onclick="D.img='';save();render()">Bild entfernen</button>`:''}</div></div>`:`<div class="card" id="iform"><h2>Neuer Gegenstand</h2><label>Name<input id="newName" placeholder="z.B. Rettungssäge"></label><label>Synonyme (kommagetrennt)<input id="newSyn" placeholder="z.B. Kettensäge, Sägen, Stihl"></label><label>Beschreibung<textarea id="newDesc"></textarea></label><label>Farbe (Gruppe)<input type="color" id="newColor" value="#e11d48" onchange="S.cfg.groups.push(this.value);S.cfg.groups=[...new Set(S.cfg.groups)];save();render()"></label><label>Farbe / Gruppe<select id="newGroup">${opts([...new Set(S.cfg.groups)],'')}</select></label><label>Bild<button class="sec" onclick="pick(u=>{document.getElementById('newImg').value=u})">Foto hochladen</button><input type="hidden" id="newImg"></label><div class="btns"><button class="pri" onclick="createItem()">Erstellen</button></div></div>`;
+ const placeForm=D&&D.pl.length===0?`<div class="card" id="pform"><h3>Verlastet auf</h3><label>Fahrzeug<select id="placeVehicle" onchange="updatePlaceFields()">${opts(S.vehicles.map(v=>({value:v.id,text:esc(v.name)})),'')}</select></div><div id="pfields"></div><div class="btns"><button class="pri" onclick="addPlace()">Hinzufügen</button></div></div>`:'';
  const places=D&&D.pl?D.pl.map((p,i)=>`<div class="blk"><div class="row"><div><b>${veh(p.v).name}</b> · ${esc(p.room)} ${p.side!=='–'?p.side:''} ${p.h!=='–'?p.h:''}</div><div><button class="sec" onclick="editSteps(${i})">Bildverlauf</button> <button class="dng" onclick="D.pl.splice(${i},1);save();render()">Löschen</button></div></div></div>`).join(''):`<p class="mu">Noch keinem Fahrzeug zugeordnet.</p>`;
- return `<div class="btns"><button class="pri" onclick="D={name:'',syn:[],desc:'',grp:'',img:'',pl:[]};render()">Neuer Gegenstand</button></div>${form}${placeForm}${places}`;
+ return `<div class="btns"><button class="pri" onclick="createMode()">Neuer Gegenstand</button></div>${form}${placeForm}${places}`;
+}
+function createMode(){D={name:'',syn:[],desc:'',grp:'',img:'',pl:[]};render()}
+function createItem(){
+ const name=document.getElementById('newName').value.trim();
+ if(!name){toast('Name fehlt.');return}
+ const syn=document.getElementById('newSyn').value.split(',').map(s=>s.trim()).filter(Boolean);
+ const desc=document.getElementById('newDesc').value;
+ const grp=S.cfg.groups[S.cfg.groups.length-1]||'';
+ const img=document.getElementById('newImg').value||'';
+ const id=uid();
+ const item={id,name,syn,desc,grp,img,pl:[]};
+ S.items.push(item);
+ save();
+ D=item;
+ render();
 }
 function editSteps(idx){
  const p=D.pl[idx],v=veh(p.v),ri=(v.rooms||{})[p.room];
@@ -439,10 +454,20 @@ function editSteps(idx){
  document.body.appendChild(overlay);
 }
 function addPlace(){
- const nv=D._nv;if(!nv){toast('Fahrzeug auswählen.');return}
+ const sel=$('#placeVehicle');if(!sel)return;
+ const nv=sel.value;if(!nv){toast('Fahrzeug auswählen.');return}
  const roomEl=$('#pfields select');const room=roomEl?roomEl.value:'G1';
  D.pl.push({v:nv,qty:1,side:'–',h:'–',room,caption:'',txt:'',steps:[]});
- D._nv=null;save();render();
+ save();render();
+}
+function updatePlaceFields(){
+ const sel=$('#placeVehicle');if(!sel)return;
+ const nv=sel.value;const v=veh(nv);
+ const fields=$('#pfields');if(!fields)return;
+ const rooms=Object.keys(v.rooms||{});
+ if(!rooms.length){fields.innerHTML='<p class="mu">Keine Räume definiert.</p>';return}
+ fields.innerHTML=`<label>Raum<select onchange="D._room=this.value">${opts(rooms,D._room||rooms[0])}</select></label>`;
+ D._room=D._room||rooms[0];
 }
 function saveItem(){if(!D)return;if(!D.name){toast('Name fehlt.');return}
  const existing=S.items.find(i=>i.id===D.id);
@@ -451,7 +476,7 @@ function saveItem(){if(!D)return;if(!D.name){toast('Name fehlt.');return}
 
 /* Fahrzeuge verwalten */
 function vVehicles(){
- const vform=D?`<div class="card" id="vform"><h2>${D.name} bearbeiten</h2><label>Name<input value="${esc(D.name)}" oninput="D.name=this.value"></label><label>Info<textarea oninput="D.info=this.value">${esc(D.info)}</textarea></label><label>Bild<button class="sec" onclick="pick(u=>{D.img=u;save();render()})">Foto hochladen</button></label><div class="rooms"><h3>Räume</h3><div class="rg">${ALLROOMS.filter(r=>(D.avail||[]).includes(r)).map(r=>`<div><label class="rl">${esc(r)}</label><button class="sec" style="width:100%;margin-top:4px" onclick="pick(u=>{if(!D.rooms)D.rooms={};D.rooms['${r}']=u;save();render()})">${(D.rooms&&D.rooms[r])?'Foto hochladen':'Foto wählen'}</button></div>`).join('')}</div></div><div class="btns"><button class="pri" onclick="saveVehicle()">Speichern</button><button class="sec" onclick="D=null;render()">Abbrechen</button></div></div>`:'';
+ const vform=D?`<div class="card" id="vform"><h2>${esc(D.name)} bearbeiten</h2><label>Name<input value="${esc(D.name)}" oninput="D.name=this.value"></label><label>Info<textarea oninput="D.info=this.value">${esc(D.info)}</textarea></label><label>Bild<button class="sec" onclick="pick(u=>{D.img=u;save();render()})">Foto hochladen</button></label><div class="rooms"><h3>Räume</h3><div class="rg">${ALLROOMS.filter(r=>(D.avail||PRESET.g).includes(r)).map(r=>`<div><label class="rl">${esc(r)}</label><button class="sec" style="width:100%;margin-top:4px" onclick="pick(u=>{if(!D.rooms)D.rooms={};D.rooms['${r}']=u;save();render()})">${(D.rooms&&D.rooms[r])?'Foto hochladen':'Foto wählen'}</button></div>`).join('')}</div></div><div class="btns"><button class="pri" onclick="saveVehicle()">Speichern</button><button class="sec" onclick="D=null;render()">Abbrechen</button></div></div>`:'';
  const list=S.vehicles.map(v=>`<div class="card"><div class="row"><img src="${v.img||ph('Kein Bild')}" alt=""><div><b>${esc(v.name)}</b><small>${esc(v.info)}</small></div>${CH}</div></div>`).join('');
  return `<div class="btns"><button class="pri" onclick="D={name:'',info:'',img:'',rooms:{},avail:PRESET.g.slice()};render()">Neues Fahrzeug</button></div>${vform}${list}`;
 }
@@ -474,14 +499,11 @@ let GM={}; // game manager state
 
 function genQR(text){
  return new Promise(resolve=>{
-  // Simple QR-like code using a canvas-based approach
-  // For simplicity, we use a basic implementation
   const canvas=document.createElement('canvas');
   const size=200;
   canvas.width=size;canvas.height=size;
   const ctx=canvas.getContext('2d');
   
-  // Generate deterministic pattern from text
   const hash=text.split('').reduce((a,c)=>((a<<5)-a+c.charCodeAt(0))|0,0);
   const seed=Math.abs(hash);
   
@@ -492,8 +514,7 @@ function genQR(text){
   const cellSize=8;
   const gridSize=Math.floor(size/cellSize);
   
-  // Draw position patterns (corners)
-  const drawFinder=x,y=>{
+  const drawFinder=(x,y)=>{
    ctx.fillRect(x,y,7*cellSize,7*cellSize);
    ctx.fillStyle='#fff';
    ctx.fillRect(x+cellSize,y+cellSize,5*cellSize,5*cellSize);
@@ -504,13 +525,11 @@ function genQR(text){
   drawFinder((gridSize-7)*cellSize,0);
   drawFinder(0,(gridSize-7)*cellSize);
   
-  // Fill data area with seeded random
   let rng=seed;
   const nextRng=()=>{rng=(rng*1103515245+12345)&0x7fffffff;return rng};
   
   for(let y=0;y<gridSize;y++){
    for(let x=0;x<gridSize;x++){
-    // Skip finder patterns
     if((x<8&&y<8)||(x>=gridSize-8&&y<8)||(x<8&&y>=gridSize-8))continue;
     if(nextRng()%3===0){
      ctx.fillRect(x*cellSize,y*cellSize,cellSize,cellSize);
@@ -565,7 +584,6 @@ function gameHub(){
 function gameCreate(){
  if(!GM.games)GM.games=[];
  if(!GM.players)GM.players=[];
- if(!GM.taskPool)GM.taskPool=S.items.map(i=>({itemId:i.id,name:i.name,syn:i.syn,group:gOf(i)}));
  
  return `
   <div>
@@ -578,7 +596,7 @@ function gameCreate(){
     <button class="pri" onclick="addPlayer()">Hinzufügen</button>
    </div>
    <div class="player-list" id="playerList">
-    ${GM.players.map((p,i)=>`
+    ${(GM.players||[]).map((p,i)=>`
      <div class="player-entry">
       <span class="pname">${esc(p.name)}</span>
       <span class="pscore">0</span>
@@ -586,7 +604,7 @@ function gameCreate(){
      </div>
     `).join('')}
    </div>
-   ${GM.players.length?`<div class="btns"><button class="pri" onclick="startGame()">Spiel starten</button></div>`:''}
+   ${GM.players&&GM.players.length?`<div class="btns"><button class="pri" onclick="startGame()">Spiel starten</button></div>`:''}
    <div class="btns"><button class="sec" onclick="GM.tab='hub';render()">Zurück</button></div>
   </div>
  `;
@@ -621,12 +639,9 @@ function startGame(){
   totalPoints:0
  };
  
- // Generate tasks: each player gets a subset of items to find
  const allTasks=S.items.slice();
- // Shuffle
  for(let i=allTasks.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[allTasks[i],allTasks[j]]=[allTasks[j],allTasks[i]];}
  
- // Assign tasks to players
  const tasksPerPlayer=Math.max(3,Math.ceil(allTasks.length/Math.max(1,GM.players.length)));
  GM.players.forEach((player,idx)=>{
   const playerTasks=allTasks.slice(idx*tasksPerPlayer,(idx+1)*tasksPerPlayer);
@@ -681,7 +696,7 @@ function stopTimer(){
 function gamePlay(){
  const game=GM.activeGame;if(!game)return gameHub();
  
- const taskGroup=GM.tasksForCurrentPlayer||generateTasksForPlayer(game);
+ const taskGroup=generateTasksForPlayer(game);
  const currentTaskIdx=GM.currentTaskIdx||0;
  const currentPlayer=GM.players?GM.players[GM.currentPlayerIdx||0]:null;
  
@@ -731,11 +746,9 @@ function gamePlay(){
 }
 
 function generateTasksForPlayer(game){
- // Tasks are stored per-player in the game
  const playerIdx=GM.currentPlayerIdx||0;
  const playerTasks=(game.tasks||[])[playerIdx];
  if(!playerTasks)return[];
- 
  return playerTasks.items.map((item,idx)=>({
   name:S.items.find(i=>i.id===item.itemId)?.name||'Unbekannt',
   hint:S.items.find(i=>i.id===item.itemId)?.syn?.[0]||'',
@@ -749,11 +762,10 @@ function generateTasksForPlayer(game){
 function revealHint(){
  const game=GM.activeGame;if(!game)return;
  const playerIdx=GM.currentPlayerIdx||0;
- const taskGroup=generateTasksForGamePlayer(game,playerIdx);
+ const taskGroup=generateTasksForPlayer(game);
  const idx=GM.currentTaskIdx||0;
  
  if(idx<taskGroup.length){
-  // Update game state
   const gameTask=(game.tasks||[])[playerIdx]?.items[idx];
   if(gameTask){
    gameTask.hintRevealed=true;
@@ -762,19 +774,6 @@ function revealHint(){
   }
  }
  render();
-}
-
-function generateTasksForGamePlayer(game,playerIdx){
- const playerTasks=(game.tasks||[])[playerIdx];
- if(!playerTasks)return[];
- return playerTasks.items.map((item,idx)=>({
-  name:S.items.find(i=>i.id===item.itemId)?.name||'Unbekannt',
-  hint:S.items.find(i=>i.id===item.itemId)?.syn?.[0]||'',
-  hintRevealed:item.hintRevealed||false,
-  found:item.found||false,
-  itemId:item.itemId,
-  idx:idx
- }));
 }
 
 function pauseGame(){
@@ -808,7 +807,6 @@ function endGame(){
  GM.activeGame.status='ended';
  GM.activeGame.endTime=Date.now();
  
- // Calculate scores
  if(GM.players){
   GM.players.forEach((player,idx)=>{
    const playerTasks=(GM.activeGame.tasks||[])[idx];
@@ -817,7 +815,6 @@ function endGame(){
    playerTasks.items.forEach(item=>{
     if(item.found){
      foundCount++;
-     // Points based on hints used
      const points=Math.max(1,10-(item.hintsUsed||0)*2);
      player.score=(player.score||0)+points;
     }
@@ -891,11 +888,8 @@ async function showQR(){
 function ref(){render()}
 
 initStatic();
-
-// Load saved games
 loadGames();
 
-// Expose functions globally
 window.addPlayer=addPlayer;
 window.removePlayer=removePlayer;
 window.startGame=startGame;
