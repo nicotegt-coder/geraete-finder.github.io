@@ -10,10 +10,14 @@
    "Atemschutz",
    "TH",
    "Brandbekämpfung",
-   "Rollwägen"
+   "Rollwägen",
+   "Rollwagen"
   ],
   "lock": null,
-  "live": null
+  "live": {
+   "url": "https://idddtqmybdzujmutihxl.supabase.co",
+   "key": "sb_publishable_Uiv-C-tbP54OKZopjc1hwQ_KwRaMkxy"
+  }
  },
  "vehicles": [
   {
@@ -242,7 +246,7 @@
     "Handsäge"
    ],
    "desc": "Zum durchtrennen von Ästen",
-   "grp": "",
+   "grp": "VU",
    "diff": "mittel",
    "box": false,
    "inside": "",
