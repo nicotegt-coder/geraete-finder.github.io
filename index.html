@@ -102,10 +102,11 @@ textarea{min-height:76px}
 .scroll.grow{flex:1}
 .scroll.cap40{flex:none;max-height:38%}
 .clip{margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:none}
-.rooms{flex:none}
+.rooms{flex:0 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
+.fill.vh{min-height:120px}
 .rg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .rg .rl{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin:2px 2px 0}
-.rtile{display:flex!important;align-items:center;gap:10px;padding:7px 10px;margin:0;border-left:6px solid var(--c);border-radius:14px;text-align:left;min-height:52px}
+.rtile{display:flex!important;align-items:center;gap:10px;padding:5px 10px;margin:0;border-left:6px solid var(--c);border-radius:14px;text-align:left;min-height:46px}
 .rtile img{width:48px;height:36px;object-fit:cover;border-radius:8px;flex:none}
 .rtile b{display:block;line-height:1.1}
 .rtile small{font-size:12px;color:var(--mu)}
@@ -145,6 +146,69 @@ body.detail header p{display:none}
 body.detail header h1{font-size:19px}
 body.detail nav{padding:8px 0 2px}
 body.detail main{padding:12px 16px 8px}
+.lvl .stars{width:56px;height:56px;border-radius:16px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:1px;font-weight:800;flex:none}
+.prog{height:6px;border-radius:3px;background:var(--bd);overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),#ff9f43);transition:width .25s}
+.ans{display:grid;gap:8px;flex:none}
+.ans.g2{grid-template-columns:1fr 1fr}.ans.g3{grid-template-columns:repeat(3,1fr)}
+.ansb{min-height:52px;border-radius:14px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font-weight:700;padding:8px 10px;line-height:1.2;box-shadow:var(--sh)}
+.ansb.sel{border-color:var(--ac);background:var(--acs)}
+.ansb.ok{background:#16a34a;border-color:#16a34a;color:#fff}
+.ansb.bad{background:#dc2626;border-color:#dc2626;color:#fff}
+.ansb:disabled{opacity:1}
+.ansb:disabled:not(.ok):not(.bad){opacity:.45}
+.fbk{flex:none;border-radius:14px;padding:10px 14px;font-weight:600}
+.fbk.ok{background:#dcfce7;color:#14532d}.fbk.bad{background:#fee2e2;color:#7f1d1d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fbk.ok{background:#12351f;color:#bbf7d0}:root:not([data-theme="light"]) .fbk.bad{background:#3b1717;color:#fecaca}}
+:root[data-theme="dark"] .fbk.ok{background:#12351f;color:#bbf7d0}:root[data-theme="dark"] .fbk.bad{background:#3b1717;color:#fecaca}
+.fbk .patch{margin-top:6px}
+.sumbox{text-align:center;margin:14px 0}
+.ring{width:140px;height:140px;border-radius:50%;background:conic-gradient(var(--ac) calc(var(--p)*1%),var(--soft) 0);display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.ring b{width:108px;height:108px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800}
+.chkb{width:26px;height:26px;border-radius:8px;border:2px solid var(--bd);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;flex:none;font-size:15px}
+.chkb.on{background:var(--ac);border-color:var(--ac)}
+.tip{border-radius:16px;padding:10px 14px;margin:8px 0;background:var(--card);border:1px solid var(--bd);box-shadow:var(--sh)}
+.tip.lock{background:var(--soft);color:var(--mu);box-shadow:none}
+.tip .tl{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:800;color:var(--ac)}
+.tip.lock .tl{color:var(--mu)}
+.tip b{font-size:19px}
+.tip img{width:100%;max-height:34vh;object-fit:contain;border-radius:12px;margin-top:6px;background:var(--soft)}
+.tmr{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px;background:var(--soft);padding:4px 12px;border-radius:999px;flex:none}
+.tmr.late{background:#fee2e2;color:#b91c1c}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;height:100%}
+.cmp figure{margin:0;display:flex;flex-direction:column;min-height:0}
+.cmp img{width:100%;flex:1;min-height:0;object-fit:contain;border-radius:16px;background:var(--card);border:1px solid var(--bd)}
+.cmp figcaption{font-size:12px;font-weight:700;color:var(--mu);text-align:center;margin-top:4px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.gal figure{margin:0}.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}.gal figcaption{font-size:12px;font-weight:700;text-align:center}
+.warn{color:#d97706;font-weight:600}
+.btnl{display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:48px;border-radius:14px;font-weight:700;padding:11px 18px;background:var(--soft);color:var(--tx);text-align:center}
+.qr{width:min(70vw,300px);height:auto;aspect-ratio:1;background:#fff;border-radius:16px;padding:6px}
+.pcam{min-height:30vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.pcam .bigbtn{width:min(78vw,300px);aspect-ratio:1;border-radius:50%;border:0;background:linear-gradient(135deg,var(--ac),#ff7a45);color:#fff;font-size:22px;font-weight:800;box-shadow:0 14px 30px color-mix(in srgb,var(--ac) 35%,transparent)}
+body.live header,body.live #bar,body.live #tg{display:none}
+body.live main{max-width:none;padding:0}
+body.pl main{max-width:520px;padding:16px;margin:0 auto}
+.scr{min-height:100vh;display:flex;flex-direction:column;gap:18px;padding:24px 32px;color:#fff;background:linear-gradient(135deg,#0f172a,#312e81 70%,#4c1d95)}
+.scr h1{font-size:clamp(30px,6vw,96px);letter-spacing:-.03em;font-weight:900}
+.scr .nm{font-size:clamp(38px,9vw,150px);font-weight:900;letter-spacing:-.03em;line-height:1.02}
+.scr .tm{font-size:clamp(54px,12vw,190px);font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+.scr .tm.late{color:#fca5a5}
+.scr .meta{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between}
+.scr .kk{font-size:clamp(14px,2vw,28px);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fcd34d}
+.scr .tipg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.scr .tipc{background:rgba(255,255,255,.12);border-radius:20px;padding:16px 20px;font-size:clamp(20px,2.8vw,44px);font-weight:700}
+.scr .tipc span{display:block;font-size:clamp(12px,1.4vw,20px);letter-spacing:.1em;text-transform:uppercase;color:#fcd34d;margin-bottom:4px}
+.scr .tipc img{width:100%;max-height:34vh;object-fit:contain;border-radius:12px;background:#fff2}
+.scr .pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.scr .pg figure{margin:0;background:rgba(255,255,255,.1);border-radius:18px;padding:10px;text-align:center}
+.scr .pg img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.scr .pg figcaption{font-size:clamp(16px,2vw,28px);font-weight:800;margin-top:6px}
+.scr .rk{display:flex;align-items:center;gap:16px;font-size:clamp(22px,3.4vw,52px);font-weight:800;background:rgba(255,255,255,.1);border-radius:18px;padding:10px 22px;margin:6px 0}
+.scr .rk b{color:#fcd34d;min-width:2ch}.scr .rk em{margin-left:auto;font-style:normal}
+.scr .qrbox{background:#fff;border-radius:24px;padding:12px;align-self:flex-start}
+.scr .qrbox .qr{width:min(40vh,420px);padding:0}
+.scr .chipw{display:flex;flex-wrap:wrap;gap:10px}.scr .chipw span{background:rgba(255,255,255,.15);padding:6px 16px;border-radius:999px;font-size:clamp(16px,2vw,30px);font-weight:700}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:12px 18px;border-radius:14px;display:none;max-width:min(92vw,440px);font-weight:500;box-shadow:0 10px 30px #0005;z-index:30;text-align:center}
 @media(min-width:700px){#out{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}#out>.sech,#out>p,#out>.stage{grid-column:1/-1}}
 @media(max-width:480px){header h1{font-size:21px}.q{font-size:23px}.btns>*{min-width:100%}.foot>*{min-width:0}}
@@ -172,9 +236,9 @@ const CH='<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',
 const PAL=['#e11d48','#f97316','#d99a00','#16a34a','#0ea5e9','#6366f1','#a855f7','#ec4899','#14b8a6'];
 const gcol=n=>PAL[[...String(n)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7)%PAL.length];
 const SAN=t=>String(t==null?'':t).replace(/[^\w.~:@+-]/g,''),okImg=u=>/^\/_blob\/[0-9a-f]{32}$/.test(u||'')||(STATIC&&/^(images\/[\w.-]+|data:image\/jpeg;base64,[A-Za-z0-9+\/=]+)$/.test(u||''))?u:'';
-const nI=(id,o)=>({id:SAN(id),name:String(o.name||''),syn:Array.isArray(o.syn)?o.syn.map(String):[],desc:String(o.desc||''),grp:String(o.grp||'').slice(0,60),img:okImg(o.img),pl:(Array.isArray(o.pl)?o.pl:[]).map(p=>({v:SAN(p.v),qty:+p.qty||1,side:String(p.side||''),h:String(p.h||''),room:String(p.room||''),txt:String(p.txt||''),steps:(Array.isArray(p.steps)?p.steps:[]).map(t=>({img:okImg(t.img),c:String(t.c||'')}))}))});
-const nV=(id,o)=>({id:SAN(id),name:String(o.name||''),info:String(o.info||''),img:okImg(o.img),rooms:Object.fromEntries(Object.entries(o.rooms&&typeof o.rooms==='object'?o.rooms:{}).filter(([k])=>ALLROOMS.includes(k)).map(([k,u])=>[k,okImg(u)]).filter(([k,u])=>u)),avail:canon(Array.isArray(o.avail)?o.avail:PRESET.g)});
-const nC=o=>({title:String(o.title||'Geräte-Finder'),sub:o.sub==null?'Wo ist was verlastet?':String(o.sub),accent:/^#[0-9a-f]{6}$/i.test(o.accent)?o.accent:'#c8102e',theme:['light','dark'].includes(o.theme)?o.theme:'auto',groups:(Array.isArray(o.groups)?o.groups:[]).map(g=>String(g).trim().slice(0,60)).filter((g,i,a)=>g&&a.indexOf(g)===i).slice(0,60),lock:(o.lock&&/^[A-Za-z0-9+\/=]{4,200}$/.test(o.lock.salt||'')&&/^[A-Za-z0-9+\/=]{20,200}$/.test(o.lock.hash||''))?{salt:o.lock.salt,iter:Math.min(Math.max(parseInt(o.lock.iter)||2e5,1e4),1e6),hash:o.lock.hash}:null});
+const nI=(id,o)=>({id:SAN(id),name:String(o.name||''),syn:Array.isArray(o.syn)?o.syn.map(String):[],desc:String(o.desc||''),grp:String(o.grp||'').slice(0,60),diff:['leicht','mittel','schwer'].includes(o.diff)?o.diff:'mittel',box:!!o.box,inside:SAN(o.inside||''),img:okImg(o.img),pl:(Array.isArray(o.pl)?o.pl:[]).map(p=>({v:SAN(p.v),qty:+p.qty||1,side:String(p.side||''),h:String(p.h||''),room:String(p.room||''),txt:String(p.txt||''),steps:(Array.isArray(p.steps)?p.steps:[]).map(t=>({img:okImg(t.img),c:String(t.c||'')}))}))});
+const nV=(id,o)=>{const avail=canon(Array.isArray(o.avail)?o.avail:PRESET.g);return{id:SAN(id),name:String(o.name||''),info:String(o.info||''),img:okImg(o.img),rooms:Object.fromEntries(Object.entries(o.rooms&&typeof o.rooms==='object'?o.rooms:{}).filter(([k])=>avail.includes(k)).map(([k,u])=>[k,okImg(u)]).filter(([k,u])=>u)),avail,loads:(Array.isArray(o.loads)?o.loads:[]).slice(0,20).map(l=>({id:SAN(l.id)||uid(),name:String(l.name||'').slice(0,40),carts:(Array.isArray(l.carts)?l.carts:[]).map(SAN)})),load:SAN(o.load||'')}};
+const nC=o=>({title:String(o.title||'Geräte-Finder'),sub:o.sub==null?'Wo ist was verlastet?':String(o.sub),accent:/^#[0-9a-f]{6}$/i.test(o.accent)?o.accent:'#c8102e',theme:['light','dark'].includes(o.theme)?o.theme:'auto',groups:(Array.isArray(o.groups)?o.groups:[]).map(g=>String(g).trim().slice(0,60)).filter((g,i,a)=>g&&a.indexOf(g)===i).slice(0,60),lock:(o.lock&&/^[A-Za-z0-9+\/=]{4,200}$/.test(o.lock.salt||'')&&/^[A-Za-z0-9+\/=]{20,200}$/.test(o.lock.hash||''))?{salt:o.lock.salt,iter:Math.min(Math.max(parseInt(o.lock.iter)||2e5,1e4),1e6),hash:o.lock.hash}:null,live:(o.live&&/^(https:\/\/[\w.-]+|http:\/\/localhost)(:\d+)?$/.test(o.live.url||'')&&/^[\w.\-]{10,400}$/.test(o.live.key||''))?{url:o.live.url,key:o.live.key}:null});
 const byName=(a,b)=>a.name.localeCompare(b.name,'de');
 let S={cfg:nC({}),vehicles:[],items:[]},DB=null,AS=null,ADMIN=false,LOAD=1,NOACC=0;
 
@@ -193,7 +257,11 @@ const fakeDB={doc:p=>{const[c,id]=p.split('/');return{
  delete:async()=>{S[c]=S[c].filter(x=>x.id!==id);draftSave()}}}};
 const ghGet=()=>{try{return JSON.parse(localStorage.getItem('fw-gh'))||{}}catch(e){return{}}};
 function ghSet(k,v){const g=ghGet();g[k]=k==='repo'?v.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/+$/,''):v.trim();try{localStorage.setItem('fw-gh',JSON.stringify(g))}catch(e){toast('Einstellung konnte nicht gespeichert werden.')}}
-function ghCard(){const g=ghGet();return `<div class="card"><h2>GitHub-Veröffentlichung</h2><p class="mu">Deine Eingaben bleiben ein Entwurf in diesem Browser, bis du sie veröffentlichst. Repository und Token werden nur in diesem Browser gespeichert.</p><label>Repository<input value="${esc(g.repo)}" placeholder="name/feuerwehr-finder" onchange="ghSet('repo',this.value)"></label><label>Branch (leer lassen für automatisch)<input value="${esc(g.branch)}" placeholder="automatisch" onchange="ghSet('branch',this.value)"></label><label>Token<input type="password" autocomplete="off" value="${esc(g.token)}" onchange="ghSet('token',this.value)"></label><div class="btns"><button class="pri" onclick="pubGH()">Veröffentlichen</button><button class="dng" onclick="dropDraft()">Entwurf verwerfen</button></div></div>`}
+function tokShow(){const t=$('#tok');if(t)t.type=t.type==='password'?'text':'password'}
+async function tokCopy(){const v=ghGet().token||'';if(!v){toast('Es ist noch kein Token eingetragen.');return}
+ try{await navigator.clipboard.writeText(v);toast('Token kopiert. Gib ihn nirgends weiter.')}
+ catch(e){const t=$('#tok');if(t){t.type='text';t.focus();t.select();try{document.execCommand('copy');toast('Token kopiert. Gib ihn nirgends weiter.')}catch(x){toast('Token markiert: bitte von Hand kopieren.')}}}}
+function ghCard(){const g=ghGet();return `<div class="card"><h2>GitHub-Veröffentlichung</h2><p class="mu">Deine Eingaben bleiben ein Entwurf in diesem Browser, bis du sie veröffentlichst. Repository und Token werden nur in diesem Browser gespeichert.</p><label>Repository<input value="${esc(g.repo)}" placeholder="name/feuerwehr-finder" onchange="ghSet('repo',this.value)"></label><label>Branch (leer lassen für automatisch)<input value="${esc(g.branch)}" placeholder="automatisch" onchange="ghSet('branch',this.value)"></label><label>Token<input id="tok" type="password" autocomplete="off" value="${esc(g.token)}" onchange="ghSet('token',this.value)"></label><div class="btns" style="margin:8px 0 0"><button class="sec" onclick="tokShow()">Anzeigen</button><button class="sec" onclick="tokCopy()">Kopieren</button></div><div class="btns"><button class="pri" onclick="pubGH()">Veröffentlichen</button><button class="dng" onclick="dropDraft()">Entwurf verwerfen</button></div></div>`}
 async function sha8(b64){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return[...new Uint8Array(await crypto.subtle.digest('SHA-256',u))].slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('')}
 let PUBBING=0,STATUS='',LIVE='';
 function stat(){const e=$('#st');if(e)e.textContent=(STATUS?STATUS+' ':'')+LIVE}
@@ -253,6 +321,7 @@ async function initStatic(){
  let d=null,live=null;
  try{const r=await fetch('data.json',{cache:'no-cache'});if(r.ok)live=await r.json()}catch(e){}
  if(ADMIN){try{d=await idb('get');if(d&&d.pub&&Date.now()-d.pub>6e5)d=null}catch(e){}}
+ const hm=location.hash.match(/^#(play|screen)=([A-Za-z0-9]{4,8})$/);if(hm)ADMIN=false;
  const lock=live?nC(live.cfg||{}).lock:(d?nC(d.cfg||{}).lock:null);
  if(ADMIN&&lock&&sessionStorage.getItem('fw-ok')!==lock.hash){
   let ok=false;
@@ -263,6 +332,7 @@ async function initStatic(){
  if(!src){LOAD=0;NOACC=1;ref();return}
  S.cfg=nC(src.cfg||{});S.vehicles=(src.vehicles||[]).map(v=>nV(v.id,v)).sort(byName);S.items=(src.items||[]).map(i=>nI(i.id,i)).sort(byName);
  if(ADMIN){DB=fakeDB;AS=fakeAS}
+ if(hm){GM={role:hm[1],code:hm[2].toUpperCase(),st:null,players:[],shots:[],photos:[],off:0,sig:''};document.body.classList.add('live');if(hm[1]==='play')document.body.classList.add('pl');if(hm[1]==='play'){try{const sv=JSON.parse(localStorage.getItem('fw-pl-'+GM.code)||'null');if(sv){GM.pid=sv.id;GM.pname=sv.name}}catch(e){}}if(!liveOn()){GM.fatal='Die Live-Verbindung ist nicht eingerichtet.'}else liveStart()}
  LOAD=0;ref();
 }
 let V={tab:'search',q:'',sel:null,ok:false,pl:null,step:0,g:'*'},D=null,DV=null;
@@ -305,20 +375,21 @@ function pick(cb){if(!AS){toast('Bilder hochladen kann nur ein Admin.');return}c
 const opts=(a,v)=>a.map(x=>`<option${x===v?' selected':''}>${x}</option>`).join('');
 const veh=id=>S.vehicles.find(v=>v.id===id)||{name:'?'};
 const sideOf=r=>{const m=/^G(\d+)$/.exec(r||'');return m?(m[1]%2?'Fahrerseite':'Beifahrerseite'):''};
-const inWord=r=>r==='Mannschaftsraum'?'im Mannschaftsraum':r==='Fahrerraum'?'im Fahrerraum':r==='Heckklappe'?'an der Heckklappe':'im Geräteraum';
+const inWord=r=>r==='Mannschaftsraum'?'im Mannschaftsraum':r==='Fahrerraum'?'im Fahrerraum':r==='Heckklappe'?'an der Heckklappe':/rollwagen|rollcontainer/i.test(r||'')?'auf dem '+r:r&&!ALLROOMS.includes(r)?'im Bereich '+r:'im Geräteraum';
 const loc=p=>{const a=[p.side&&p.side!=='–'?p.side:'',p.h&&p.h!=='–'?p.h:''].filter(Boolean),pos=a.length==2&&a[0]==='mitte'&&a[1]==='mitte'?'mittig':a.join(', '),l1=[p.room,sideOf(p.room)].filter(Boolean).join(' ');return `<span class="patch">${l1?`<b>${esc(l1)}</b>`:''}${pos?`<span>${inWord(p.room)} ${esc(pos)}</span>`:''}</span>`};
 
-function render(){
+function render(){if(GM&&(GM.role==='play'||GM.role==='screen')){applyTheme();$('#app').innerHTML=GM.role==='play'?playView():screenView();return}
+
  const r=document.documentElement,c=S.cfg;
  r.style.setProperty('--ac',c.accent);
  applyTheme();$('#bar').innerHTML=STATIC&&ADMIN?'<div class="adm">Admin-Modus: Änderungen sind ein Entwurf, bis du veröffentlichst. <button class="pri" onclick="pubGH()">Veröffentlichen</button><div id="st" style="flex-basis:100%;font-weight:400"></div></div>':'';if(STATIC&&ADMIN){stat();liveCheck()}
  $('#ttl').textContent=c.title;$('#sub').textContent=c.sub;
- if(!ADMIN&&!['search','browse'].includes(V.tab))V.tab='search';const T=[['search','Suchen'],['browse','Fahrzeuge'],...(ADMIN?[['items','Gegenstände verwalten'],['vehicles','Fahrzeuge verwalten'],['cfg','Einstellungen']]:[])];
+ if(!ADMIN&&!['search','browse','quiz'].includes(V.tab))V.tab='search';const T=[['search','Suchen'],['browse','Fahrzeuge'],['quiz','Üben'],...(ADMIN?[['items','Gegenstände verwalten'],['vehicles','Fahrzeuge verwalten'],['cfg','Einstellungen']]:[])];
  $('#nav').innerHTML=T.map(t=>`<button class="${V.tab===t[0]?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('');
- $('#app').innerHTML=({search:vSearch,browse:vBrowse,items:vItems,vehicles:vVeh,cfg:vCfg})[V.tab]();
+ $('#app').innerHTML=({search:vSearch,browse:vBrowse,quiz:vQuiz,items:vItems,vehicles:vVeh,cfg:vCfg})[V.tab]();
  if(V.tab==='search')showList();setDetail();
 }
-function go(t){V.tab=t;D=DV=null;V.from=null;if(t==='browse'){B.v=null;B.r=null}render()}
+function go(t){V.tab=t;D=DV=null;V.from=null;if(t==='browse'){B.v=null;B.r=null;B.ld=null}if(t==='quiz'){Q={lvl:null};H=null}render()}
 
 /* Suche */
 function vSearch(){return `<div class="sbox">${SRCH}<input id="q" class="big" type="search" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter')this.blur()" placeholder="Gegenstand suchen …" value="${esc(V.q)}" oninput="V.q=this.value;V.from=null;V.sel=null;V.ok=false;V.pl=null;showList()" autocomplete="off"></div><div id="chips" class="chips"></div><div id="out"></div>`}
@@ -341,20 +412,20 @@ function showList0(){
   
   const pool=V.g==='*'?S.items:S.items.filter(i=>gOf(i)===V.g);
   const r=pool.map(x=>{let sc=0;[x.name,...x.syn].forEach(n=>{const m=nz(n);sc=Math.max(sc,m===q?3:m.startsWith(q)?2:m.includes(q)?1:0)});return{x,sc}}).filter(a=>a.sc).sort((a,b)=>b.sc-a.sc);
-  const card=a=>`<button class="card row g" style="--c:${gOf(a.x)?gcol(gOf(a.x)):'transparent'}" onclick="chooseItem('${a.x.id}')"><img src="${a.x.img||ph('Kein Bild')}" alt=""><div><b>${esc(a.x.name)}</b><small>${esc(a.x.syn.join(', '))}</small></div>${CH}</button>`;
+  const card=a=>`<button class="card row g" style="--c:${gOf(a.x)?gcol(gOf(a.x)):'transparent'}" onclick="chooseItem('${a.x.id}')"><img src="${a.x.img||ph('Kein Bild')}" alt=""><div><b>${esc(a.x.name)}</b><small>${esc(a.x.syn.join(', '))}${a.x.inside?' · im Rollwagen '+esc((S.items.find(y=>y.id===a.x.inside)||{}).name||''):''}</small></div>${CH}</button>`;
   if(!r.length)o.innerHTML='<p class="mu">Nichts gefunden. Unter „Gegenstände verwalten“ kannst du ein Synonym ergänzen.</p>';
   else if(!q&&V.g==='*'&&S.cfg.groups.length)o.innerHTML=[...S.cfg.groups,''].map(g=>[g,r.filter(a=>gOf(a.x)===g)]).filter(x=>x[1].length).map(([g,l])=>`<h3 class="sech" style="--c:${g?gcol(g):'#94a3b8'}">${esc(g||'Ohne Gruppe')}<span>${l.length}</span></h3>`+l.map(card).join('')).join('');
   else o.innerHTML='<p class="mu">'+(q?r.length+' Treffer':(V.g==='*'?'Alle Gegenstände':V.g===''?'Ohne Gruppe':esc(V.g))+' ('+r.length+')')+'</p>'+r.map(card).join('');
   return}
  if(!V.ok){
   o.innerHTML=`<div class="stage"><div class="top"><span class="kick">Ist das der richtige Gegenstand?</span><h2>${esc(it.name)}</h2>${gOf(it)?`<span class="tag" style="--c:${gcol(gOf(it))}">${esc(gOf(it))}</span>`:''}</div><div class="fill"><img src="${it.img||ph('Kein Bild')}" alt="${esc(it.name)}"></div>${it.desc?`<p class="mu clip">${esc(it.desc)}</p>`:''}<div class="foot"><button class="pri" onclick="V.ok=true;showList()">Ja, richtig</button><button class="sec" onclick="V.sel=null;showList()">Nein</button></div></div>`;return}
- const p=V.pl!=null?it.pl[V.pl]:null;
+ const PL=plOf(it),p=V.pl!=null?PL[V.pl]:null;
  if(!p){
-  o.innerHTML=`<div class="stage"><div class="top"><span class="kick">Verlastet auf</span><h2>${esc(it.name)}</h2></div><div class="scroll grow">`+(it.pl.length?it.pl.map((p,i)=>{const v=veh(p.v),ri=(v.rooms||{})[p.room];return `<button class="card row" onclick="V.pl=${i};V.step=0;showList()">${ri?`<img src="${ri}" alt="">`:''}<div><span class="qty">${p.qty}×</span><h3 style="font-size:22px">${esc(v.name)}</h3><div style="margin:4px 0">${loc(p)}</div>${p.txt?`<div>${esc(p.txt)}</div>`:''}<small>${p.steps.length?'Bildverlauf ansehen':'Kein Bildverlauf hinterlegt'}</small></div>${CH}</button>`}).join(''):'<p class="mu">Noch keinem Fahrzeug zugeordnet.</p>')+`</div><div class="foot"><button class="sec" onclick="V.ok=false;showList()">Zurück</button></div></div>`;return}
+  o.innerHTML=`<div class="stage"><div class="top"><span class="kick">Verlastet auf</span><h2>${esc(it.name)}</h2></div><div class="scroll grow">`+(PL.length?PL.map((p,i)=>{const v=veh(p.v),ri=(v.rooms||{})[p.room];return `<button class="card row" onclick="V.pl=${i};V.step=0;showList()">${ri?`<img src="${ri}" alt="">`:''}<div><span class="qty">${p.qty}×</span><h3 style="font-size:22px">${esc(v.name)}</h3>${p.via?`<small>im Rollwagen <b>${esc(p.via)}</b></small>`:''}<div style="margin:4px 0">${loc(p)}</div>${p.txt?`<div>${esc(p.txt)}</div>`:''}<small>${p.steps.length?'Bildverlauf ansehen':'Kein Bildverlauf hinterlegt'}</small>${loadTxt(p,it)}</div>${CH}</button>`}).join(''):'<p class="mu">Noch keinem Fahrzeug zugeordnet.</p>')+`</div><div class="foot"><button class="sec" onclick="V.ok=false;showList()">Zurück</button></div></div>`;return}
  const v=veh(p.v),st=p.steps.length?p.steps:[{img:(v.rooms&&v.rooms[p.room])||v.img,c:p.txt||'Kein Bildverlauf hinterlegt'}],i=Math.min(V.step,st.length-1);
  o.innerHTML=`<div class="stage viewer"><div class="top"><div class="row2"><div><span class="kick">${esc(v.name)}</span><h2>${esc(it.name)}</h2></div><button class="x" aria-label="Schließen" onclick="${V.from==='browse'?'newSearch()':'V.pl=null;showList()'}">✕</button></div><div style="margin-top:6px">${loc(p)}<span class="qty2">${p.qty}×</span></div></div><div class="fill"><img src="${st[i].img||ph('Kein Bild')}" alt=""></div><div class="capbox"><p class="cap">${esc(st[i].c)}</p><div class="dots">${st.map((s,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div></div><div class="foot"><button id="pv" class="sec" ${i?'':'disabled'} onclick="V.step=${i-1};showList()">Zurück</button><button id="nx" class="pri" ${i<st.length-1?'':'data-last="1"'} onclick="${i<st.length-1?`V.step=${i+1};showList()`:'newSearch()'}">Weiter</button></div></div>`;
 }
-let B={v:null,r:null};
+let B={v:null,r:null,ld:null};
 const plural=n=>n===1?'1 Gegenstand':n+' Gegenstände';
 const posTxt=q=>[q.side&&q.side!=='–'?q.side:'',q.h&&q.h!=='–'?q.h:''].filter(Boolean).join(', ');
 function openPl(id,pi){V.tab='search';V.q='';V.sel=id;V.ok=true;V.pl=pi;V.step=0;V.from='browse';render();window.scrollTo(0,0)}
@@ -363,21 +434,22 @@ function vBrowse(){
  if(NOACC)return'<p class="mu">Die Daten konnten nicht geladen werden. Bitte Seite neu laden.</p>';
  const v=S.vehicles.find(x=>x.id===B.v);
  if(!v){B.v=null;B.r=null;return S.vehicles.length?'<div class="vgrid">'+S.vehicles.map(x=>`<button class="vtile" style="--c:${gcol(x.name)}" onclick="B.v='${x.id}';B.r=null;render()">${x.img?`<img src="${x.img}" alt="">`:`<span class="ini">${esc(x.name.replace(/[^A-Za-z0-9ÄÖÜäöü]/g,'').slice(0,3).toUpperCase())}</span>`}<div class="vt-over"><b>${esc(x.name)}</b>${x.info?`<small>${esc(x.info)}</small>`:''}</div></button>`).join('')+'</div>':'<p class="mu">Noch keine Fahrzeuge eingetragen.</p>'}
- const here=k=>S.items.map(i=>({i,pi:i.pl.findIndex(p=>p.v===v.id&&p.room===k)})).filter(a=>a.pi>=0);
+ const here=k=>S.items.filter(i=>!i.inside).map(i=>({i,pi:plOf(i).findIndex(p=>p.v===v.id&&p.room===k)})).filter(a=>a.pi>=0);
+ if(B.r&&B.r.startsWith('cart:'))return cartView(v);
  if(!B.r||!v.avail.includes(B.r)){
   B.r=null;
   const col=k=>sideOf(k)==='Fahrerseite'?'#2563eb':sideOf(k)==='Beifahrerseite'?'#16a34a':'#a855f7';
   const rb=k=>`<button class="card rtile" style="--c:${col(k)}" onclick="B.r='${k}';render()">${v.rooms[k]?`<img src="${v.rooms[k]}" alt="">`:''}<div><b>${k}</b><small>${plural(here(k).length)}</small></div></button>`;
   const pairs=Object.values(PAIRS).filter(m=>v.avail.includes(m[0])),others=v.avail.filter(k=>!/^G[1-8]$/.test(k));
   return `<div class="stage"><div class="top"><div class="row2"><div><span class="kick">Fahrzeug</span><h2>${esc(v.name)}</h2>${v.info?`<small class="mu">${esc(v.info)}</small>`:''}</div><button class="x" aria-label="Zurück" onclick="B.v=null;render()">✕</button></div></div>`
-   +`<div class="fill">${v.img?`<img src="${v.img}" alt="">`:'<div class="noimg">Kein Fahrzeugfoto hinterlegt</div>'}</div><div class="rooms">`
+   +`<div class="fill vh">${v.img?`<img src="${v.img}" alt="">`:'<div class="noimg">Kein Fahrzeugfoto hinterlegt</div>'}</div><div class="rooms">`
    +(pairs.length?`<div class="rg"><span class="rl" style="color:#2563eb">Fahrerseite</span><span class="rl" style="color:#16a34a">Beifahrerseite</span>${pairs.map(m=>rb(m[0])+rb(m[1])).join('')}</div>`:'')
-   +(others.length?`<div class="rg" style="margin-top:8px">${others.map(rb).join('')}</div>`:'')+`</div></div>`}
+   +(others.length?`<div class="rg" style="margin-top:8px">${others.map(rb).join('')}</div>`:'')+cartsHtml(v)+`</div></div>`}
  const ph1=v.rooms[B.r],its=here(B.r),sd=sideOf(B.r);
  return `<div class="stage"><div class="top"><div class="row2"><div><span class="kick">${esc(v.name)}</span><h2>${/^G/.test(B.r)?'Geräteraum ':''}${B.r}${sd?' · '+sd:''}</h2></div><button class="x" aria-label="Zurück" onclick="B.r=null;render()">✕</button></div></div>`
   +`<div class="fill">${ph1?`<img src="${ph1}" alt="">`:'<div class="noimg">Für diesen Raum ist noch kein Foto hinterlegt</div>'}</div>`
   +`<div class="scroll cap40"><span class="kick" style="margin:0 2px 2px">Inhalt (${its.length})</span>`
-  +(its.length?its.map(a=>{const q=a.i.pl[a.pi],t=posTxt(q);return `<button class="card row g" style="--c:${gOf(a.i)?gcol(gOf(a.i)):'transparent'};margin:6px 0;padding:10px" onclick="openPl('${a.i.id}',${a.pi})"><img src="${a.i.img||ph('Kein Bild')}" alt="" style="width:44px;height:44px"><div><b>${esc(a.i.name)}</b><small>${q.qty}×${t?' · '+esc(t):''}</small></div>${CH}</button>`}).join(''):'<p class="mu" style="margin:6px 2px">Noch keine Gegenstände eingetragen.</p>')+`</div></div>`;
+  +(its.length?its.map(a=>{const q=plOf(a.i)[a.pi],t=posTxt(q);return `<button class="card row g" style="--c:${gOf(a.i)?gcol(gOf(a.i)):'transparent'};margin:6px 0;padding:10px" onclick="openPl('${a.i.id}',${a.pi})"><img src="${a.i.img||ph('Kein Bild')}" alt="" style="width:44px;height:44px"><div><b>${esc(a.i.name)}</b><small>${q.qty}×${t?' · '+esc(t):''}</small></div>${CH}</button>`}).join(''):'<p class="mu" style="margin:6px 2px">Noch keine Gegenstände eingetragen.</p>')+`</div></div>`;
 }
 /* Text-Import */
 let IMP={txt:'',res:null};
@@ -389,7 +461,7 @@ function parsePl(rest,v,name,warn){
  r.split(',').map(t=>t.trim()).filter(Boolean).forEach(t=>{
   const m=t.match(/^(\d+)\s*[x×]?$/i)||t.match(/^[x×]\s*(\d+)$/i);
   if(m){o.qty=Math.max(1,parseInt(m[1]));return}
-  const rm=ALLROOMS.find(x=>nsp(x)===nsp(t));if(rm){o.room=rm;return}
+  const rm=[...ALLROOMS,...(v.avail||[])].find(x=>nsp(x)===nsp(t));if(rm){o.room=rm;return}
   const w=t.toLowerCase().split(/\s+/);
   if(w.every(x=>SW.includes(x)||HW.includes(x))){w.forEach(x=>{if(x==='links'||x==='rechts')o.side=x;else if(x==='oben'||x==='unten')o.h=x;else if(o.side==='–')o.side=x;else o.h=x});return}
   o.txt=o.txt?o.txt+', '+t:t});
@@ -398,7 +470,7 @@ function parsePl(rest,v,name,warn){
 function parseTxt(txt){
  const out={vehicles:[],items:[],warn:[],nV:0,uV:0,nI:0,uI:0};
  const blocks=txt.replace(/\r/g,'').split(/\n[ \t]*\n/).map(b=>b.split('\n').map(l=>l.trim()).filter(l=>l&&l[0]!=='#')).filter(b=>b.length);
- const gset=new Set(),VM=S.vehicles.map(v=>JSON.parse(JSON.stringify(v))),touched=new Set(),isNew=new Set(),fv=n=>VM.find(v=>nsp(v.name)===nsp(n));
+ const pendIn=[],pendLoads=[],gset=new Set(),VM=S.vehicles.map(v=>JSON.parse(JSON.stringify(v))),touched=new Set(),isNew=new Set(),fv=n=>VM.find(v=>nsp(v.name)===nsp(n));
  blocks.filter(b=>/^fahrzeug\s*:/i.test(b[0])).forEach(b=>{
   const name=b[0].replace(/^fahrzeug\s*:\s*/i,'').trim();if(!name){out.warn.push('Ein Fahrzeug ohne Namen wurde übersprungen.');return}
   let v=fv(name);if(!v){v={id:uid(),name,info:'',img:'',rooms:{},avail:canon(PRESET.g)};VM.push(v);isNew.add(v.id)}
@@ -412,25 +484,35 @@ function parseTxt(txt){
      if(n==='grossfahrzeug')PRESET.g.forEach(x=>set.add(x));else if(n==='kleinfahrzeug')PRESET.k.forEach(x=>set.add(x));
      else if(pk)PAIRS[pk].forEach(x=>set.add(x));else if(rm)set.add(rm);else out.warn.push(name+': Raum „'+t+'“ unbekannt.')});
     v.avail=canon([...set])}
+   else if(k==='beladung'){const q=m[2].split('='),nm=(q[0]||'').trim();if(nm&&q[1])pendLoads.push([v,nm,q[1].split(/[,;]/).map(t=>t.trim()).filter(Boolean)]);else out.warn.push(name+': Beladung bitte als „Name = Rollwagen 1, Rollwagen 2“ schreiben.')}
+   else if(k===nz('aktuelle beladung')){v.__cur=m[2].trim()}
+   else if(k==='bereiche'||k==='bereich'||k==='weitere'){v.avail=canon([...v.avail,...m[2].split(/[,;]/).map(t=>t.trim()).filter(Boolean)])}
    else out.warn.push(name+': „'+m[1]+'“ nicht verstanden.')})});
  blocks.filter(b=>!/^fahrzeug\s*:/i.test(b[0])).forEach(b=>{
   const name=b[0].replace(/^gegenstand\s*:\s*/i,'').trim(),ex=S.items.find(i=>nsp(i.name)===nsp(name));
-  const it=ex?JSON.parse(JSON.stringify(ex)):{id:uid(),name,syn:[],desc:'',img:'',pl:[]};
+  const it=ex?JSON.parse(JSON.stringify(ex)):{id:uid(),name,syn:[],desc:'',grp:'',diff:'mittel',box:false,inside:'',img:'',pl:[]};
   b.slice(1).forEach(l=>{
    const m=l.match(/^([^:]+?)\s*:\s*(.*)$/);if(!m){out.warn.push(name+': Zeile „'+l+'“ nicht verstanden.');return}
    const k=nz(m[1]);
    if(k==='synonym'||k==='synonyme'){m[2].split(/[,;]/).map(t=>t.trim()).filter(Boolean).forEach(t=>{if(nz(t)!==nz(it.name)&&!it.syn.some(x=>nz(x)===nz(t)))it.syn.push(t)})}
    else if(k==='beschreibung')it.desc=m[2];
+   else if(k==='typ'){if(nz(m[2])==='rollwagen'){it.box=true;it.grp='Rollwagen';if(!S.cfg.groups.includes('Rollwagen'))gset.add('Rollwagen')}else out.warn.push(name+': Typ „'+m[2]+'“ unbekannt (Rollwagen).')}
+   else if(k==='im rollwagen'){pendIn.push([it,m[2].trim()])}
+   else if(k==='schwierigkeit'){const d=nz(m[2].trim());if(['leicht','mittel','schwer'].includes(d))it.diff=d;else out.warn.push(name+': Schwierigkeit „'+m[2]+'“ unbekannt (leicht, mittel oder schwer).')}
    else if(k==='gruppe'||k==='obergruppe'){it.grp=m[2].trim().slice(0,60);if(it.grp&&!S.cfg.groups.includes(it.grp))gset.add(it.grp)}
    else{const v=fv(m[1]);if(!v){out.warn.push(name+': Fahrzeug „'+m[1]+'“ nicht gefunden.');return}
     const pl=parsePl(m[2],v,name,out.warn),i=it.pl.findIndex(p=>p.v===v.id);
     if(i<0)it.pl.push(pl);else{pl.steps=it.pl[i].steps;it.pl[i]=pl}}});
   if(ex)out.uI++;else out.nI++;out.items.push(it)});
+ const getIt=n=>{let c=out.items.find(x=>nsp(x.name)===nsp(n));if(c)return c;const e=S.items.find(x=>nsp(x.name)===nsp(n));if(!e)return null;c=JSON.parse(JSON.stringify(e));out.items.push(c);out.uI++;return c};
+ pendIn.forEach(([it,n])=>{const c=getIt(n);if(c){c.box=true;if(!c.grp){c.grp='Rollwagen';if(!S.cfg.groups.includes('Rollwagen'))gset.add('Rollwagen')}it.inside=c.id}else out.warn.push(it.name+': Rollwagen „'+n+'“ nicht gefunden.')});
+ pendLoads.forEach(([v,nm,names])=>{const ids=[];names.forEach(n=>{const c=getIt(n);if(c){c.box=true;ids.push(c.id);if(!c.pl.some(p=>p.v===v.id))c.pl.push({v:v.id,qty:1,side:'–',h:'–',room:'',txt:'',steps:[]})}else out.warn.push(v.name+': Rollwagen „'+n+'“ nicht gefunden.')});v.loads=(v.loads||[]).filter(l=>nsp(l.name)!==nsp(nm)).concat({id:uid(),name:nm,carts:ids})});
+ VM.forEach(v=>{if(v.__cur){const l=(v.loads||[]).find(x=>nsp(x.name)===nsp(v.__cur));if(l)v.load=l.id;else out.warn.push(v.name+': Aktuelle Beladung „'+v.__cur+'“ nicht gefunden.');delete v.__cur}});
  out.groups=[...gset];out.vehicles=VM.filter(v=>touched.has(v.id));out.nV=out.vehicles.filter(v=>isNew.has(v.id)).length;out.uV=out.vehicles.length-out.nV;
  return out}
 function toTxt(){
- const vs=S.vehicles.map(v=>{const a=v.avail||[],pr=Object.keys(PAIRS).filter(k=>a.includes(PAIRS[k][0])),ot=a.filter(r=>!/^G[1-8]$/.test(r)&&r!=='Fahrerraum');return 'Fahrzeug: '+v.name+(v.info?'\nInfo: '+v.info:'')+'\nRäume: '+([...pr,...ot].join(', ')||'Fahrerraum')});
- const its=S.items.map(i=>[i.name,gOf(i)?'Gruppe: '+gOf(i):'',i.syn.length?'Synonyme: '+i.syn.join(', '):'',i.desc?'Beschreibung: '+i.desc:'',...i.pl.map(p=>{const v=S.vehicles.find(x=>x.id===p.v);return v?v.name+': '+[p.room,p.side&&p.side!=='–'?p.side:'',p.h&&p.h!=='–'?p.h:'',p.qty>1?p.qty+'x':'',p.txt?'Hinweis: '+p.txt:''].filter(Boolean).join(', '):''})].filter(Boolean).join('\n'));
+ const vs=S.vehicles.map(v=>{const a=v.avail||[],pr=Object.keys(PAIRS).filter(k=>a.includes(PAIRS[k][0])),ot=a.filter(r=>!/^G[1-8]$/.test(r)&&r!=='Fahrerraum');return 'Fahrzeug: '+v.name+(v.info?'\nInfo: '+v.info:'')+'\nRäume: '+([...pr,...ot.filter(r=>ALLROOMS.includes(r))].join(', ')||'Fahrerraum')+(ot.some(r=>!ALLROOMS.includes(r))?'\nBereiche: '+ot.filter(r=>!ALLROOMS.includes(r)).join(', '):'')+(v.loads||[]).map(l=>'\nBeladung: '+l.name+' = '+l.carts.map(c=>(S.items.find(x=>x.id===c)||{}).name).filter(Boolean).join(', ')).join('')+(v.load&&(v.loads||[]).find(l=>l.id===v.load)?'\nAktuelle Beladung: '+(v.loads.find(l=>l.id===v.load).name):'')});
+ const its=S.items.map(i=>[i.name,i.box?'Typ: Rollwagen':'',i.inside&&(S.items.find(x=>x.id===i.inside)||{}).name?'Im Rollwagen: '+S.items.find(x=>x.id===i.inside).name:'',gOf(i)?'Gruppe: '+gOf(i):'',i.diff&&i.diff!=='mittel'?'Schwierigkeit: '+i.diff:'',i.syn.length?'Synonyme: '+i.syn.join(', '):'',i.desc?'Beschreibung: '+i.desc:'',...i.pl.map(p=>{const v=S.vehicles.find(x=>x.id===p.v);return v?v.name+': '+[p.room,p.side&&p.side!=='–'?p.side:'',p.h&&p.h!=='–'?p.h:'',p.qty>1?p.qty+'x':'',p.txt?'Hinweis: '+p.txt:''].filter(Boolean).join(', '):''})].filter(Boolean).join('\n'));
  return [...vs,...its].join('\n\n')}
 function impFile(){const i=document.createElement('input');i.type='file';i.accept='.txt,text/plain';i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{IMP.txt=String(r.result);IMP.res=null;render()};r.readAsText(f,'utf-8')};i.click()}
 function impView(){const r=IMP.res;if(!r)return'';
@@ -442,10 +524,241 @@ function doImport(){const r=IMP.res;if(!r){toast('Bitte zuerst auf „Prüfen“
  r.items.forEach(o=>{const i=S.items.findIndex(x=>x.id===o.id);if(i<0)S.items.push(o);else S.items[i]=o;wr(()=>DB.doc('items/'+o.id).set(o))});
  S.vehicles.sort(byName);S.items.sort(byName);IMP={txt:'',res:null};render();toast('Import fertig: '+r.items.length+' Gegenstände, '+r.vehicles.length+' Fahrzeuge.')}
 function setTop(){const m=document.querySelector('main');if(m)document.documentElement.style.setProperty('--top',Math.round(m.getBoundingClientRect().top+window.scrollY+12)+'px')}
-function setDetail(){const d=(V.tab==='search'&&!!V.sel)||(V.tab==='browse'&&!!B.v),was=document.body.classList.contains('detail');
+function setDetail(){const d=(V.tab==='search'&&!!V.sel)||(V.tab==='browse'&&!!B.v)||(V.tab==='quiz'&&!!Q.lvl&&!Q.done)||(V.tab==='quiz'&&!!H&&H.ph==='play')||(V.tab==='quiz'&&!!GM&&GM.role==='lead'&&!!GM.st&&GM.st.phase==='run'),was=document.body.classList.contains('detail');
  document.body.classList.toggle('detail',d);const sb=document.querySelector('.sbox');if(sb)sb.style.display=V.tab==='search'&&V.sel?'none':'';
  if(d&&!was)window.scrollTo(0,0);setTop()}
 addEventListener('resize',setTop);
+/* Übungsmodus */
+let Q={lvl:null};
+const LV={l:{n:'Leicht',c:'#16a34a',st:1,d:'Foto erkennen: Name und Fahrzeug aus Antworten wählen',steps:['name','veh']},
+ m:{n:'Mittel',c:'#f97316',st:2,d:'Name und Fahrzeug sind bekannt: Raum und Position im Raum finden',steps:['room','pos']},
+ s:{n:'Schwer',c:'#e11d48',st:3,d:'Nur das Foto: Namen tippen, dann Fahrzeug, Raum und Position wählen',steps:['type','veh','room','pos']}};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const posDef=p=>(p.side&&p.side!=='–')||(p.h&&p.h!=='–');
+function lev(a,b){const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]}
+const nameOk=(g,it)=>{const n=nsp(g);return !!n&&[it.name,...it.syn].some(x=>{const y=nsp(x);return lev(n,y)<=(y.length>=9?2:y.length>=5?1:0)})};
+const qBest=()=>{try{return JSON.parse(localStorage.getItem('fw-best')||'{}')}catch(e){return{}}};
+const qPool=l=>S.items.filter(i=>i.img).flatMap(i=>plOf(i).filter(p=>S.vehicles.some(v=>v.id===p.v)&&(l==='l'||p.room)).map(p=>({it:i,p})));
+function qStart(l){
+ const seen=new Set(),qs=shuf(qPool(l)).filter(x=>!seen.has(x.it.id)&&seen.add(x.it.id)).slice(0,10);
+ if(!qs.length){toast('Dafür brauchst du Gegenstände mit Foto, Fahrzeug und Raum.');return}
+ qs.forEach(c=>{c.steps=LV[l].steps.filter(t=>t!=='pos'||posDef(c.p))});
+ Q={lvl:l,qs,i:0,step:0,score:0,max:0,miss:[],done:false,fb:null,sel:{},opts:[]};qPrep();qRender()}
+const qCur=()=>Q.qs[Q.i],qStepName=()=>qCur().steps[Q.step];
+function qPrep(){const c=qCur(),st=qStepName();Q.fb=null;Q.sel={};
+ if(st==='name')Q.opts=shuf([c.it.name,...shuf(S.items.filter(x=>x.id!==c.it.id)).slice(0,3).map(x=>x.name)]);
+ else if(st==='veh'){const have=plOf(c.it).map(p=>p.v);Q.opts=shuf([c.p.v,...shuf(S.vehicles.filter(v=>!have.includes(v.id))).slice(0,3).map(v=>v.id)])}
+ else if(st==='room')Q.opts=veh(c.p.v).avail||[];else Q.opts=[]}
+function qRender(){render();if(Q.lvl&&!Q.done&&qStepName()==='type'&&!Q.fb){const t=$('#qt');if(t)t.focus()}}
+function qFin(ok,right,val){const c=qCur();Q.max++;if(ok)Q.score++;else c.missed=true;Q.fb={ok,right,val};qRender()}
+function qAns(i){if(Q.fb)return;const c=qCur(),st=qStepName(),val=Q.opts[i];let ok=false,right='';
+ if(st==='name'){ok=val===c.it.name;right=c.it.name}
+ else if(st==='veh'){ok=plOf(c.it).some(p=>p.v===val);if(ok)c.p=plOf(c.it).find(p=>p.v===val);right=plOf(c.it).map(p=>veh(p.v).name).join(' oder ')}
+ else if(st==='room'){ok=val===c.p.room;right=c.p.room}
+ qFin(ok,right,val)}
+function qType(giveUp){if(Q.fb)return;const c=qCur(),t=$('#qt'),g=t?t.value.trim():'';if(!g&&!giveUp){toast('Bitte einen Namen eintippen.');return}qFin(!giveUp&&nameOk(g,c.it),c.it.name,g)}
+function qSel(k,o){if(Q.fb)return;Q.sel[k]=o;qRender()}
+function qPos(){if(Q.fb)return;const p=qCur().p,need=[];if(p.side&&p.side!=='–')need.push(['s',p.side]);if(p.h&&p.h!=='–')need.push(['h',p.h]);
+ if(need.some(([k])=>!Q.sel[k])){toast('Bitte Seite und Höhe wählen.');return}
+ qFin(need.every(([k,v])=>Q.sel[k]===v),'',null)}
+function qEnd(){Q.done=true;const pct=Q.max?Math.round(Q.score/Q.max*100):0,b=qBest();if(!(b[Q.lvl]>=pct)){b[Q.lvl]=pct;try{localStorage.setItem('fw-best',JSON.stringify(b))}catch(e){}}}
+function qNext(){const c=qCur();
+ if(Q.step<c.steps.length-1){Q.step++;if(qStepName()==='pos'&&!posDef(c.p))return qNext();qPrep()}
+ else{if(c.missed)Q.miss.push(c);Q.i++;Q.step=0;if(Q.i>=Q.qs.length)qEnd();else qPrep()}
+ qRender();window.scrollTo(0,0)}
+function vQuiz(){
+ if(LOAD)return'<p class="mu">Daten werden geladen …</p>';
+ if(NOACC)return'<p class="mu">Die Daten konnten nicht geladen werden. Bitte Seite neu laden.</p>';
+ if(GM&&GM.role==='lead')return leadView();
+ if(H)return hView();
+ if(!Q.lvl){const b=qBest(),n=qPool('l').length;
+  const sv=(()=>{try{return JSON.parse(localStorage.getItem('fw-lead')||'null')}catch(e){return null}})();
+  return `<div class="top"><span class="kick">Übungsmodus</span><h2>Wo liegt was?</h2></div>`
+   +(sv?`<button class="card row g" style="--c:#16a34a;margin-top:12px" onclick="lResume()"><span class="stars" style="background:#16a34a;width:56px;height:56px;border-radius:16px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none">▶</span><div><b>Laufendes Gruppenspiel fortsetzen</b><small>Code ${esc(sv.code)}</small></div>${CH}</button>`:'')
+   +`<button class="card row g" style="--c:#7c3aed;margin-top:12px" onclick="${liveOn()?'hOpen(1)':`toast('Die Live-Verbindung ist noch nicht eingerichtet. Das macht der Admin unter Einstellungen.')`}"><span class="stars" style="background:#7c3aed;width:56px;height:56px;border-radius:16px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none">⌗</span><div><b>Gruppenspiel mit QR-Code</b><small>Hauptbildschirm, Handys der Teilnehmer und Spielleiter</small></div>${CH}</button>`
+   +`<button class="card row g" style="--c:#0ea5e9;margin-top:12px" onclick="hOpen()"><span class="stars" style="background:#0ea5e9;width:56px;height:56px;border-radius:16px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;flex:none">⌕</span><div><b>Spurensuche alleine</b><small>Gerät am echten Fahrzeug suchen, Tipps aufdecken und ein Foto als Nachweis machen</small></div>${CH}</button><h3 class="sech" style="--c:#64748b">Quiz am Bildschirm<span>mit Fotos</span></h3>`
+   +(n?'':`<div class="card" style="margin-top:14px">Für die Übung braucht es Gegenstände mit Foto, die einem Fahrzeug zugeordnet sind. Davon gibt es noch keine.</div>`)
+   +['l','m','s'].map(k=>`<button class="card row g lvl" style="--c:${LV[k].c};margin-top:12px" onclick="qStart('${k}')"><span class="stars" style="background:${LV[k].c}">${'★'.repeat(LV[k].st)}</span><div><b>${LV[k].n}</b><small>${LV[k].d}</small>${b[k]!=null?`<small style="color:${LV[k].c};font-weight:700">Bestleistung: ${b[k]} %</small>`:''}</div>${CH}</button>`).join('')}
+ if(Q.done){const pct=Q.max?Math.round(Q.score/Q.max*100):0,msg=pct>=90?'Stark! Du kennst die Beladung richtig gut.':pct>=70?'Gut gemacht. Mit etwas Übung wird es perfekt.':pct>=40?'Das wird. Schau dir die Fehler unten an.':'Noch Luft nach oben. Übung macht den Meister.';
+  return `<div class="top"><span class="kick">${LV[Q.lvl].n} · Ergebnis</span><h2>${Q.score} von ${Q.max} Punkten</h2></div><div class="sumbox"><div class="ring" style="--p:${pct}"><b>${pct} %</b></div><p style="margin:0;font-weight:600">${msg}</p></div>`
+   +(Q.miss.length?`<h3 class="sech" style="--c:#e11d48">Das solltest du dir merken<span>${Q.miss.length}</span></h3>`+Q.miss.map(c=>`<div class="card row"><img src="${c.it.img}" alt=""><div><b>${esc(c.it.name)}</b><small>${esc(veh(c.p.v).name)}</small><div style="margin-top:4px">${loc(c.p)}</div></div></div>`).join(''):'<p class="mu" style="text-align:center">Keine Fehler. Perfekt!</p>')
+   +`<div class="btns"><button class="pri" onclick="qStart('${Q.lvl}')">Nochmal</button><button class="sec" onclick="Q={lvl:null};render()">Andere Stufe</button></div>`}
+ const c=qCur(),st=qStepName(),L=LV[Q.lvl],v=veh(c.p.v),fb=Q.fb,last=Q.step===c.steps.length-1;
+ const prompt={name:'Was ist das?',type:'Wie heißt dieses Gerät?',veh:'Auf welchem Fahrzeug liegt es?',room:'In welchem Raum liegt es?',pos:'Wo im Raum liegt es?'}[st];
+ const ctx=(st==='room'||st==='pos')?`${esc(c.it.name)} · ${esc(v.name)}${st==='pos'?' · '+esc(c.p.room):''}`:(st==='veh'?esc(c.it.name):'');
+ let area='';
+ if(st==='name'||st==='veh'||st==='room'){
+  area=`<div class="ans ${st==='room'?'g3':'g2'}">`+Q.opts.map((o,i)=>{let cls='';if(fb){const right=st==='name'?o===c.it.name:st==='veh'?plOf(c.it).some(p=>p.v===o):o===c.p.room;cls=right?' ok':(fb.val===o?' bad':'')}return `<button class="ansb${cls}" ${fb?'disabled':''} onclick="qAns(${i})">${esc(st==='veh'?veh(o).name:o)}</button>`}).join('')+'</div>'}
+ else if(st==='type'){
+  area=fb?'':`<input id="qt" placeholder="Name des Geräts …" autocomplete="off" autocapitalize="off" spellcheck="false" style="margin:0" onkeydown="if(event.key==='Enter')qType()"><div class="foot"><button class="sec" onclick="qType(1)">Weiß ich nicht</button><button class="pri" onclick="qType()">Prüfen</button></div>`}
+ else{
+  const rows=[];if(c.p.side&&c.p.side!=='–')rows.push(['s','Seite im Raum',['links','mitte','rechts'],c.p.side]);if(c.p.h&&c.p.h!=='–')rows.push(['h','Höhe im Raum',['oben','mitte','unten'],c.p.h]);
+  area=rows.map(([k,l,os,right])=>`<span class="kick" style="color:var(--mu);margin:2px 2px 0">${l}</span><div class="ans g3">${os.map(o=>`<button class="ansb${Q.sel[k]===o&&!fb?' sel':''}${fb?(o===right?' ok':(Q.sel[k]===o?' bad':'')):''}" ${fb?'disabled':''} onclick="qSel('${k}','${o}')">${o}</button>`).join('')}</div>`).join('')+(fb?'':`<button class="pri" onclick="qPos()">Prüfen</button>`)}
+ const info=fb?`<div class="fbk ${fb.ok?'ok':'bad'}">${fb.ok?'Richtig!':'Leider falsch.'}${!fb.ok&&fb.right?' Richtig wäre: '+esc(fb.right):''}${last?`<div>${esc(c.it.name)} liegt auf ${esc(veh(c.p.v).name)}:</div>${loc(c.p)}`:''}</div>`:'';
+ return `<div class="stage"><div class="top"><div class="row2"><div><span class="kick" style="color:${L.c}">${L.n} · Frage ${Q.i+1} von ${Q.qs.length}</span><h2>${prompt}</h2>${ctx?`<small class="mu">${ctx}</small>`:''}</div><button class="x" aria-label="Beenden" onclick="if(confirm('Übung beenden?')){Q={lvl:null};render()}">✕</button></div><div class="prog"><i style="width:${Math.round((Q.i+(fb?(last?1:0.5):0))/Q.qs.length*100)}%"></i></div></div>`
+  +`<div class="fill"><img src="${c.it.img}" alt="Gerätefoto"></div>${area}${info}${fb?`<div class="foot"><button class="pri" onclick="qNext()">${last&&Q.i===Q.qs.length-1?'Ergebnis ansehen':last?'Nächste Frage':'Weiter'}</button></div>`:''}</div>`}
+/* Spurensuche (Übung am Fahrzeug) */
+let H=null,HT=null;
+const DL={leicht:'Leicht',mittel:'Mittel',schwer:'Schwer'},DC={leicht:'#16a34a',mittel:'#f97316',schwer:'#e11d48'};
+const hParts=()=>S.items.flatMap(it=>plOf(it).filter(p=>S.vehicles.some(v=>v.id===p.v)).map(p=>({it,p,id:it.id+'|'+p.v})));
+const hVis=()=>hParts().filter(x=>(!H.df.length||H.df.includes(x.it.diff||'mittel'))&&(!H.vf.length||H.vf.includes(x.p.v)));
+function hOpen(g){H={ph:'setup',group:!!g,df:[],vf:[],sel:new Set(hParts().map(x=>x.id)),secs:90};render()}
+function hTogF(k,v){const a=H[k],i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);render()}
+function hTog(id){H.sel.has(id)?H.sel.delete(id):H.sel.add(id);render()}
+function hAll(on){hVis().forEach(x=>on?H.sel.add(x.id):H.sel.delete(x.id));render()}
+function hSetup(){
+ const all=hParts(),vis=hVis(),n=H.sel.size;
+ const chip=(on,l,js,c)=>`<button class="pill${on?' on':''}" style="--c:${c}" onclick="${js}"><i></i>${esc(l)}</button>`;
+ return `<button class="sec" onclick="H=null;render()" style="margin-bottom:8px">‹ Zurück</button><div class="top"><span class="kick">${H.group?'Gruppenspiel':'Spurensuche'}</span><h2>Teile für diese Runde</h2><p class="mu" style="margin:6px 0 0">Wähle die Gegenstände, die gesucht werden sollen. Gesucht wird am echten Fahrzeug. Du bekommst nur den Namen und deckst Tipps nacheinander auf.</p></div>`
+  +(all.length?'':`<div class="card" style="margin-top:12px">Es gibt noch keine Gegenstände, die einem Fahrzeug zugeordnet sind.</div>`)
+  +`<span class="kick" style="color:var(--mu);margin-top:14px">Schwierigkeit</span><div class="chips">${chip(!H.df.length,'Alle','H.df=[];render()','#64748b')}${['leicht','mittel','schwer'].map(d=>chip(H.df.includes(d),DL[d],`hTogF('df','${d}')`,DC[d])).join('')}</div>`
+  +`<span class="kick" style="color:var(--mu)">Fahrzeug</span><div class="chips">${chip(!H.vf.length,'Alle','H.vf=[];render()','#64748b')}${S.vehicles.map(v=>chip(H.vf.includes(v.id),v.name,`hTogF('vf','${v.id}')`,gcol(v.name))).join('')}</div>`
+  +`<span class="kick" style="color:var(--mu)">Zeit pro Teil</span><div class="chips">${[60,90,120,180].map(t=>chip(H.secs===t,t+' s',`H.secs=${t};render()`,'#0ea5e9')).join('')}</div>`
+  +`<div class="btns" style="margin:10px 0 4px"><button class="sec" onclick="hAll(true)">Alle sichtbaren wählen</button><button class="sec" onclick="hAll(false)">Keine wählen</button></div><p class="mu" style="margin:4px 2px">${vis.length} Teil(e) sichtbar, ${n} ausgewählt</p>`
+  +vis.map(x=>`<button class="card row g" style="--c:${DC[x.it.diff||'mittel']};padding:10px" onclick="hTog('${x.id}')"><span class="chkb${H.sel.has(x.id)?' on':''}">${H.sel.has(x.id)?'✓':''}</span><div><b>${esc(x.it.name)}</b><small>${esc(veh(x.p.v).name)} · ${DL[x.it.diff||'mittel']}</small></div></button>`).join('')
+  +`<div class="btns"><button class="pri" ${n?'':'disabled'} onclick="${H.group?'lCreate()':'hStart()'}">${H.group?'Spiel erstellen':'Los geht\'s'} (${n} Teile)</button></div>`}
+function hStart(){const sel=hParts().filter(x=>H.sel.has(x.id));if(!sel.length){toast('Bitte mindestens ein Teil auswählen.');return}
+ H.parts=shuf(sel).map(x=>({...x,tips:0,photo:'',ok:null,pts:0,late:false}));H.i=0;H.ph='play';H.st='tips';H.t0=Date.now();H.frozen=null;
+ clearInterval(HT);HT=setInterval(hTick,500);render();window.scrollTo(0,0)}
+const hRem=()=>H.secs-Math.floor(((H.frozen??Date.now())-H.t0)/1000);
+const hFmt=r=>{const a=Math.abs(r),m=String(Math.floor(a/60)).padStart(2,'0'),s=String(a%60).padStart(2,'0');return (r<0?'+':'')+m+':'+s};
+function hTick(){const e=$('#ht');if(!H||H.ph!=='play'){clearInterval(HT);return}if(!e)return;const r=hRem();e.textContent=hFmt(r);e.classList.toggle('late',r<0)}
+function hTip(){const c=H.parts[H.i];if(c.tips<4){c.tips++;render()}}
+function hCam(){const i=$('#hcam');if(i)i.click()}
+async function hPhoto(f){if(!f)return;try{const b=await readImg(f,900);H.parts[H.i].photo=URL.createObjectURL(b);H.st='photo';render()}catch(e){toast('Das Foto konnte nicht gelesen werden.')}}
+function hSubmit(){const c=H.parts[H.i];H.frozen=Date.now();c.late=hRem()<0;H.st='review';render()}
+function hRetake(){H.parts[H.i].photo='';H.st='tips';render()}
+function hRate(ok){const c=H.parts[H.i];c.ok=ok;c.pts=ok?Math.max(2,10-2*c.tips-(c.late?2:0)):0;
+ toast(ok?'+'+c.pts+' Punkte':'Leider keine Punkte. Schau dir das Original an.');
+ if(H.i<H.parts.length-1){H.i++;H.st='tips';H.t0=Date.now();H.frozen=null}else{H.ph='done';clearInterval(HT)}
+ render();window.scrollTo(0,0)}
+function hView(){
+ if(H.ph==='setup')return hSetup();
+ if(H.ph==='done'){const max=H.parts.length*10,tot=H.parts.reduce((a,c)=>a+c.pts,0),pct=Math.round(tot/max*100);
+  return `<div class="top"><span class="kick">Spurensuche · Ergebnis</span><h2>${tot} von ${max} Punkten</h2></div><div class="sumbox"><div class="ring" style="--p:${pct}"><b>${pct} %</b></div><p style="margin:0;font-weight:600">${H.parts.filter(c=>c.ok).length} von ${H.parts.length} Teilen gefunden</p></div><div class="gal">${H.parts.map(c=>`<figure>${c.photo?`<img src="${c.photo}" alt="">`:''}<figcaption>${esc(c.it.name)}<br>${c.pts} P.${c.ok?' ✓':''}</figcaption></figure>`).join('')}</div><div class="btns"><button class="pri" onclick="H.ph='setup';render()">Neue Runde</button><button class="sec" onclick="H=null;render()">Fertig</button></div>`}
+ const c=H.parts[H.i],it=c.it,p=c.p,v=veh(p.v),n=H.parts.length,r=hRem();
+ const room=p.room?(/^G/.test(p.room)?'Geräteraum ':'')+p.room+(sideOf(p.room)?' · '+sideOf(p.room):''):'Kein Raum hinterlegt';
+ const head=`<div class="top"><div class="row2"><div><span class="kick" style="color:${DC[it.diff||'mittel']}">Teil ${H.i+1} von ${n} · ${DL[it.diff||'mittel']}</span><h2>${esc(it.name)}</h2></div><div style="display:flex;gap:8px;align-items:center"><span id="ht" class="tmr${r<0?' late':''}">${hFmt(r)}</span><button class="x" aria-label="Beenden" onclick="if(confirm('Spurensuche beenden?')){H=null;clearInterval(HT);render()}">✕</button></div></div><div class="prog"><i style="width:${Math.round(H.i/n*100)}%"></i></div></div>`;
+ if(H.st==='photo')return `<div class="stage">${head}<div class="fill"><img src="${c.photo}" alt="Dein Foto"></div><p class="mu clip" style="text-align:center">Ist das gesuchte Teil gut zu erkennen?</p><div class="foot"><button class="sec" onclick="hRetake()">Neu aufnehmen</button><button class="pri" onclick="hSubmit()">Foto einreichen</button></div></div>`;
+ if(H.st==='review')return `<div class="stage">${head}<div class="fill"><div class="cmp"><figure><img src="${c.photo}" alt=""><figcaption>Dein Foto</figcaption></figure><figure>${it.img?`<img src="${it.img}" alt="">`:'<div class="noimg" style="font-size:13px">Kein Originalfoto hinterlegt</div>'}<figcaption>Original</figcaption></figure></div></div><div class="capbox"><p class="mu" style="margin:0">Es liegt auf ${esc(v.name)}:</p>${loc(p)}</div><p class="cap" style="font-size:16px;text-align:center">Hast du das richtige Teil fotografiert?</p><div class="foot"><button class="sec" onclick="hRate(false)">Nein</button><button class="pri" onclick="hRate(true)">Ja, gefunden</button></div></div>`;
+ const tips=[['Fahrzeug',`<b>${esc(v.name)}</b>${v.info?`<small class="mu">${esc(v.info)}</small>`:''}`],['Bild',it.img?`<img src="${it.img}" alt="Tipp-Bild">`:'<span class="mu">Kein Foto hinterlegt</span>'],['Bereich',`<b>${esc((p.via?'Rollwagen '+p.via+' · ':'')+room)}</b>`],['Position im Raum',`<b>${esc(posTxt(p)||'Keine Angabe hinterlegt')}</b>`]];
+ return `<div class="stage">${head}<div class="scroll grow">`+tips.map((t,i)=>i<c.tips?`<div class="tip"><span class="tl">Tipp ${i+1} · ${t[0]}</span>${t[1]}</div>`:`<div class="tip lock"><span class="tl">Tipp ${i+1} · ${t[0]}</span>🔒 noch gesperrt</div>`).join('')+`</div><input id="hcam" type="file" accept="image/*" capture="environment" style="display:none" onchange="hPhoto(this.files[0])"><div class="foot"><button class="sec" ${c.tips>=4?'disabled':''} onclick="hTip()">Tipp aufdecken (${c.tips}/4)</button><button class="pri" onclick="hCam()">Foto machen</button></div></div>`}
+const plOf=it=>{if(it.inside){const c=S.items.find(x=>x.id===it.inside&&x.box);if(c)return c.pl.map(p=>({...p,qty:1,via:c.name,viaId:c.id}))}return it.pl};
+const cartsOn=v=>S.items.filter(i=>i.box&&i.pl.some(p=>p.v===v.id));
+function loadTxt(p,it){const cid=it.box?it.id:p.viaId;if(!cid)return'';const v=veh(p.v),L=v.loads||[];if(!L.length)return'';const inL=L.filter(l=>l.carts.includes(cid)),cur=v.load?L.find(l=>l.id===v.load):null;let t='';if(inL.length)t+='Beladung: '+inL.map(l=>esc(l.name)).join(', ');if(cur&&!cur.carts.includes(cid))t+=(t?'<br>':'')+'⚠ Nicht in der aktuellen Beladung „'+esc(cur.name)+'“';return t?`<small class="warn">${t}</small>`:''}
+function boxTog(on){D.box=on;if(on){if(!S.cfg.groups.includes('Rollwagen')){S.cfg.groups.push('Rollwagen');save()}D.grp='Rollwagen';D.inside='';D.inList=D.inList||[]}render()}
+function boxAdd(){const t=$('#bnew'),n=(t&&t.value||'').trim().slice(0,80);if(!n)return;D.newNames=D.newNames||[];D.newNames.push(n);render()}
+function boxIn(id,on){D.inList=D.inList||[];const i=D.inList.indexOf(id);if(on&&i<0)D.inList.push(id);if(!on&&i>=0)D.inList.splice(i,1)}
+function boxCard(){const others=S.items.filter(x=>x.id!==D.id&&!x.box);D.inList=D.inList||[];
+ return `<div class="blk"><b>Inhalt dieses Rollwagens</b><p class="mu" style="margin:4px 0 8px">Hake die Teile an, die auf diesem Rollwagen liegen. Neue Teile legst du hier direkt an.</p><div class="row" style="margin:6px 0"><div><input id="bnew" placeholder="Neues Teil, z. B. Notstromaggregat" onkeydown="if(event.key==='Enter')boxAdd()"></div><button class="sec" onclick="boxAdd()">Anlegen</button></div>`
+ +(D.newNames||[]).map((n,i)=>`<div class="row" style="margin:4px 0"><div>${esc(n)} <span class="mu">(neu)</span></div><button class="dng" style="min-height:36px;padding:2px 12px" onclick="D.newNames.splice(${i},1);render()">✕</button></div>`).join('')
+ +others.map(x=>`<label class="chk" style="display:block;padding:5px 0"><input type="checkbox" ${D.inList.includes(x.id)?'checked':''} onchange="boxIn('${x.id}',this.checked)">${esc(x.name)}${x.inside&&x.inside!==D.id?` <span class="mu">(in ${esc((S.items.find(y=>y.id===x.inside)||{}).name||'anderem Rollwagen')})</span>`:''}</label>`).join('')+`</div>`}
+function loadSet(){const carts=S.items.filter(i=>i.box);
+ return '<h3 style="font-size:22px;margin-top:14px">Beladungen (Rollwagen-Kombinationen)</h3><p class="mu">Lege fest, welche Rollwagen in welcher Kombination auf dem Fahrzeug stehen. Rollwagen legst du unter „Gegenstände verwalten“ an (Haken „Rollwagen“).</p>'+(carts.length?'':'<p class="mu">Noch keine Rollwagen angelegt.</p>')
+ +(DV.loads||[]).map((l,i)=>`<div class="blk"><div class="row"><div><input value="${esc(l.name)}" placeholder="Name der Beladung" onchange="loadName(${i},this.value)"></div><button class="dng" aria-label="Beladung löschen" onclick="loadDel(${i})">✕</button></div><div class="g3" style="margin-top:6px">${carts.map(c=>`<label class="chk" style="font-size:15px"><input type="checkbox" ${l.carts.includes(c.id)?'checked':''} onchange="loadCart(${i},'${c.id}',this.checked)">${esc(c.name)}</label>`).join('')}</div></div>`).join('')
+ +`<div class="btns" style="margin:8px 0"><button class="sec" onclick="loadAdd()">+ Beladung</button></div>`
+ +((DV.loads||[]).length?`<label>Aktuelle Beladung<select onchange="DV.load=this.value"><option value="">Alle anzeigen</option>${DV.loads.map(l=>`<option value="${l.id}"${DV.load===l.id?' selected':''}>${esc(l.name||'Ohne Namen')}</option>`).join('')}</select></label>`:'')}
+function loadAdd(){DV.loads=DV.loads||[];DV.loads.push({id:uid(),name:'Beladung '+(DV.loads.length+1),carts:[]});render()}
+function loadDel(i){const l=DV.loads[i];DV.loads.splice(i,1);if(DV.load===l.id)DV.load='';render()}
+function loadName(i,v){DV.loads[i].name=v.trim().slice(0,40)||DV.loads[i].name}
+function loadCart(i,id,on){const a=DV.loads[i].carts,j=a.indexOf(id);if(on&&j<0)a.push(id);if(!on&&j>=0)a.splice(j,1)}
+function cartsHtml(v){const L=v.loads||[],ld=B.ld==null?(v.load||''):B.ld,sel=L.find(l=>l.id===ld);let cs=cartsOn(v);if(sel)cs=cs.filter(c=>sel.carts.includes(c.id));if(!cs.length&&!L.length)return'';
+ const chip=(on,l,js)=>`<button class="pill${on?' on':''}" style="--c:#a855f7" onclick="${js}"><i></i>${esc(l)}</button>`;
+ return `<div style="margin-top:10px"><span class="kick" style="color:#a855f7">Rollwagen${sel?' · '+esc(sel.name):''}</span>`+(L.length?`<div class="chips" style="padding:6px 0 4px">${chip(!ld,'Alle',"B.ld='';render()")}${L.map(l=>chip(ld===l.id,l.name,`B.ld='${l.id}';render()`)).join('')}</div>`:'')
+  +(cs.length?`<div class="rg">${cs.map(c=>`<button class="card rtile" style="--c:#a855f7" onclick="B.r='cart:${c.id}';render()">${c.img?`<img src="${c.img}" alt="">`:''}<div><b>${esc(c.name)}</b><small>${plural(S.items.filter(x=>x.inside===c.id).length)}</small></div></button>`).join('')}</div>`:'<p class="mu" style="margin:4px 0">Keine Rollwagen in dieser Beladung.</p>')+'</div>'}
+function cartView(v){const c=S.items.find(x=>x.id===B.r.slice(5));if(!c){B.r=null;return vBrowse()}
+ const its=S.items.filter(x=>x.inside===c.id),li=(v.loads||[]).filter(l=>l.carts.includes(c.id));
+ return `<div class="stage"><div class="top"><div class="row2"><div><span class="kick">${esc(v.name)} · Rollwagen</span><h2>${esc(c.name)}</h2>${li.length?`<small class="mu">Beladung: ${li.map(l=>esc(l.name)).join(', ')}</small>`:''}</div><button class="x" aria-label="Zurück" onclick="B.r=null;render()">✕</button></div></div><div class="fill">${c.img?`<img src="${c.img}" alt="">`:'<div class="noimg">Kein Foto hinterlegt</div>'}</div><div class="scroll cap40"><span class="kick" style="margin:0 2px 2px">Inhalt (${its.length})</span>`
+  +(its.length?its.map(x=>`<button class="card row g" style="margin:6px 0;padding:10px" onclick="openPl('${x.id}',${Math.max(0,plOf(x).findIndex(p=>p.v===v.id))})"><img src="${x.img||ph('Kein Bild')}" alt="" style="width:44px;height:44px"><div><b>${esc(x.name)}</b></div>${CH}</button>`).join(''):'<p class="mu" style="margin:6px 2px">Noch keine Teile eingetragen.</p>')+'</div></div>'}
+/* Live-Gruppenspiel */
+const LIVE_SQL="-- GER\u00c4TE-FINDER: Live-Gruppenspiel (Spurensuche mit QR-Code)\n-- Einmal komplett im Supabase SQL Editor ausf\u00fchren (SQL Editor > New query > einf\u00fcgen > Run).\n-- Die Tabellen sind von au\u00dfen gesperrt. Zugriff l\u00e4uft nur \u00fcber die Funktionen unten.\n\ncreate table if not exists public.fw_games (\n  code text primary key,\n  token_hash text not null,\n  state jsonb not null default '{}'::jsonb,\n  created_at timestamptz not null default now(),\n  updated_at timestamptz not null default now()\n);\ncreate table if not exists public.fw_players (\n  id text primary key,\n  game text not null references public.fw_games(code) on delete cascade,\n  name text not null check (char_length(name) between 1 and 40),\n  joined_at timestamptz not null default now()\n);\ncreate table if not exists public.fw_shots (\n  id text primary key,\n  game text not null references public.fw_games(code) on delete cascade,\n  player text not null references public.fw_players(id) on delete cascade,\n  round int not null,\n  photo text not null,\n  points int,\n  created_at timestamptz not null default now(),\n  unique (game, player, round)\n);\nalter table public.fw_games enable row level security;\nalter table public.fw_players enable row level security;\nalter table public.fw_shots enable row level security;\nrevoke all on public.fw_games, public.fw_players, public.fw_shots from anon, authenticated;\n\ncreate or replace function public.fw_create(p_code text, p_token text, p_state jsonb)\nreturns jsonb language plpgsql security definer set search_path = '' as $$\nbegin\n  delete from public.fw_games where created_at < now() - interval '2 days';\n  if char_length(coalesce(p_code,'')) < 4 or char_length(coalesce(p_token,'')) < 12 then\n    raise exception 'Ung\u00fcltige Angaben';\n  end if;\n  insert into public.fw_games (code, token_hash, state)\n  values (p_code, encode(sha256(convert_to(p_token,'utf8')),'hex'), coalesce(p_state,'{}'::jsonb));\n  return jsonb_build_object('ok', true);\nend $$;\n\ncreate or replace function public.fw_set(p_code text, p_token text, p_state jsonb)\nreturns jsonb language plpgsql security definer set search_path = '' as $$\nbegin\n  update public.fw_games set state = p_state, updated_at = now()\n  where code = p_code and token_hash = encode(sha256(convert_to(coalesce(p_token,''),'utf8')),'hex');\n  if not found then raise exception 'Keine Berechtigung'; end if;\n  return jsonb_build_object('ok', true);\nend $$;\n\ncreate or replace function public.fw_get(p_code text, p_player text default null)\nreturns jsonb language plpgsql security definer set search_path = '' as $$\ndeclare g record;\nbegin\n  select * into g from public.fw_games where code = p_code;\n  if not found then raise exception 'Spiel nicht gefunden'; end if;\n  return jsonb_build_object(\n    'state', g.state,\n    'now', (extract(epoch from clock_timestamp()) * 1000)::bigint,\n    'players', coalesce((select jsonb_agg(jsonb_build_object('id', id, 'name', name) order by joined_at)\n                         from public.fw_players where game = p_code), '[]'::jsonb),\n    'shots', coalesce((select jsonb_agg(jsonb_build_object('id', id, 'player', player, 'round', round, 'points', points))\n                       from public.fw_shots where game = p_code), '[]'::jsonb)\n  );\nend $$;\n\ncreate or replace function public.fw_join(p_code text, p_id text, p_name text)\nreturns jsonb language plpgsql security definer set search_path = '' as $$\nbegin\n  if not exists (select 1 from public.fw_games where code = p_code) then raise exception 'Spiel nicht gefunden'; end if;\n  if (select count(*) from public.fw_players where game = p_code) >= 80 then raise exception 'Zu viele Teilnehmer'; end if;\n  insert into public.fw_players (id, game, name) values (p_id, p_code, left(trim(p_name), 40))\n  on conflict (id) do update set name = excluded.name;\n  return jsonb_build_object('ok', true);\nend $$;\n\ncreate or replace function public.fw_shot(p_code text, p_player text, p_round int, p_photo text)\nreturns jsonb language plpgsql security definer set search_path = '' as $$\nbegin\n  if not exists (select 1 from public.fw_players where id = p_player and game = p_code) then raise exception 'Unbekannter Teilnehmer'; end if;\n  if char_length(coalesce(p_photo,'')) > 600000 then raise exception 'Foto zu gro\u00df'; end if;\n  insert into public.fw_shots (id, game, player, round, photo)\n  values (p_player || '-' || p_round, p_code, p_player, p_round, p_photo)\n  on conflict (game, player, round) do update set photo = excluded.photo, points = null, created_at = now();\n  return jsonb_build_object('ok', true);\nend $$;\n\ncreate or replace function public.fw_photos(p_code text, p_round int)\nreturns jsonb language plpgsql security definer set search_path = '' as $$\nbegin\n  return coalesce((\n    select jsonb_agg(jsonb_build_object('id', s.id, 'player', s.player, 'name', p.name, 'photo', s.photo, 'points', s.points) order by s.created_at)\n    from public.fw_shots s join public.fw_players p on p.id = s.player\n    where s.game = p_code and s.round = p_round), '[]'::jsonb);\nend $$;\n\ncreate or replace function public.fw_points(p_code text, p_token text, p_shot text, p_points int)\nreturns jsonb language plpgsql security definer set search_path = '' as $$\nbegin\n  if not exists (select 1 from public.fw_games where code = p_code\n                 and token_hash = encode(sha256(convert_to(coalesce(p_token,''),'utf8')),'hex')) then\n    raise exception 'Keine Berechtigung';\n  end if;\n  update public.fw_shots set points = p_points where id = p_shot and game = p_code;\n  return jsonb_build_object('ok', true);\nend $$;\n\nrevoke all on function public.fw_create(text,text,jsonb), public.fw_set(text,text,jsonb), public.fw_get(text,text),\n  public.fw_join(text,text,text), public.fw_shot(text,text,int,text), public.fw_photos(text,int),\n  public.fw_points(text,text,text,int) from public;\ngrant execute on function public.fw_create(text,text,jsonb), public.fw_set(text,text,jsonb), public.fw_get(text,text),\n  public.fw_join(text,text,text), public.fw_shot(text,text,int,text), public.fw_photos(text,int),\n  public.fw_points(text,text,text,int) to anon, authenticated;\n";
+let GM=null,LT=null,LK=null,LD=null;
+const liveOn=()=>S.cfg.live&&S.cfg.live.url&&S.cfg.live.key?S.cfg.live:null;
+async function sb(fn,args){const L=liveOn();if(!L)throw new Error('Live-Verbindung fehlt');
+ const r=await fetch(L.url.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:L.key,Authorization:'Bearer '+L.key,'Content-Type':'application/json'},body:JSON.stringify(args||{})});
+ const t=await r.text();let j=null;try{j=JSON.parse(t)}catch(e){}
+ if(!r.ok)throw new Error((j&&(j.message||j.hint))||('Fehler '+r.status));return j}
+function liveSet(k,v){LD={...(LD||S.cfg.live||{url:'',key:''}),[k]:v.trim()};S.cfg.live=LD;save()}
+function liveCard(){const L=LD||S.cfg.live||{};return `<div class="card"><h2>Live-Gruppenspiel</h2><p class="mu">Für die Spurensuche mit QR-Code, Hauptbildschirm und Handys. Dafür brauchst du ein kostenloses Supabase-Projekt. Führe das SQL dort einmal aus und trage dann Adresse und Schlüssel ein. Beide Angaben sind öffentlich sichtbar, das ist bei Supabase so vorgesehen.</p><label>Projekt-Adresse (URL)<input value="${esc(L.url)}" placeholder="https://xyz.supabase.co" onchange="liveSet('url',this.value)"></label><label>Öffentlicher Schlüssel (anon oder publishable)<input value="${esc(L.key)}" onchange="liveSet('key',this.value)"></label><div class="btns"><button class="sec" onclick="liveSql()">SQL kopieren</button><button class="sec" onclick="liveTest()">Verbindung testen</button></div></div>`}
+function liveSql(){const ta=document.createElement('textarea');ta.value=LIVE_SQL;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();
+ if(!ok&&navigator.clipboard)navigator.clipboard.writeText(LIVE_SQL).then(()=>toast('SQL kopiert.'),()=>toast('Kopieren nicht möglich.'));else toast(ok?'SQL kopiert. Jetzt im Supabase SQL Editor einfügen.':'Kopieren nicht möglich.')}
+async function liveTest(){try{await sb('fw_get',{p_code:'XXXXX'});toast('Unerwartete Antwort.')}catch(e){const m=String(e.message);toast(/nicht gefunden/i.test(m)?'Verbindung steht und das SQL ist eingerichtet.':/function|PGRST202|404/i.test(m)?'Verbindung steht, aber das SQL fehlt noch.':'Keine Verbindung: '+m.slice(0,80))}}
+const rndCode=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return Array.from({length:5},()=>a[Math.floor(Math.random()*a.length)]).join('')};
+const joinUrl=c=>location.origin+location.pathname+'#play='+c,scrUrl=c=>location.origin+location.pathname+'#screen='+c;
+const qrImg=(u,z)=>`<img class="qr" alt="QR-Code zum Mitspielen" src="https://api.qrserver.com/v1/create-qr-code/?size=${z}x${z}&margin=8&data=${encodeURIComponent(u)}">`;
+const nowS=()=>Date.now()+(GM?GM.off||0:0);
+const tRem=st=>{const t=st.timer||{secs:0,accMs:0};return t.secs-Math.floor(((t.accMs||0)+(t.running?nowS()-t.startedAt:0))/1000)};
+const tipsFor=c=>{const it=c.it,p=c.p,v=veh(p.v),room=(p.via?'Rollwagen '+p.via+' · ':'')+(p.room?(/^G/.test(p.room)?'Geräteraum ':'')+p.room+(sideOf(p.room)?' · '+sideOf(p.room):''):'Kein Raum hinterlegt');
+ return[{l:'Fahrzeug',t:v.name},{l:'Bild',t:it.img?'':'Kein Foto hinterlegt',img:/^images\/[\w.-]+$/.test(it.img||'')?it.img:''},{l:'Bereich',t:room},{l:'Position im Raum',t:posTxt(p)||'Keine Angabe'}]};
+const lRank=()=>{const t={};GM.players.forEach(p=>t[p.id]=0);GM.shots.forEach(x=>{if(x.points!=null)t[x.player]=(t[x.player]||0)+x.points});return GM.players.map(p=>({id:p.id,name:p.name,pts:t[p.id]||0})).sort((a,b)=>b.pts-a.pts)};
+function liveStart(){clearInterval(LK);clearInterval(LT);LK=setInterval(liveTick,2000);LT=setInterval(tmrTick,250);liveTick()}
+function liveStop(){clearInterval(LK);clearInterval(LT);GM=null}
+function tmrTick(){if(!GM||!GM.st)return;document.querySelectorAll('[data-lt]').forEach(e=>{const r=tRem(GM.st);e.textContent=hFmt(r);e.classList.toggle('late',r<0)})}
+async function liveTick(){if(!GM||GM.busy)return;GM.busy=1;
+ try{const r=await sb('fw_get',{p_code:GM.code,p_player:GM.pid||null});GM.off=r.now-Date.now();
+  if(GM.role!=='lead'||!GM.st)GM.st=r.state;GM.players=r.players||[];GM.shots=r.shots||[];GM.err='';
+  if(GM.role!=='play'&&GM.st&&GM.st.show==='eval'){try{GM.photos=await sb('fw_photos',{p_code:GM.code,p_round:GM.st.round})||[]}catch(e){}}
+  const sig=JSON.stringify([GM.role==='lead'?GM.st.phase:GM.st,GM.players.map(x=>x.id),GM.shots.map(x=>[x.id,x.points]),(GM.photos||[]).map(x=>[x.id,x.points])]);
+  if(sig!==GM.sig){GM.sig=sig;render()}
+ }catch(e){const m=String(e.message);if(/nicht gefunden/i.test(m)){GM.fatal='Dieses Spiel gibt es nicht mehr.';render()}else if(GM.err!==m){GM.err=m;render()}}
+ if(GM)GM.busy=0}
+/* Spielleiter */
+async function lCreate(){const sel=hParts().filter(x=>H.sel.has(x.id));if(!sel.length){toast('Bitte mindestens ein Teil auswählen.');return}
+ if(!liveOn()){toast('Die Live-Verbindung ist noch nicht eingerichtet.');return}
+ const plan=shuf(sel).map(c=>({name:c.it.name,tips:tipsFor(c)})),code=rndCode(),token=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+ const st={phase:'lobby',round:0,total:plan.length,name:'',tips:[],show:'',timer:{secs:H.secs,running:false,startedAt:0,accMs:0}};
+ try{await sb('fw_create',{p_code:code,p_token:token,p_state:st})}catch(e){toast('Spiel konnte nicht erstellt werden: '+String(e.message).slice(0,80));return}
+ try{localStorage.setItem('fw-lead',JSON.stringify({code,token,plan,secs:H.secs}))}catch(e){}
+ H=null;GM={role:'lead',code,token,plan,st,players:[],shots:[],photos:[],off:0,sig:''};liveStart();render();window.scrollTo(0,0)}
+async function lResume(){let sv=null;try{sv=JSON.parse(localStorage.getItem('fw-lead')||'null')}catch(e){}if(!sv)return;
+ try{const r=await sb('fw_get',{p_code:sv.code});GM={role:'lead',code:sv.code,token:sv.token,plan:sv.plan,st:r.state,players:r.players||[],shots:r.shots||[],photos:[],off:r.now-Date.now(),sig:''};liveStart();render()}
+ catch(e){try{localStorage.removeItem('fw-lead')}catch(x){}toast('Dieses Spiel gibt es nicht mehr.');render()}}
+function lClose(){if(!confirm('Spiel wirklich beenden? Die Teilnehmer können dann nicht mehr mitspielen.'))return;try{localStorage.removeItem('fw-lead')}catch(e){}liveStop();render()}
+async function lSet(patch){GM.st={...GM.st,...patch};GM.sig='';render();try{await sb('fw_set',{p_code:GM.code,p_token:GM.token,p_state:GM.st})}catch(e){toast('Senden fehlgeschlagen: '+String(e.message).slice(0,60))}}
+const lReset=()=>({...GM.st.timer,running:false,accMs:0,startedAt:0});
+function lTimer(a){const t={...GM.st.timer},n=nowS();if(a==='start'&&!t.running){t.running=true;t.startedAt=n}else if(a==='stop'&&t.running){t.accMs+=n-t.startedAt;t.running=false}else if(a==='reset'){t.running=false;t.accMs=0;t.startedAt=0}lSet({timer:t})}
+function lTip(){const k=GM.st.tips.length;if(k<4)lSet({tips:GM.plan[GM.st.round].tips.slice(0,k+1)})}
+function lGo(){lSet({phase:'run',round:0,name:GM.plan[0].name,tips:[],show:'',timer:lReset()})}
+function lNext(){const r=GM.st.round+1;if(r>=GM.plan.length){lSet({phase:'end',show:'board'});return}GM.photos=[];lSet({round:r,name:GM.plan[r].name,tips:[],show:'',timer:lReset()})}
+function lEval(on){if(on)GM.photos=[];lSet({show:on?'eval':''});if(on)liveTick()}
+async function lPts(id,pts){try{await sb('fw_points',{p_code:GM.code,p_token:GM.token,p_shot:id,p_points:pts});const x=GM.photos.find(q=>q.id===id);if(x)x.points=pts;const y=GM.shots.find(q=>q.id===id);if(y)y.points=pts;GM.sig='';render()}catch(e){toast('Punkte konnten nicht gespeichert werden.')}}
+function lCopy(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Link kopiert.'),()=>toast(t));else toast(t)}
+function lNew(){try{localStorage.removeItem('fw-lead')}catch(e){}liveStop();hOpen(1)}
+const rankHtml=(cls)=>lRank().map((x,i)=>cls?`<div class="rk"><b>${i+1}.</b>${esc(x.name)}<em>${x.pts} P.</em></div>`:`<div class="row" style="margin:6px 0"><b>${i+1}.</b><div>${esc(x.name)}</div><span class="qty">${x.pts} P.</span></div>`).join('')||'<p class="mu">Keine Teilnehmer.</p>';
+function leadView(){const st=GM.st;if(GM.fatal)return `<div class="card">${esc(GM.fatal)}</div><div class="btns"><button class="pri" onclick="lNew()">Neues Spiel</button></div>`;if(!st)return'<p class="mu">Verbinde …</p>';const code=GM.code,n=GM.plan.length;
+ if(st.phase==='lobby')return `<div class="top"><span class="kick">Gruppenspiel · Code ${esc(code)}</span><h2>Mitspieler einladen</h2></div><div class="card" style="text-align:center">${qrImg(joinUrl(code),300)}<p class="mu" style="margin:8px 0 0;word-break:break-all">${esc(joinUrl(code))}</p></div><div class="btns"><a class="btnl" href="${scrUrl(code)}" target="_blank" rel="noopener">Hauptbildschirm öffnen</a><button class="sec" onclick="lCopy('${scrUrl(code)}')">Hauptbildschirm-Link kopieren</button></div><h3 class="sech" style="--c:#0ea5e9">Teilnehmer<span>${GM.players.length}</span></h3><div class="chips" style="flex-wrap:wrap">${GM.players.map(p=>`<span class="pill" style="--c:#0ea5e9"><i></i>${esc(p.name)}</span>`).join('')||'<span class="mu">Noch niemand da.</span>'}</div><div class="btns"><button class="pri" onclick="lGo()">Spiel starten (${n} Teile)</button><button class="dng" onclick="lClose()">Abbrechen</button></div>`;
+ if(st.phase==='end'||st.show==='board')return `<div class="top"><span class="kick">Rangliste</span><h2>${st.phase==='end'?'Spiel beendet':'Zwischenstand'}</h2></div>${rankHtml()}<div class="btns">${st.phase==='end'?`<button class="pri" onclick="lNew()">Neues Spiel</button><button class="sec" onclick="lClose()">Schließen</button>`:`<button class="sec" onclick="lSet({show:''})">Zurück</button>`}</div>`;
+ const r=st.round,pl=GM.plan[r],got=GM.shots.filter(x=>x.round===r).length,k=st.tips.length,tm=st.timer;
+ const head=`<div class="top"><div class="row2"><div><span class="kick">Runde ${r+1} von ${n} · Code ${esc(code)}</span><h2>${esc(pl.name)}</h2></div><span class="tmr" data-lt>${hFmt(tRem(st))}</span></div></div>`;
+ if(st.show==='eval')return `<div class="stage">${head}<div class="scroll grow"><p class="mu" style="margin:4px 2px">Auswertung: Punkte pro Foto vergeben. Der Hauptbildschirm zeigt sie sofort.</p>${GM.photos.length?GM.photos.map(f=>`<div class="card row" style="padding:10px"><img src="${f.photo}" alt="" style="width:92px;height:92px"><div><b>${esc(f.name)}</b><small>${f.points==null?'noch keine Punkte':f.points+' Punkte'}</small><div style="display:flex;gap:6px;margin-top:6px">${[10,5,0].map(v=>`<button class="${f.points===v?'pri':'sec'}" style="min-height:40px;padding:4px 12px" onclick="lPts('${f.id}',${v})">${v}</button>`).join('')}</div></div></div>`).join(''):'<p class="mu">Noch keine Fotos eingegangen.</p>'}</div><div class="foot"><button class="sec" onclick="lEval(false)">Zurück</button><button class="pri" onclick="lNext()">${r+1>=n?'Spiel beenden':'Nächste Runde'}</button></div></div>`;
+ return `<div class="stage">${head}<div class="scroll grow"><div class="foot" style="margin:2px 0 8px"><button class="${tm.running?'sec':'pri'}" onclick="lTimer('start')" ${tm.running?'disabled':''}>Start</button><button class="sec" onclick="lTimer('stop')" ${tm.running?'':'disabled'}>Stopp</button><button class="sec" onclick="lTimer('reset')">Neustart</button></div>`
+  +pl.tips.map((t,i)=>i<k?`<div class="tip"><span class="tl">Tipp ${i+1} · ${esc(t.l)}</span>${t.img?`<img src="${t.img}" alt="">`:`<b>${esc(t.t)}</b>`}</div>`:`<div class="tip lock"><span class="tl">Tipp ${i+1} · ${esc(t.l)}</span>🔒 ${i===k?'wird als Nächstes aufgedeckt':'gesperrt'}</div>`).join('')
+  +`<p class="mu" style="margin:6px 2px">Fotos eingegangen: <b>${got}</b> von ${GM.players.length}</p></div><div class="foot"><button class="sec" ${k>=4?'disabled':''} onclick="lTip()">Tipp aufdecken (${k}/4)</button><button class="pri" onclick="lEval(true)">Auswertung</button></div><div class="foot"><button class="sec" onclick="lNext()">${r+1>=n?'Spiel beenden':'Nächste Runde'}</button></div></div>`}
+/* Hauptbildschirm */
+function screenView(){const st=GM.st;if(GM.fatal)return `<div class="scr"><h1>${esc(GM.fatal)}</h1></div>`;if(!st)return `<div class="scr"><h1>Verbinde …</h1>${GM.err?`<p>${esc(GM.err)}</p>`:''}</div>`;
+ if(st.phase==='lobby')return `<div class="scr"><div class="meta"><h1>Spurensuche</h1><div class="kk">Code ${esc(GM.code)}</div></div><div style="display:flex;flex-wrap:wrap;gap:32px;align-items:center"><div class="qrbox">${qrImg(joinUrl(GM.code),420)}</div><div style="flex:1;min-width:260px"><div class="kk">Mitmachen</div><div style="font-size:clamp(24px,4vw,64px);font-weight:800;margin:6px 0 18px">QR-Code scannen und Namen eingeben</div><div class="kk">Dabei (${GM.players.length})</div><div class="chipw">${GM.players.map(p=>`<span>${esc(p.name)}</span>`).join('')||'<span style="opacity:.6">Noch niemand</span>'}</div></div></div></div>`;
+ if(st.phase==='end'||st.show==='board')return `<div class="scr"><div class="meta"><h1>${st.phase==='end'?'Endstand':'Zwischenstand'}</h1></div>${rankHtml(1)}</div>`;
+ const r=st.round,got=GM.shots.filter(x=>x.round===r).length,head=`<div class="meta"><div><div class="kk">Runde ${r+1} von ${st.total}</div><div class="nm">${esc(st.name)}</div></div><div class="tm" data-lt>${hFmt(tRem(st))}</div></div>`;
+ if(st.show==='eval')return `<div class="scr">${head}<div class="kk">Auswertung · ${(GM.photos||[]).length} Fotos</div><div class="pg">${(GM.photos||[]).map(f=>`<figure><img src="${f.photo}" alt=""><figcaption>${esc(f.name)} · ${f.points==null?'…':f.points+' P.'}</figcaption></figure>`).join('')}</div></div>`;
+ return `<div class="scr">${head}<div class="tipg">${(st.tips||[]).map(t=>`<div class="tipc"><span>${esc(t.l)}</span>${t.img&&/^images\/[\w.-]+$/.test(t.img)?`<img src="${t.img}" alt="">`:esc(t.t)}</div>`).join('')||'<div style="opacity:.6;font-size:clamp(20px,3vw,44px)">Noch kein Tipp aufgedeckt</div>'}</div><div class="kk">Fotos eingegangen: ${got} von ${GM.players.length}</div></div>`}
+/* Teilnehmer-Handy */
+async function pJoin(){const n=(($('#pn')||{}).value||'').trim();if(!n){toast('Bitte einen Namen eingeben.');return}const id=uid()+uid();
+ try{await sb('fw_join',{p_code:GM.code,p_id:id,p_name:n});GM.pid=id;GM.pname=n;try{localStorage.setItem('fw-pl-'+GM.code,JSON.stringify({id,name:n}))}catch(e){}GM.sig='';liveTick();render()}catch(e){toast(String(e.message).slice(0,80))}}
+async function pPhoto(f){if(!f)return;try{const b=await readImg(f,800);GM.local=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)});GM.lr=GM.st.round;render()}catch(e){toast('Das Foto konnte nicht gelesen werden.')}}
+async function pSend(){if(!GM.local)return;try{await sb('fw_shot',{p_code:GM.code,p_player:GM.pid,p_round:GM.st.round,p_photo:GM.local});GM.local='';GM.sig='';liveTick();toast('Foto abgeschickt.');render()}catch(e){toast('Senden fehlgeschlagen: '+String(e.message).slice(0,60))}}
+function playView(){const st=GM.st;if(GM.fatal)return `<div class="card">${esc(GM.fatal)}</div>`;
+ if(!GM.pid)return `<div class="top"><span class="kick">Spurensuche</span><h2>Mitmachen</h2></div><label>Dein Name<input id="pn" maxlength="40" autocomplete="off" placeholder="Name eingeben" onkeydown="if(event.key==='Enter')pJoin()"></label><div class="btns"><button class="pri" onclick="pJoin()">Los geht's</button></div>${GM.err?`<p class="mu">${esc(GM.err)}</p>`:''}`;
+ if(!st)return '<p class="mu">Verbinde …</p>';
+ const mine=GM.shots.filter(x=>x.player===GM.pid),tot=mine.reduce((a,x)=>a+(x.points||0),0);
+ if(st.phase==='lobby')return `<div class="top"><span class="kick">Hallo ${esc(GM.pname||'')}</span><h2>Du bist dabei</h2><p class="mu">Gleich geht es los. Schau auf den Hauptbildschirm.</p></div>`;
+ if(st.phase==='end'||st.show==='board'){const rk=lRank(),pos=rk.findIndex(x=>x.id===GM.pid)+1;return `<div class="top"><span class="kick">${st.phase==='end'?'Spiel beendet':'Zwischenstand'}</span><h2>${tot} Punkte</h2><p class="mu">Platz ${pos} von ${rk.length}</p></div>${rankHtml()}`}
+ if(GM.lr!==st.round){GM.local='';GM.lr=st.round}
+ const done=mine.find(x=>x.round===st.round);
+ let body='';
+ if(GM.local)body=`<img src="${GM.local}" alt="Dein Foto" style="width:100%;max-height:52vh;object-fit:contain;border-radius:18px;background:var(--card)"><p class="cap" style="text-align:center;margin:12px 0 4px">Ist das Foto korrekt?</p><div class="foot"><button class="sec" onclick="$('#pcam').click()">Neu aufnehmen</button><button class="pri" onclick="pSend()">Ja, abschicken</button></div>`;
+ else if(done)body=`<div class="pcam"><div style="font-size:64px">${done.points!=null&&st.show==='eval'?'':'✓'}</div><b style="font-size:22px">${done.points!=null&&st.show==='eval'?'Du bekommst '+done.points+' Punkte':'Foto ist angekommen'}</b><p class="mu" style="margin:0">Warte auf die nächste Runde.</p><button class="sec" onclick="$('#pcam').click()">Anderes Foto schicken</button></div>`;
+ else body=`<div class="pcam"><button class="bigbtn" onclick="$('#pcam').click()">Foto aufnehmen</button></div>`;
+ return `<div class="top"><span class="kick">Runde ${st.round+1} von ${st.total}</span><h2>Mach ein Foto</h2><p class="mu" style="margin:4px 0 0">Gesucht: ${esc(st.name)}</p></div>${body}<input id="pcam" type="file" accept="image/*" capture="environment" style="display:none" onchange="pPhoto(this.files[0])">`}
 function newSearch(){if(V.from==='browse'){V.from=null;V.sel=null;V.ok=false;V.pl=null;V.step=0;V.tab='browse';render();window.scrollTo(0,0);return}V.q='';V.sel=null;V.ok=false;V.pl=null;V.step=0;render();const q=$('#q');if(q)q.focus();window.scrollTo(0,0)}
 function chooseItem(id){V.from=null;V.sel=id;V.ok=false;V.pl=null;showList();window.scrollTo(0,0)}
 
@@ -463,8 +776,8 @@ function vItems(){
  if(D)return fItem();
  return `<button class="pri" onclick="newItem()">Neuer Gegenstand</button>`+grpCard()+impCard()+S.items.map(i=>`<div class="card row"><img src="${i.img||ph('Kein Bild')}" alt=""><div><b>${esc(i.name)}</b><small>${i.pl.length} Fahrzeug(e)${gOf(i)?' · '+esc(gOf(i)):''}</small></div><button class="sec" onclick="editItem('${i.id}')">Bearbeiten</button></div>`).join('');
 }
-const newItem=()=>{D={id:uid(),name:'',syn:[],desc:'',img:'',pl:[],grp:'',isNew:1};render()};
-const editItem=id=>{D=JSON.parse(JSON.stringify(S.items.find(i=>i.id===id)));render()};
+const newItem=()=>{D={id:uid(),name:'',syn:[],desc:'',img:'',pl:[],grp:'',diff:'mittel',box:false,inside:'',inList:[],newNames:[],isNew:1};render()};
+const editItem=id=>{D=JSON.parse(JSON.stringify(S.items.find(i=>i.id===id)));D.inList=S.items.filter(x=>x.inside===id).map(x=>x.id);render()};
 const P=v=>D.pl.find(x=>x.v===v);
 const roomOpts=(v,p)=>{const a=v.avail||[];return['–',...(p.room&&!a.includes(p.room)?[...a,p.room]:a)]};
 const vehOrder=()=>[...S.vehicles].sort((a,b)=>(!!P(b.id)-!!P(a.id))||byName(a,b));
@@ -473,6 +786,8 @@ function fItem(){
 <label>Name<input value="${esc(D.name)}" oninput="D.name=this.value"></label>
 <label>Synonyme, mit Komma getrennt<input value="${esc(D.syn.join(', '))}" placeholder="Kettensäge, Säge, Stihl" oninput="D.syn=this.value.split(',').map(s=>s.trim()).filter(Boolean)"></label>
 <label>Obergruppe<select onchange="setGrp(this)"><option value="">–</option>${S.cfg.groups.map(g=>`<option${D.grp===g?' selected':''}>${esc(g)}</option>`).join('')}<option value="__new">+ Neue Gruppe …</option></select></label>
+<label class="chk" style="margin-top:14px;display:block"><input type="checkbox" ${D.box?'checked':''} onchange="boxTog(this.checked)">Dieser Gegenstand ist ein Rollwagen (Behälter mit Inhalt)</label>${D.box?boxCard():''}
+<label>Schwierigkeit in der Übung<select onchange="D.diff=this.value">${['leicht','mittel','schwer'].map(d=>`<option value="${d}"${(D.diff||'mittel')===d?' selected':''}>${d[0].toUpperCase()+d.slice(1)}</option>`).join('')}</select></label>
 <label>Beschreibung<textarea oninput="D.desc=this.value">${esc(D.desc)}</textarea></label>
 <label>Großes Bild</label><img class="hero" style="max-height:220px" src="${D.img||ph('Kein Bild')}" alt=""><div class="btns"><button class="sec" onclick="pick(d=>{D.img=d;render()})">Bild wählen</button></div>
 <h3 style="font-size:24px">Auf welchen Fahrzeugen?</h3>`+
@@ -490,29 +805,37 @@ function mvStep(v,i,d){const a=P(v).steps,j=i+d;if(j<0)return;[a[i],a[j]]=[a[j],
 function copyAll(v){const s=P(v);S.vehicles.forEach(x=>{if(!P(x.id))D.pl.push({v:x.id,qty:s.qty,side:s.side,h:s.h,room:s.room||'',txt:s.txt,steps:[]})});render();toast('Auf alle Fahrzeuge übernommen. Den Bildverlauf bitte je Fahrzeug ergänzen.')}
 function saveItem(){
  if(!D.name.trim()){toast('Bitte einen Namen eingeben.');return}
- const o=JSON.parse(JSON.stringify(D));delete o.isNew;
+ const o=JSON.parse(JSON.stringify(D));delete o.isNew;const inL=o.inList||[],nn=o.newNames||[];delete o.inList;delete o.newNames;if(o.box)o.inside='';
  const i=S.items.findIndex(x=>x.id===o.id);if(i<0)S.items.push(o);else S.items[i]=o;
- wr(()=>DB.doc('items/'+o.id).set(o));D=null;V.sel=null;render();toast('Gespeichert')}
-function delItem(){if(!confirm('Gegenstand wirklich löschen?'))return;const id=D.id;S.items=S.items.filter(x=>x.id!==id);wr(()=>DB.doc('items/'+id).delete());D=null;V.sel=null;render()}
+ wr(()=>DB.doc('items/'+o.id).set(o));
+ const ch=[];S.items.forEach(x=>{if(x.id===o.id||x.box)return;if(o.box&&inL.includes(x.id)&&x.inside!==o.id){x.inside=o.id;ch.push(x)}else if((!o.box||!inL.includes(x.id))&&x.inside===o.id){x.inside='';ch.push(x)}});
+ if(o.box)nn.forEach(n=>{const it={id:uid(),name:n,syn:[],desc:'',grp:'',diff:'mittel',box:false,inside:o.id,img:'',pl:[]};S.items.push(it);ch.push(it)});
+ ch.forEach(x=>wr(()=>DB.doc('items/'+x.id).set(x)));
+ S.items.sort(byName);D=null;V.sel=null;render();toast('Gespeichert')}
+function delItem(){if(!confirm('Gegenstand wirklich löschen?'))return;const id=D.id;S.items=S.items.filter(x=>x.id!==id);wr(()=>DB.doc('items/'+id).delete());S.items.filter(x=>x.inside===id).forEach(x=>{x.inside='';wr(()=>DB.doc('items/'+x.id).set(x))});D=null;V.sel=null;render()}
 
 /* Fahrzeuge */
 function vVeh(){
- if(DV)return `<div class="card"><h2>Fahrzeug</h2><label>Name<input value="${esc(DV.name)}" placeholder="z. B. HLF 20" oninput="DV.name=this.value"></label><label>Funkrufname oder Hinweis<input value="${esc(DV.info)}" oninput="DV.info=this.value"></label><label>Übersichtsbild</label><img class="hero" style="max-height:200px" src="${DV.img||ph('Kein Bild')}" alt=""><div class="btns"><button class="sec" onclick="pick(d=>{DV.img=d;render()})">Bild wählen</button></div>${roomSet()}${roomPics()}<div class="btns"><button class="pri" onclick="saveVeh()">Speichern</button><button class="sec" onclick="DV=null;render()">Abbrechen</button>${DV.isNew?'':'<button class="dng" onclick="delVeh()">Löschen</button>'}</div></div>`;
- return `<button class="pri" onclick="DV={id:uid(),name:'',info:'',img:'',rooms:{},avail:canon(PRESET.g),isNew:1};render()">Neues Fahrzeug</button>`+S.vehicles.map(v=>`<div class="card row"><img src="${v.img||ph('Kein Bild')}" alt=""><div><b>${esc(v.name)}</b><small>${esc(v.info)}</small></div><button class="sec" onclick="DV=JSON.parse(JSON.stringify(S.vehicles.find(x=>x.id==='${v.id}')));render()">Bearbeiten</button></div>`).join('');
+ if(DV)return `<div class="card"><h2>Fahrzeug</h2><label>Name<input value="${esc(DV.name)}" placeholder="z. B. HLF 20" oninput="DV.name=this.value"></label><label>Funkrufname oder Hinweis<input value="${esc(DV.info)}" oninput="DV.info=this.value"></label><label>Übersichtsbild</label><img class="hero" style="max-height:200px" src="${DV.img||ph('Kein Bild')}" alt=""><div class="btns"><button class="sec" onclick="pick(d=>{DV.img=d;render()})">Bild wählen</button></div>${roomSet()}${roomCust()}${roomPics()}${loadSet()}<div class="btns"><button class="pri" onclick="saveVeh()">Speichern</button><button class="sec" onclick="DV=null;render()">Abbrechen</button>${DV.isNew?'':'<button class="dng" onclick="delVeh()">Löschen</button>'}</div></div>`;
+ return `<button class="pri" onclick="DV={id:uid(),name:'',info:'',img:'',rooms:{},avail:canon(PRESET.g),loads:[],load:'',isNew:1};render()">Neues Fahrzeug</button>`+S.vehicles.map(v=>`<div class="card row"><img src="${v.img||ph('Kein Bild')}" alt=""><div><b>${esc(v.name)}</b><small>${esc(v.info)}</small></div><button class="sec" onclick="DV=JSON.parse(JSON.stringify(S.vehicles.find(x=>x.id==='${v.id}')));render()">Bearbeiten</button></div>`).join('');
 }
-function canon(a){const s=new Set(a);Object.values(PAIRS).forEach(m=>{if(m.some(x=>s.has(x)))m.forEach(x=>s.add(x))});s.add('Fahrerraum');if(s.has('GR'))s.delete('Heckklappe');return ALLROOMS.filter(r=>s.has(r))}
+function canon(a){const s=new Set(a);Object.values(PAIRS).forEach(m=>{if(m.some(x=>s.has(x)))m.forEach(x=>s.add(x))});s.add('Fahrerraum');if(s.has('GR'))s.delete('Heckklappe');const std=ALLROOMS.filter(r=>s.has(r)),cu=[...new Set([...s].filter(x=>!ALLROOMS.includes(x)).map(x=>String(x).replace(/[^\p{L}\p{N} .+\/_-]/gu,'').trim().slice(0,30)).filter(Boolean))].slice(0,12);return[...std,...cu]}
 function roomSet(){const a=new Set(DV.avail||[]),gr=a.has('GR');
  const cb=(k,lab,dis)=>`<label class="chk" style="font-size:16px"><input type="checkbox" ${(k.includes('/')?a.has(k.slice(0,2)):a.has(k))?'checked':''} ${dis?'disabled':''} onchange="avTog('${k}',this.checked)">${lab||k}</label>`;
  return '<h3 style="font-size:22px;margin-top:14px">Räume dieses Fahrzeugs</h3><p class="mu">Setze Haken bei den Räumen, die es gibt. G1/G2, G3/G4 usw. gehören immer paarweise zusammen. Der Fahrerraum ist bei jedem Fahrzeug dabei. Die Heckklappe gibt es nur ohne GR.</p><div class="btns"><button class="sec" onclick="avPre(\'g\')">Großfahrzeug</button><button class="sec" onclick="avPre(\'k\')">Kleinfahrzeug</button></div><div class="g3">'+Object.keys(PAIRS).map(k=>cb(k)).join('')+cb('GR')+cb('Mannschaftsraum')+cb('Heckklappe','Heckklappe'+(gr?' (nur ohne GR)':''),gr)+'</div>'}
+function avCust(){return (DV.avail||[]).filter(x=>!ALLROOMS.includes(x))}
+function roomCust(){return '<h3 style="font-size:18px;margin-top:14px">Weitere Bereiche</h3><p class="mu">Zum Beispiel Rollwagen, Dach oder Geräteschacht. Sie gelten nur für dieses Fahrzeug.</p><div class="btns" style="margin:8px 0">'+avCust().map(k=>`<button class="pill on" style="--c:#a855f7" onclick="avCustDel('${k}')"><i></i>${esc(k)}<span style="color:#fff">✕</span></button>`).join('')+'</div><div class="row"><div><input id="cnew" placeholder="Neuer Bereich, z. B. Rollwagen" onkeydown="if(event.key===\'Enter\')avCustAdd()"></div><button class="sec" onclick="avCustAdd()">Hinzufügen</button></div>'+(avCust().includes('Rollwagen')?'':'<button class="pill" style="--c:#a855f7;margin-top:8px" onclick="avCustAdd(\'Rollwagen\')"><i></i>+ Rollwagen</button>')}
+function avCustAdd(n){const t=n||($('#cnew')&&$('#cnew').value)||'';const c=canon([...(DV.avail||[]),t]);if(c.length===(DV.avail||[]).length){toast(t.trim()?'Diesen Bereich gibt es schon oder die Grenze ist erreicht.':'Bitte einen Namen eingeben.');return}DV.avail=c;render()}
+function avCustDel(k){DV.avail=canon((DV.avail||[]).filter(x=>x!==k));if(DV.rooms)delete DV.rooms[k];render()}
 function avPre(t){DV.avail=canon(PRESET[t]);render()}
 function avTog(k,on){const s=new Set(DV.avail||[]);(PAIRS[k]||[k]).forEach(x=>on?s.add(x):s.delete(x));if(on&&k==='GR')s.delete('Heckklappe');DV.avail=canon([...s]);render()}
 function roomPics(){const r=DV.rooms||{};return '<h3 style="font-size:22px;margin-top:14px">Fotos der Geräteräume</h3><p class="mu">Ein Foto je Geräteraum. Es erscheint als erstes Bild im Bildverlauf.</p>'+(DV.avail||[]).map(k=>`<div class="row" style="margin:8px 0"><img class="th" src="${r[k]||ph(k)}" alt=""><div><b>${k}</b><small>${sideOf(k)}</small></div><button class="sec" onclick="pick(d=>{DV.rooms=DV.rooms||{};DV.rooms['${k}']=d;render()})">${r[k]?'Ersetzen':'Foto'}</button>${r[k]?`<button class="dng" onclick="delete DV.rooms['${k}'];render()">✕</button>`:''}</div>`).join('')}
-function saveVeh(){if(!DV.name.trim()){toast('Bitte einen Namen eingeben.');return}const o={...DV};delete o.isNew;const i=S.vehicles.findIndex(x=>x.id===o.id);if(i<0)S.vehicles.push(o);else S.vehicles[i]=o;wr(()=>DB.doc('vehicles/'+o.id).set(o));DV=null;render()}
+function saveVeh(){if(!DV.name.trim()){toast('Bitte einen Namen eingeben.');return}const o={...DV};delete o.isNew;const i=S.vehicles.findIndex(x=>x.id===o.id);if(i<0)S.vehicles.push(o);else S.vehicles[i]=o;wr(()=>DB.doc('vehicles/'+o.id).set(o));const used=new Set((o.loads||[]).flatMap(l=>l.carts));S.items.forEach(x=>{if(x.box&&used.has(x.id)&&!x.pl.some(p=>p.v===o.id)){x.pl.push({v:o.id,qty:1,side:'–',h:'–',room:'',txt:'',steps:[]});wr(()=>DB.doc('items/'+x.id).set(x))}});DV=null;render()}
 function delVeh(){if(!confirm('Fahrzeug samt Zuordnungen löschen?'))return;const id=DV.id,ch=S.items.filter(i=>i.pl.some(p=>p.v===id));S.vehicles=S.vehicles.filter(v=>v.id!==id);ch.forEach(i=>i.pl=i.pl.filter(p=>p.v!==id));wr(async()=>{await DB.doc('vehicles/'+id).delete();for(const i of ch)await DB.doc('items/'+i.id).set(i)});DV=null;V.sel=null;render()}
 
 /* Einstellungen */
 function vCfg(){const c=S.cfg;return `<div class="card"><h2>Design</h2><label>Titel<input value="${esc(c.title)}" oninput="S.cfg.title=this.value;save();$('#ttl').textContent=this.value"></label><label>Untertitel<input value="${esc(c.sub)}" oninput="S.cfg.sub=this.value;save();$('#sub').textContent=this.value"></label><label>Hauptfarbe<input type="color" value="${c.accent}" oninput="S.cfg.accent=this.value;save();document.documentElement.style.setProperty('--ac',this.value)"></label><label>Standard-Darstellung<select onchange="S.cfg.theme=this.value;save();render()"><option value="auto"${c.theme==='auto'?' selected':''}>Automatisch</option><option value="light"${c.theme==='light'?' selected':''}>Hell</option><option value="dark"${c.theme==='dark'?' selected':''}>Dunkel</option></select></label></div>
-${STATIC?lockCard()+ghCard():'<p class="mu">Änderungen gelten sofort für alle, die die Seite öffnen.</p>'}`}
+${STATIC?lockCard()+liveCard()+ghCard():'<p class="mu">Änderungen gelten sofort für alle, die die Seite öffnen.</p>'}`}
 function ref(){if(D||DV)return;const q=$('#q'),f=q&&document.activeElement===q;render();if(f){const n=$('#q');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}}}
 render();
 (async()=>{
