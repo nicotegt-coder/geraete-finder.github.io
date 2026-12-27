@@ -209,6 +209,24 @@ body.pl main{max-width:520px;padding:16px;margin:0 auto}
 .scr .qrbox{background:#fff;border-radius:24px;padding:12px;align-self:flex-start}
 .scr .qrbox .qr{width:min(40vh,420px);padding:0}
 .scr .chipw{display:flex;flex-wrap:wrap;gap:10px}.scr .chipw span{background:rgba(255,255,255,.15);padding:6px 16px;border-radius:999px;font-size:clamp(16px,2vw,30px);font-weight:700}
+.aud{position:fixed;top:14px;right:18px;z-index:9;background:rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:clamp(14px,1.6vw,22px);cursor:pointer}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:2vw;height:46vh;margin-top:8px}
+.pd{flex:1;max-width:28vw;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center}
+.pd .pn{font-size:clamp(20px,3.6vw,58px);font-weight:800;line-height:1.1;margin-bottom:2px;visibility:hidden}
+.pd .pp{font-size:clamp(16px,2.4vw,36px);font-weight:700;color:#fcd34d;margin-bottom:8px;visibility:hidden}
+.pd .bar{width:100%;border-radius:18px 18px 0 0;display:flex;align-items:center;justify-content:center;font-size:clamp(40px,8vw,120px);font-weight:900;opacity:.22}
+.pd.p1 .bar{height:34vh;background:linear-gradient(#fde68a,#f59e0b);color:#422006}
+.pd.p2 .bar{height:25vh;background:linear-gradient(#f1f5f9,#94a3b8);color:#1e293b}
+.pd.p3 .bar{height:19vh;background:linear-gradient(#fdba74,#c2410c);color:#431407}
+.pd.in .pn,.pd.in .pp{visibility:visible}
+.pd.in .bar{opacity:1}
+.pd.in{animation:rise .7s ease both}
+.rk.hide{opacity:.12}
+.rk.in{animation:rise .6s ease both}
+@keyframes rise{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+.cf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:8}
+.cf i{position:absolute;top:-5vh;width:12px;height:18px;opacity:.9;animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-8vh) rotate(0)}to{transform:translateY(112vh) rotate(720deg)}}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:12px 18px;border-radius:14px;display:none;max-width:min(92vw,440px);font-weight:500;box-shadow:0 10px 30px #0005;z-index:30;text-align:center}
 @media(min-width:700px){#out{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}#out>.sech,#out>p,#out>.stage{grid-column:1/-1}}
 @media(max-width:480px){header h1{font-size:21px}.q{font-size:23px}.btns>*{min-width:100%}.foot>*{min-width:0}}
@@ -524,7 +542,7 @@ function doImport(){const r=IMP.res;if(!r){toast('Bitte zuerst auf „Prüfen“
  r.items.forEach(o=>{const i=S.items.findIndex(x=>x.id===o.id);if(i<0)S.items.push(o);else S.items[i]=o;wr(()=>DB.doc('items/'+o.id).set(o))});
  S.vehicles.sort(byName);S.items.sort(byName);IMP={txt:'',res:null};render();toast('Import fertig: '+r.items.length+' Gegenstände, '+r.vehicles.length+' Fahrzeuge.')}
 function setTop(){const m=document.querySelector('main');if(m)document.documentElement.style.setProperty('--top',Math.round(m.getBoundingClientRect().top+window.scrollY+12)+'px')}
-function setDetail(){const d=(V.tab==='search'&&!!V.sel)||(V.tab==='browse'&&!!B.v)||(V.tab==='quiz'&&!!Q.lvl&&!Q.done)||(V.tab==='quiz'&&!!H&&H.ph==='play')||(V.tab==='quiz'&&!!GM&&GM.role==='lead'&&!!GM.st&&GM.st.phase==='run'),was=document.body.classList.contains('detail');
+function setDetail(){const d=(V.tab==='search'&&!!V.sel)||(V.tab==='browse'&&!!B.v)||(V.tab==='quiz'&&!!Q.lvl&&!Q.done)||(V.tab==='quiz'&&!!H&&H.ph==='play')||(V.tab==='quiz'&&!!GM&&GM.role==='lead'&&!!GM.st&&['run','eval'].includes(GM.st.phase)),was=document.body.classList.contains('detail');
  document.body.classList.toggle('detail',d);const sb=document.querySelector('.sbox');if(sb)sb.style.display=V.tab==='search'&&V.sel?'none':'';
  if(d&&!was)window.scrollTo(0,0);setTop()}
 addEventListener('resize',setTop);
@@ -690,18 +708,8 @@ const nowS=()=>Date.now()+(GM?GM.off||0:0);
 const tRem=st=>{const t=st.timer||{secs:0,accMs:0};return t.secs-Math.floor(((t.accMs||0)+(t.running?nowS()-t.startedAt:0))/1000)};
 const tipsFor=c=>{const it=c.it,p=c.p,v=veh(p.v),room=(p.via?'Rollwagen '+p.via+' · ':'')+(p.room?(/^G/.test(p.room)?'Geräteraum ':'')+p.room+(sideOf(p.room)?' · '+sideOf(p.room):''):'Kein Raum hinterlegt');
  return[{l:'Fahrzeug',t:v.name},{l:'Bild',t:it.img?'':'Kein Foto hinterlegt',img:/^images\/[\w.-]+$/.test(it.img||'')?it.img:''},{l:'Bereich',t:room},{l:'Position im Raum',t:posTxt(p)||'Keine Angabe'}]};
-const lRank=()=>{const t={};GM.players.forEach(p=>t[p.id]=0);GM.shots.forEach(x=>{if(x.points!=null)t[x.player]=(t[x.player]||0)+x.points});return GM.players.map(p=>({id:p.id,name:p.name,pts:t[p.id]||0})).sort((a,b)=>b.pts-a.pts)};
 function liveStart(){clearInterval(LK);clearInterval(LT);LK=setInterval(liveTick,2000);LT=setInterval(tmrTick,250);liveTick()}
 function liveStop(){clearInterval(LK);clearInterval(LT);GM=null}
-function tmrTick(){if(!GM||!GM.st)return;document.querySelectorAll('[data-lt]').forEach(e=>{const r=tRem(GM.st);e.textContent=hFmt(r);e.classList.toggle('late',r<0)})}
-async function liveTick(){if(!GM||GM.busy)return;GM.busy=1;
- try{const r=await sb('fw_get',{p_code:GM.code,p_player:GM.pid||null});GM.off=r.now-Date.now();
-  if(GM.role!=='lead'||!GM.st)GM.st=r.state;GM.players=r.players||[];GM.shots=r.shots||[];GM.err='';
-  if(GM.role!=='play'&&GM.st&&GM.st.show==='eval'){try{GM.photos=await sb('fw_photos',{p_code:GM.code,p_round:GM.st.round})||[]}catch(e){}}
-  const sig=JSON.stringify([GM.role==='lead'?GM.st.phase:GM.st,GM.players.map(x=>x.id),GM.shots.map(x=>[x.id,x.points]),(GM.photos||[]).map(x=>[x.id,x.points])]);
-  if(sig!==GM.sig){GM.sig=sig;render()}
- }catch(e){const m=String(e.message);if(/nicht gefunden/i.test(m)){GM.fatal='Dieses Spiel gibt es nicht mehr.';render()}else if(GM.err!==m){GM.err=m;render()}}
- if(GM)GM.busy=0}
 /* Spielleiter */
 async function lCreate(){const sel=hParts().filter(x=>H.sel.has(x.id));if(!sel.length){toast('Bitte mindestens ein Teil auswählen.');return}
  if(!liveOn()){toast('Die Live-Verbindung ist noch nicht eingerichtet.');return}
@@ -718,45 +726,83 @@ async function lSet(patch){GM.st={...GM.st,...patch};GM.sig='';render();try{awai
 const lReset=()=>({...GM.st.timer,running:false,accMs:0,startedAt:0});
 function lTimer(a){const t={...GM.st.timer},n=nowS();if(a==='start'&&!t.running){t.running=true;t.startedAt=n}else if(a==='stop'&&t.running){t.accMs+=n-t.startedAt;t.running=false}else if(a==='reset'){t.running=false;t.accMs=0;t.startedAt=0}lSet({timer:t})}
 function lTip(){const k=GM.st.tips.length;if(k<4)lSet({tips:GM.plan[GM.st.round].tips.slice(0,k+1)})}
-function lGo(){lSet({phase:'run',round:0,name:GM.plan[0].name,tips:[],show:'',timer:lReset()})}
-function lNext(){const r=GM.st.round+1;if(r>=GM.plan.length){lSet({phase:'end',show:'board'});return}GM.photos=[];lSet({round:r,name:GM.plan[r].name,tips:[],show:'',timer:lReset()})}
-function lEval(on){if(on)GM.photos=[];lSet({show:on?'eval':''});if(on)liveTick()}
-async function lPts(id,pts){try{await sb('fw_points',{p_code:GM.code,p_token:GM.token,p_shot:id,p_points:pts});const x=GM.photos.find(q=>q.id===id);if(x)x.points=pts;const y=GM.shots.find(q=>q.id===id);if(y)y.points=pts;GM.sig='';render()}catch(e){toast('Punkte konnten nicht gespeichert werden.')}}
 function lCopy(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Link kopiert.'),()=>toast(t));else toast(t)}
 function lNew(){try{localStorage.removeItem('fw-lead')}catch(e){}liveStop();hOpen(1)}
-const rankHtml=(cls)=>lRank().map((x,i)=>cls?`<div class="rk"><b>${i+1}.</b>${esc(x.name)}<em>${x.pts} P.</em></div>`:`<div class="row" style="margin:6px 0"><b>${i+1}.</b><div>${esc(x.name)}</div><span class="qty">${x.pts} P.</span></div>`).join('')||'<p class="mu">Keine Teilnehmer.</p>';
-function leadView(){const st=GM.st;if(GM.fatal)return `<div class="card">${esc(GM.fatal)}</div><div class="btns"><button class="pri" onclick="lNew()">Neues Spiel</button></div>`;if(!st)return'<p class="mu">Verbinde …</p>';const code=GM.code,n=GM.plan.length;
- if(st.phase==='lobby')return `<div class="top"><span class="kick">Gruppenspiel · Code ${esc(code)}</span><h2>Mitspieler einladen</h2></div><div class="card" style="text-align:center">${qrImg(joinUrl(code),300)}<p class="mu" style="margin:8px 0 0;word-break:break-all">${esc(joinUrl(code))}</p></div><div class="btns"><a class="btnl" href="${scrUrl(code)}" target="_blank" rel="noopener">Hauptbildschirm öffnen</a><button class="sec" onclick="lCopy('${scrUrl(code)}')">Hauptbildschirm-Link kopieren</button></div><h3 class="sech" style="--c:#0ea5e9">Teilnehmer<span>${GM.players.length}</span></h3><div class="chips" style="flex-wrap:wrap">${GM.players.map(p=>`<span class="pill" style="--c:#0ea5e9"><i></i>${esc(p.name)}</span>`).join('')||'<span class="mu">Noch niemand da.</span>'}</div><div class="btns"><button class="pri" onclick="lGo()">Spiel starten (${n} Teile)</button><button class="dng" onclick="lClose()">Abbrechen</button></div>`;
- if(st.phase==='end'||st.show==='board')return `<div class="top"><span class="kick">Rangliste</span><h2>${st.phase==='end'?'Spiel beendet':'Zwischenstand'}</h2></div>${rankHtml()}<div class="btns">${st.phase==='end'?`<button class="pri" onclick="lNew()">Neues Spiel</button><button class="sec" onclick="lClose()">Schließen</button>`:`<button class="sec" onclick="lSet({show:''})">Zurück</button>`}</div>`;
- const r=st.round,pl=GM.plan[r],got=GM.shots.filter(x=>x.round===r).length,k=st.tips.length,tm=st.timer;
- const head=`<div class="top"><div class="row2"><div><span class="kick">Runde ${r+1} von ${n} · Code ${esc(code)}</span><h2>${esc(pl.name)}</h2></div><span class="tmr" data-lt>${hFmt(tRem(st))}</span></div></div>`;
- if(st.show==='eval')return `<div class="stage">${head}<div class="scroll grow"><p class="mu" style="margin:4px 2px">Auswertung: Punkte pro Foto vergeben. Der Hauptbildschirm zeigt sie sofort.</p>${GM.photos.length?GM.photos.map(f=>`<div class="card row" style="padding:10px"><img src="${f.photo}" alt="" style="width:92px;height:92px"><div><b>${esc(f.name)}</b><small>${f.points==null?'noch keine Punkte':f.points+' Punkte'}</small><div style="display:flex;gap:6px;margin-top:6px">${[10,5,0].map(v=>`<button class="${f.points===v?'pri':'sec'}" style="min-height:40px;padding:4px 12px" onclick="lPts('${f.id}',${v})">${v}</button>`).join('')}</div></div></div>`).join(''):'<p class="mu">Noch keine Fotos eingegangen.</p>'}</div><div class="foot"><button class="sec" onclick="lEval(false)">Zurück</button><button class="pri" onclick="lNext()">${r+1>=n?'Spiel beenden':'Nächste Runde'}</button></div></div>`;
- return `<div class="stage">${head}<div class="scroll grow"><div class="foot" style="margin:2px 0 8px"><button class="${tm.running?'sec':'pri'}" onclick="lTimer('start')" ${tm.running?'disabled':''}>Start</button><button class="sec" onclick="lTimer('stop')" ${tm.running?'':'disabled'}>Stopp</button><button class="sec" onclick="lTimer('reset')">Neustart</button></div>`
-  +pl.tips.map((t,i)=>i<k?`<div class="tip"><span class="tl">Tipp ${i+1} · ${esc(t.l)}</span>${t.img?`<img src="${t.img}" alt="">`:`<b>${esc(t.t)}</b>`}</div>`:`<div class="tip lock"><span class="tl">Tipp ${i+1} · ${esc(t.l)}</span>🔒 ${i===k?'wird als Nächstes aufgedeckt':'gesperrt'}</div>`).join('')
-  +`<p class="mu" style="margin:6px 2px">Fotos eingegangen: <b>${got}</b> von ${GM.players.length}</p></div><div class="foot"><button class="sec" ${k>=4?'disabled':''} onclick="lTip()">Tipp aufdecken (${k}/4)</button><button class="pri" onclick="lEval(true)">Auswertung</button></div><div class="foot"><button class="sec" onclick="lNext()">${r+1>=n?'Spiel beenden':'Nächste Runde'}</button></div></div>`}
 /* Hauptbildschirm */
-function screenView(){const st=GM.st;if(GM.fatal)return `<div class="scr"><h1>${esc(GM.fatal)}</h1></div>`;if(!st)return `<div class="scr"><h1>Verbinde …</h1>${GM.err?`<p>${esc(GM.err)}</p>`:''}</div>`;
- if(st.phase==='lobby')return `<div class="scr"><div class="meta"><h1>Spurensuche</h1><div class="kk">Code ${esc(GM.code)}</div></div><div style="display:flex;flex-wrap:wrap;gap:32px;align-items:center"><div class="qrbox">${qrImg(joinUrl(GM.code),420)}</div><div style="flex:1;min-width:260px"><div class="kk">Mitmachen</div><div style="font-size:clamp(24px,4vw,64px);font-weight:800;margin:6px 0 18px">QR-Code scannen und Namen eingeben</div><div class="kk">Dabei (${GM.players.length})</div><div class="chipw">${GM.players.map(p=>`<span>${esc(p.name)}</span>`).join('')||'<span style="opacity:.6">Noch niemand</span>'}</div></div></div></div>`;
- if(st.phase==='end'||st.show==='board')return `<div class="scr"><div class="meta"><h1>${st.phase==='end'?'Endstand':'Zwischenstand'}</h1></div>${rankHtml(1)}</div>`;
- const r=st.round,got=GM.shots.filter(x=>x.round===r).length,head=`<div class="meta"><div><div class="kk">Runde ${r+1} von ${st.total}</div><div class="nm">${esc(st.name)}</div></div><div class="tm" data-lt>${hFmt(tRem(st))}</div></div>`;
- if(st.show==='eval')return `<div class="scr">${head}<div class="kk">Auswertung · ${(GM.photos||[]).length} Fotos</div><div class="pg">${(GM.photos||[]).map(f=>`<figure><img src="${f.photo}" alt=""><figcaption>${esc(f.name)} · ${f.points==null?'…':f.points+' P.'}</figcaption></figure>`).join('')}</div></div>`;
- return `<div class="scr">${head}<div class="tipg">${(st.tips||[]).map(t=>`<div class="tipc"><span>${esc(t.l)}</span>${t.img&&/^images\/[\w.-]+$/.test(t.img)?`<img src="${t.img}" alt="">`:esc(t.t)}</div>`).join('')||'<div style="opacity:.6;font-size:clamp(20px,3vw,44px)">Noch kein Tipp aufgedeckt</div>'}</div><div class="kk">Fotos eingegangen: ${got} von ${GM.players.length}</div></div>`}
 /* Teilnehmer-Handy */
 async function pJoin(){const n=(($('#pn')||{}).value||'').trim();if(!n){toast('Bitte einen Namen eingeben.');return}const id=uid()+uid();
  try{await sb('fw_join',{p_code:GM.code,p_id:id,p_name:n});GM.pid=id;GM.pname=n;try{localStorage.setItem('fw-pl-'+GM.code,JSON.stringify({id,name:n}))}catch(e){}GM.sig='';liveTick();render()}catch(e){toast(String(e.message).slice(0,80))}}
 async function pPhoto(f){if(!f)return;try{const b=await readImg(f,800);GM.local=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)});GM.lr=GM.st.round;render()}catch(e){toast('Das Foto konnte nicht gelesen werden.')}}
 async function pSend(){if(!GM.local)return;try{await sb('fw_shot',{p_code:GM.code,p_player:GM.pid,p_round:GM.st.round,p_photo:GM.local});GM.local='';GM.sig='';liveTick();toast('Foto abgeschickt.');render()}catch(e){toast('Senden fehlgeschlagen: '+String(e.message).slice(0,60))}}
+/* Ablauf: Runden, Auswertung am Ende, Siegerehrung */
+const RVS=()=>window.__rvs||1;
+const fmtP=h=>{const v=h/2;return (Number.isInteger(v)?String(v):v.toFixed(1)).replace('.',',')};
+const lRank=()=>{const t={};GM.players.forEach(p=>t[p.id]=0);GM.shots.forEach(x=>{if(x.points!=null)t[x.player]=(t[x.player]||0)+x.points});const a=GM.players.map(p=>({id:p.id,name:p.name,pts:t[p.id]||0})).sort((x,y)=>y.pts-x.pts||x.name.localeCompare(y.name,'de'));a.forEach(x=>x.pl=1+a.filter(y=>y.pts>x.pts).length);return a};
+const rankHtml=cls=>lRank().map(x=>cls?`<div class="rk"><b>${x.pl}.</b>${esc(x.name)}<em>${fmtP(x.pts)} P.</em></div>`:`<div class="row" style="margin:6px 0"><b>${x.pl}.</b><div>${esc(x.name)}</div><span class="qty">${fmtP(x.pts)} P.</span></div>`).join('')||'<p class="mu">Keine Teilnehmer.</p>';
+const rvTimes=N=>{const t={};let c=1.2;for(let p=N;p>=1;p--){if(p<N)c+=p>=4?2:p===3?4:p===2?5:6.5;t[p]=c}return t};
+const boardEl=()=>(nowS()-(GM.st.boardAt||0))/1000;
+const revCount=()=>{const N=Math.min(5,GM.players.length),t=rvTimes(N),el=boardEl();let k=0;for(let p=N;p>=1;p--)if(el>=t[p]*RVS())k++;return k};
+let AC=null;
+function audioOn(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();if(GM)GM.aon=true}catch(e){}}
+document.addEventListener('click',()=>{if(GM&&GM.role==='screen')audioOn()},true);
+async function playMusic(){try{const h=await fetch('musik.mp3',{method:'HEAD',cache:'no-store'});if(h.ok){await new Audio('musik.mp3').play();return}}catch(e){}playFanfare()}
+function playFanfare(){if(!AC)audioOn();if(!AC)return;const t0=AC.currentTime+.05;
+ const note=(f,s,d,type,v)=>{const o=AC.createOscillator(),g=AC.createGain(),l=AC.createBiquadFilter();l.type='lowpass';l.frequency.value=2800;o.type=type||'sawtooth';o.frequency.value=f;g.gain.setValueAtTime(0,t0+s);g.gain.linearRampToValueAtTime(v||.16,t0+s+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+s+d);o.connect(l);l.connect(g);g.connect(AC.destination);o.start(t0+s);o.stop(t0+s+d+.05)};
+ const C4=261.63,E4=329.63,G4=392,C5=523.25,D5=587.33,E5=659.25,G5=783.99,F4=349.23,A4=440,C3=130.81,G3=196;
+ [[C4,0,.14],[C4,.17,.14],[C4,.34,.14],[E4,.52,.4],[C4,1.0,.2],[E4,1.25,.2],[G4,1.5,.8],[C5,2.5,.25],[G4,2.8,.2],[E5,3.05,.25],[C5,3.35,.25],[G5,3.7,.9]].forEach(n=>note(n[0],n[1],n[2]));
+ [C4,E4,G4].forEach(f=>note(f,3.7,2.4,'triangle',.12));
+ for(let r=0;r<3;r++){const b=5.2+r*2.4;[[E5,0],[G5,.3],[E5,.6],[C5,.9],[D5,1.2],[E5,1.5],[D5,1.8]].forEach(n=>note(n[0],b+n[1],.26,'square',.07));note(C3,b,.5,'triangle',.2);note(G3,b+1.2,.5,'triangle',.2)}
+ note(C5,12.5,1.4,'sawtooth',.14);note(E5,12.5,1.4,'sawtooth',.1);note(G5,12.5,1.4,'sawtooth',.1)}
+function tmrTick(){if(!GM||!GM.st)return;
+ document.querySelectorAll('[data-lt]').forEach(e=>{const r=tRem(GM.st);e.textContent=hFmt(r);e.classList.toggle('late',r<0)});
+ if(GM.role==='screen'&&GM.st.phase==='board'){const bk=GM.st.boardAt;if(GM.pk!==bk){GM.pk=bk;GM.rvk=-1;GM.played=false}
+  const k=revCount();if(k!==GM.rvk){GM.rvk=k;render();if(k>=Math.min(5,GM.players.length)&&k>0&&!GM.played){GM.played=true;playMusic()}}}}
+async function liveTick(){if(!GM||GM.busy)return;GM.busy=1;
+ try{const r=await sb('fw_get',{p_code:GM.code,p_player:GM.pid||null});GM.off=r.now-Date.now();
+  if(GM.role!=='lead'||!GM.st)GM.st=r.state;GM.players=r.players||[];GM.shots=r.shots||[];GM.err='';
+  if(GM.role!=='play'&&GM.st&&GM.st.phase==='eval'){if(GM.pev!==GM.st.ev){GM.photos=[];GM.pev=GM.st.ev}try{GM.photos=await sb('fw_photos',{p_code:GM.code,p_round:GM.st.ev})||[]}catch(e){}}
+  const sig=JSON.stringify([GM.role==='lead'?[GM.st.phase,GM.st.round,GM.st.ev]:GM.st,GM.players.map(x=>x.id),GM.shots.map(x=>[x.id,x.points]),(GM.photos||[]).map(x=>[x.id,x.points])]);
+  if(sig!==GM.sig){GM.sig=sig;render()}
+ }catch(e){const m=String(e.message);if(/nicht gefunden/i.test(m)){GM.fatal='Dieses Spiel gibt es nicht mehr.';render()}else if(GM.err!==m){GM.err=m;render()}}
+ if(GM)GM.busy=0}
+const lStart=()=>({...GM.st.timer,running:true,accMs:0,startedAt:nowS()});
+function lGo(){lSet({phase:'run',round:0,name:GM.plan[0].name,tips:[],timer:lStart()})}
+function lNext(){const r=GM.st.round+1;if(r>=GM.plan.length){GM.photos=[];GM.pev=-1;lSet({phase:'eval',ev:0,name:GM.plan[0].name,timer:lReset()});liveTick();return}lSet({round:r,name:GM.plan[r].name,tips:[],timer:lStart()})}
+function lEv(i){if(i<0||i>=GM.plan.length)return;GM.photos=[];lSet({ev:i,name:GM.plan[i].name});liveTick()}
+function lBoard(){lSet({phase:'board',boardAt:nowS()})}
+function lReplay(){lSet({boardAt:nowS()})}
+async function lPts(id,hp){try{await sb('fw_points',{p_code:GM.code,p_token:GM.token,p_shot:id,p_points:hp});const x=GM.photos.find(q=>q.id===id);if(x)x.points=hp;const y=GM.shots.find(q=>q.id===id);if(y)y.points=hp;GM.sig='';render()}catch(e){toast('Punkte konnten nicht gespeichert werden.')}}
+function leadView(){const st=GM.st;if(GM.fatal)return `<div class="card">${esc(GM.fatal)}</div><div class="btns"><button class="pri" onclick="lNew()">Neues Spiel</button></div>`;if(!st)return'<p class="mu">Verbinde …</p>';const code=GM.code,n=GM.plan.length;
+ if(st.phase==='lobby')return `<div class="top"><span class="kick">Gruppenspiel · Code ${esc(code)}</span><h2>Mitspieler einladen</h2></div><div class="card" style="text-align:center">${qrImg(joinUrl(code),300)}<p class="mu" style="margin:8px 0 0;word-break:break-all">${esc(joinUrl(code))}</p></div><div class="btns"><a class="btnl" href="${scrUrl(code)}" target="_blank" rel="noopener">Hauptbildschirm öffnen</a><button class="sec" onclick="lCopy('${scrUrl(code)}')">Hauptbildschirm-Link kopieren</button></div><h3 class="sech" style="--c:#0ea5e9">Teilnehmer<span>${GM.players.length}</span></h3><div class="chips" style="flex-wrap:wrap">${GM.players.map(p=>`<span class="pill" style="--c:#0ea5e9"><i></i>${esc(p.name)}</span>`).join('')||'<span class="mu">Noch niemand da.</span>'}</div><div class="btns"><button class="pri" onclick="lGo()">Spiel starten (${n} Runden)</button><button class="dng" onclick="lClose()">Abbrechen</button></div>`;
+ if(st.phase==='board'||st.phase==='end')return `<div class="top"><span class="kick">Siegerehrung</span><h2>Rangliste</h2><p class="mu" style="margin:4px 0 0">Läuft auf dem Hauptbildschirm.</p></div>${rankHtml()}<div class="btns"><button class="sec" onclick="lReplay()">Nochmal abspielen</button><button class="pri" onclick="lNew()">Neues Spiel</button><button class="dng" onclick="lClose()">Schließen</button></div>`;
+ if(st.phase==='eval'){const ev=st.ev,done=GM.photos.filter(f=>f.points!=null).length,btn=(f,hp,l)=>`<button class="${f.points===hp?'pri':'sec'}" style="min-height:40px;padding:4px 12px" onclick="lPts('${f.id}',${hp})">${l}</button>`;
+  return `<div class="stage"><div class="top"><div class="row2"><div><span class="kick">Auswertung · Runde ${ev+1} von ${n}</span><h2>${esc(GM.plan[ev].name)}</h2></div></div><p class="mu" style="margin:2px 0 0">${done} von ${GM.photos.length} Fotos bewertet. Der Hauptbildschirm zeigt es sofort.</p></div><div class="scroll grow">${GM.photos.length?GM.photos.map(f=>`<div class="card row" style="padding:10px"><img src="${f.photo}" alt="" style="width:92px;height:92px"><div><b>${esc(f.name)}</b><small>${f.points==null?'noch nicht bewertet':fmtP(f.points)+' Punkte'}</small><div style="display:flex;gap:6px;margin-top:6px">${btn(f,2,'1')}${btn(f,1,'0,5')}${btn(f,0,'0')}</div></div></div>`).join(''):'<p class="mu">In dieser Runde ist kein Foto eingegangen.</p>'}</div><div class="foot"><button class="sec" ${ev<=0?'disabled':''} onclick="lEv(${ev-1})">‹ Runde</button><button class="sec" ${ev>=n-1?'disabled':''} onclick="lEv(${ev+1})">Runde ›</button></div><div class="foot"><button class="pri" onclick="lBoard()">${ev>=n-1?'Zur Rangliste':'Rangliste jetzt zeigen'}</button></div></div>`}
+ const r=st.round,got=GM.shots.filter(x=>x.round===r).length,k=st.tips.length,tm=st.timer,pl=GM.plan[r];
+ return `<div class="stage"><div class="top"><div class="row2"><div><span class="kick">Runde ${r+1} von ${n} · Code ${esc(code)}</span><h2>${esc(pl.name)}</h2></div><span class="tmr" data-lt>${hFmt(tRem(st))}</span></div></div><div class="scroll grow"><div class="foot" style="margin:2px 0 8px"><button class="${tm.running?'sec':'pri'}" onclick="lTimer('start')" ${tm.running?'disabled':''}>Start</button><button class="sec" onclick="lTimer('stop')" ${tm.running?'':'disabled'}>Stopp</button><button class="sec" onclick="lTimer('reset')">Neustart</button></div>`
+  +pl.tips.map((t,i)=>i<k?`<div class="tip"><span class="tl">Tipp ${i+1} · ${esc(t.l)}</span>${t.img?`<img src="${t.img}" alt="">`:`<b>${esc(t.t)}</b>`}</div>`:`<div class="tip lock"><span class="tl">Tipp ${i+1} · ${esc(t.l)}</span>🔒 ${i===k?'wird als Nächstes aufgedeckt':'gesperrt'}</div>`).join('')
+  +`<p class="mu" style="margin:6px 2px">Fotos eingegangen: <b>${got}</b> von ${GM.players.length}</p></div><div class="foot"><button class="sec" ${k>=4?'disabled':''} onclick="lTip()">Tipp aufdecken (${k}/4)</button><button class="pri" onclick="lNext()">${r+1>=n?'Weiter zur Auswertung':'Nächste Runde'}</button></div></div>`}
+function screenView(){const st=GM.st;if(GM.fatal)return `<div class="scr"><h1>${esc(GM.fatal)}</h1></div>`;if(!st)return `<div class="scr"><h1>Verbinde …</h1>${GM.err?`<p>${esc(GM.err)}</p>`:''}</div>`;
+ const aud=GM.aon?'':'<div class="aud" onclick="audioOn()">🔊 Einmal klicken für Ton</div>';
+ if(st.phase==='lobby')return `<div class="scr">${aud}<div class="meta"><h1>Spurensuche</h1><div class="kk">Code ${esc(GM.code)}</div></div><div style="display:flex;flex-wrap:wrap;gap:32px;align-items:center"><div class="qrbox">${qrImg(joinUrl(GM.code),420)}</div><div style="flex:1;min-width:260px"><div class="kk">Mitmachen</div><div style="font-size:clamp(24px,4vw,64px);font-weight:800;margin:6px 0 18px">QR-Code scannen und Namen eingeben</div><div class="kk">Dabei (${GM.players.length})</div><div class="chipw">${GM.players.map(p=>`<span>${esc(p.name)}</span>`).join('')||'<span style="opacity:.6">Noch niemand</span>'}</div></div></div></div>`;
+ if(st.phase==='board'||st.phase==='end'){const rk=lRank(),N=Math.min(5,rk.length),t=rvTimes(N),el=boardEl(),sh=p=>p<=N&&el>=t[p]*RVS(),pod=(p,c)=>p>N?'':sh(p)?`<div class="pd ${c} in"><div class="pn">${esc(rk[p-1].name)}</div><div class="pp">${fmtP(rk[p-1].pts)} P.</div><div class="bar">${rk[p-1].pl}</div></div>`:`<div class="pd ${c}"><div class="pn">.</div><div class="pp">.</div><div class="bar">?</div></div>`;
+  const row=p=>p>N?'':sh(p)?`<div class="rk in"><b>${rk[p-1].pl}.</b>${esc(rk[p-1].name)}<em>${fmtP(rk[p-1].pts)} P.</em></div>`:`<div class="rk hide"><b>${p}.</b>···</div>`;
+  const cf=sh(1)?`<div class="cf">${Array.from({length:70},(_,i)=>`<i style="left:${(i*37)%100}%;background:${['#fcd34d','#f87171','#60a5fa','#34d399','#c084fc'][i%5]};animation-duration:${3+(i%7)*.5}s;animation-delay:${-(i%9)*.6}s"></i>`).join('')}</div>`:'';
+  return `<div class="scr">${aud}${cf}<div class="meta"><h1>Siegerehrung</h1></div><div class="pod">${pod(2,'p2')}${pod(1,'p1')}${pod(3,'p3')}</div>${row(4)}${row(5)}</div>`}
+ if(st.phase==='eval')return `<div class="scr"><div class="meta"><div><div class="kk">Auswertung · Runde ${st.ev+1} von ${st.total}</div><div class="nm">${esc(st.name)}</div></div></div><div class="pg">${(GM.photos||[]).map(f=>`<figure><img src="${f.photo}" alt=""><figcaption>${esc(f.name)} · ${f.points==null?'…':fmtP(f.points)+' P.'}</figcaption></figure>`).join('')||'<div style="opacity:.6;font-size:clamp(20px,3vw,44px)">Kein Foto in dieser Runde</div>'}</div></div>`;
+ const r=st.round,got=GM.shots.filter(x=>x.round===r).length;
+ return `<div class="scr"><div class="meta"><div><div class="kk">Runde ${r+1} von ${st.total}</div><div class="nm">${esc(st.name)}</div></div><div class="tm" data-lt>${hFmt(tRem(st))}</div></div><div class="tipg">${(st.tips||[]).map(t=>`<div class="tipc"><span>${esc(t.l)}</span>${t.img&&/^images\/[\w.-]+$/.test(t.img)?`<img src="${t.img}" alt="">`:esc(t.t)}</div>`).join('')||'<div style="opacity:.6;font-size:clamp(20px,3vw,44px)">Noch kein Tipp aufgedeckt</div>'}</div><div class="kk">Fotos eingegangen: ${got} von ${GM.players.length}</div></div>`}
 function playView(){const st=GM.st;if(GM.fatal)return `<div class="card">${esc(GM.fatal)}</div>`;
  if(!GM.pid)return `<div class="top"><span class="kick">Spurensuche</span><h2>Mitmachen</h2></div><label>Dein Name<input id="pn" maxlength="40" autocomplete="off" placeholder="Name eingeben" onkeydown="if(event.key==='Enter')pJoin()"></label><div class="btns"><button class="pri" onclick="pJoin()">Los geht's</button></div>${GM.err?`<p class="mu">${esc(GM.err)}</p>`:''}`;
  if(!st)return '<p class="mu">Verbinde …</p>';
  const mine=GM.shots.filter(x=>x.player===GM.pid),tot=mine.reduce((a,x)=>a+(x.points||0),0);
  if(st.phase==='lobby')return `<div class="top"><span class="kick">Hallo ${esc(GM.pname||'')}</span><h2>Du bist dabei</h2><p class="mu">Gleich geht es los. Schau auf den Hauptbildschirm.</p></div>`;
- if(st.phase==='end'||st.show==='board'){const rk=lRank(),pos=rk.findIndex(x=>x.id===GM.pid)+1;return `<div class="top"><span class="kick">${st.phase==='end'?'Spiel beendet':'Zwischenstand'}</span><h2>${tot} Punkte</h2><p class="mu">Platz ${pos} von ${rk.length}</p></div>${rankHtml()}`}
+ if(st.phase==='eval')return `<div class="top"><span class="kick">Auswertung</span><h2>Alle Runden sind vorbei</h2><p class="mu">Die Auswertung läuft auf dem Hauptbildschirm.</p></div>`;
+ if(st.phase==='board'||st.phase==='end'){const rk=lRank(),pos=rk.findIndex(x=>x.id===GM.pid),N=Math.min(5,rk.length),fin=boardEl()>=rvTimes(N)[1]*RVS()+4;
+  return fin?`<div class="top"><span class="kick">Spiel beendet</span><h2>${fmtP(tot)} Punkte</h2><p class="mu">Platz ${pos>=0?rk[pos].pl:'-'} von ${rk.length}</p></div>${rankHtml()}`:`<div class="top"><span class="kick">Siegerehrung</span><h2>Schau auf den Hauptbildschirm</h2></div>`}
  if(GM.lr!==st.round){GM.local='';GM.lr=st.round}
- const done=mine.find(x=>x.round===st.round);
- let body='';
+ const done=mine.find(x=>x.round===st.round);let body='';
  if(GM.local)body=`<img src="${GM.local}" alt="Dein Foto" style="width:100%;max-height:52vh;object-fit:contain;border-radius:18px;background:var(--card)"><p class="cap" style="text-align:center;margin:12px 0 4px">Ist das Foto korrekt?</p><div class="foot"><button class="sec" onclick="$('#pcam').click()">Neu aufnehmen</button><button class="pri" onclick="pSend()">Ja, abschicken</button></div>`;
- else if(done)body=`<div class="pcam"><div style="font-size:64px">${done.points!=null&&st.show==='eval'?'':'✓'}</div><b style="font-size:22px">${done.points!=null&&st.show==='eval'?'Du bekommst '+done.points+' Punkte':'Foto ist angekommen'}</b><p class="mu" style="margin:0">Warte auf die nächste Runde.</p><button class="sec" onclick="$('#pcam').click()">Anderes Foto schicken</button></div>`;
+ else if(done)body=`<div class="pcam"><div style="font-size:64px">✓</div><b style="font-size:22px">Foto ist angekommen</b><p class="mu" style="margin:0">Warte auf die nächste Runde.</p><button class="sec" onclick="$('#pcam').click()">Anderes Foto schicken</button></div>`;
  else body=`<div class="pcam"><button class="bigbtn" onclick="$('#pcam').click()">Foto aufnehmen</button></div>`;
  return `<div class="top"><span class="kick">Runde ${st.round+1} von ${st.total}</span><h2>Mach ein Foto</h2><p class="mu" style="margin:4px 0 0">Gesucht: ${esc(st.name)}</p></div>${body}<input id="pcam" type="file" accept="image/*" capture="environment" style="display:none" onchange="pPhoto(this.files[0])">`}
 function newSearch(){if(V.from==='browse'){V.from=null;V.sel=null;V.ok=false;V.pl=null;V.step=0;V.tab='browse';render();window.scrollTo(0,0);return}V.q='';V.sel=null;V.ok=false;V.pl=null;V.step=0;render();const q=$('#q');if(q)q.focus();window.scrollTo(0,0)}
