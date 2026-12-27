@@ -10,8 +10,7 @@
    "Atemschutz",
    "TH",
    "Brandbekämpfung",
-   "Rollwägen",
-   "Rollwagen"
+   "Rollwägen"
   ],
   "lock": null,
   "live": {
@@ -246,7 +245,7 @@
     "Handsäge"
    ],
    "desc": "Zum durchtrennen von Ästen",
-   "grp": "VU",
+   "grp": "",
    "diff": "mittel",
    "box": false,
    "inside": "",
@@ -360,11 +359,11 @@
     "Aggregat"
    ],
    "desc": "",
-   "grp": "",
+   "grp": "TH",
    "diff": "mittel",
    "box": false,
    "inside": "",
-   "img": "",
+   "img": "images/753af365a3770fc1.jpg",
    "pl": [
     {
      "v": "ux1ve2b",
@@ -390,7 +389,7 @@
      "side": "mitte",
      "h": "mitte",
      "room": "",
-     "txt": "Rollwagen Licht Gruppe: Rollwägen",
+     "txt": "Rollwagen Licht",
      "steps": []
     },
     {
