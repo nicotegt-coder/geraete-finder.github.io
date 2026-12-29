@@ -546,22 +546,22 @@ function setDetail(){const d=(V.tab==='search'&&!!V.sel)||(V.tab==='browse'&&!!B
  document.body.classList.toggle('detail',d);const sb=document.querySelector('.sbox');if(sb)sb.style.display=V.tab==='search'&&V.sel?'none':'';
  if(d&&!was)window.scrollTo(0,0);setTop()}
 addEventListener('resize',setTop);
-/* Übungsmodus */
+/* Übungsmodus (Quiz) */
 let Q={lvl:null};
-const LV={l:{n:'Leicht',c:'#16a34a',st:1,d:'Foto erkennen: Name und Fahrzeug aus Antworten wählen',steps:['name','veh']},
- m:{n:'Mittel',c:'#f97316',st:2,d:'Name und Fahrzeug sind bekannt: Raum und Position im Raum finden',steps:['room','pos']},
- s:{n:'Schwer',c:'#e11d48',st:3,d:'Nur das Foto: Namen tippen, dann Fahrzeug, Raum und Position wählen',steps:['type','veh','room','pos']}};
+const PMAX=4;
+const LV={l:{n:'Leicht',c:'#16a34a',steps:['name','veh']},m:{n:'Mittel',c:'#f97316',steps:['room']},s:{n:'Schwer',c:'#e11d48',steps:['type','veh','room']}};
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const posDef=p=>(p.side&&p.side!=='–')||(p.h&&p.h!=='–');
 function lev(a,b){const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]}
 const nameOk=(g,it)=>{const n=nsp(g);return !!n&&[it.name,...it.syn].some(x=>{const y=nsp(x);return lev(n,y)<=(y.length>=9?2:y.length>=5?1:0)})};
 const qBest=()=>{try{return JSON.parse(localStorage.getItem('fw-best')||'{}')}catch(e){return{}}};
-const qPool=l=>S.items.filter(i=>i.img).flatMap(i=>plOf(i).filter(p=>S.vehicles.some(v=>v.id===p.v)&&(l==='l'||p.room)).map(p=>({it:i,p})));
-function qStart(l){
- const seen=new Set(),qs=shuf(qPool(l)).filter(x=>!seen.has(x.it.id)&&seen.add(x.it.id)).slice(0,10);
- if(!qs.length){toast('Dafür brauchst du Gegenstände mit Foto, Fahrzeug und Raum.');return}
- qs.forEach(c=>{c.steps=LV[l].steps.filter(t=>t!=='pos'||posDef(c.p))});
- Q={lvl:l,qs,i:0,step:0,score:0,max:0,miss:[],done:false,fb:null,sel:{},opts:[]};qPrep();qRender()}
+const qPool=()=>S.items.filter(i=>i.img).flatMap(i=>plOf(i).filter(p=>S.vehicles.some(v=>v.id===p.v)).map(p=>({it:i,p})));
+const locS=p=>`<span class="patch"><b>${esc([p.room,sideOf(p.room)].filter(Boolean).join(' ')||'–')}</b></span>`;
+const vehList=it=>[...new Set(plOf(it).map(p=>veh(p.v).name))].join(', ');
+function qStart(){
+ const seen=new Set(),qs=shuf(qPool()).filter(x=>!seen.has(x.it.id)&&seen.add(x.it.id)).slice(0,10);
+ if(!qs.length){toast('Dafür brauchst du Gegenstände mit Foto, die einem Fahrzeug zugeordnet sind.');return}
+ qs.forEach(c=>{const o=plOf(c.it).every(p=>p.room)?['l','m','s']:['l'];c.v=o[Math.floor(Math.random()*o.length)];c.steps=LV[c.v].steps.slice()});
+ Q={lvl:'a',qs,i:0,step:0,score:0,max:0,miss:[],done:false,fb:null,sel:{},opts:[]};qPrep();qRender()}
 const qCur=()=>Q.qs[Q.i],qStepName=()=>qCur().steps[Q.step];
 function qPrep(){const c=qCur(),st=qStepName();Q.fb=null;Q.sel={};
  if(st==='name')Q.opts=shuf([c.it.name,...shuf(S.items.filter(x=>x.id!==c.it.id)).slice(0,3).map(x=>x.name)]);
@@ -571,17 +571,13 @@ function qRender(){render();if(Q.lvl&&!Q.done&&qStepName()==='type'&&!Q.fb){cons
 function qFin(ok,right,val){const c=qCur();Q.max++;if(ok)Q.score++;else c.missed=true;Q.fb={ok,right,val};qRender()}
 function qAns(i){if(Q.fb)return;const c=qCur(),st=qStepName(),val=Q.opts[i];let ok=false,right='';
  if(st==='name'){ok=val===c.it.name;right=c.it.name}
- else if(st==='veh'){ok=plOf(c.it).some(p=>p.v===val);if(ok)c.p=plOf(c.it).find(p=>p.v===val);right=plOf(c.it).map(p=>veh(p.v).name).join(' oder ')}
+ else if(st==='veh'){ok=plOf(c.it).some(p=>p.v===val);if(ok)c.p=plOf(c.it).find(p=>p.v===val);right=vehList(c.it)}
  else if(st==='room'){ok=val===c.p.room;right=c.p.room}
  qFin(ok,right,val)}
 function qType(giveUp){if(Q.fb)return;const c=qCur(),t=$('#qt'),g=t?t.value.trim():'';if(!g&&!giveUp){toast('Bitte einen Namen eintippen.');return}qFin(!giveUp&&nameOk(g,c.it),c.it.name,g)}
-function qSel(k,o){if(Q.fb)return;Q.sel[k]=o;qRender()}
-function qPos(){if(Q.fb)return;const p=qCur().p,need=[];if(p.side&&p.side!=='–')need.push(['s',p.side]);if(p.h&&p.h!=='–')need.push(['h',p.h]);
- if(need.some(([k])=>!Q.sel[k])){toast('Bitte Seite und Höhe wählen.');return}
- qFin(need.every(([k,v])=>Q.sel[k]===v),'',null)}
-function qEnd(){Q.done=true;const pct=Q.max?Math.round(Q.score/Q.max*100):0,b=qBest();if(!(b[Q.lvl]>=pct)){b[Q.lvl]=pct;try{localStorage.setItem('fw-best',JSON.stringify(b))}catch(e){}}}
+function qEnd(){Q.done=true;const pct=Q.max?Math.round(Q.score/Q.max*100):0,b=qBest();if(!(b.a>=pct)){b.a=pct;try{localStorage.setItem('fw-best',JSON.stringify(b))}catch(e){}}}
 function qNext(){const c=qCur();
- if(Q.step<c.steps.length-1){Q.step++;if(qStepName()==='pos'&&!posDef(c.p))return qNext();qPrep()}
+ if(Q.step<c.steps.length-1){Q.step++;qPrep()}
  else{if(c.missed)Q.miss.push(c);Q.i++;Q.step=0;if(Q.i>=Q.qs.length)qEnd();else qPrep()}
  qRender();window.scrollTo(0,0)}
 function vQuiz(){
@@ -589,37 +585,37 @@ function vQuiz(){
  if(NOACC)return'<p class="mu">Die Daten konnten nicht geladen werden. Bitte Seite neu laden.</p>';
  if(GM&&GM.role==='lead')return leadView();
  if(H)return hView();
- if(!Q.lvl){const b=qBest(),n=qPool('l').length;
-  const sv=(()=>{try{return JSON.parse(localStorage.getItem('fw-lead')||'null')}catch(e){return null}})();
+ if(!Q.lvl){const b=qBest(),n=qPool().length,sv=(()=>{try{return JSON.parse(localStorage.getItem('fw-lead')||'null')}catch(e){return null}})();
+  const ic=(c,t)=>`<span class="stars" style="background:${c};width:56px;height:56px;border-radius:16px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none">${t}</span>`;
   return `<div class="top"><span class="kick">Übungsmodus</span><h2>Wo liegt was?</h2></div>`
-   +(sv?`<button class="card row g" style="--c:#16a34a;margin-top:12px" onclick="lResume()"><span class="stars" style="background:#16a34a;width:56px;height:56px;border-radius:16px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none">▶</span><div><b>Laufendes Gruppenspiel fortsetzen</b><small>Code ${esc(sv.code)}</small></div>${CH}</button>`:'')
-   +`<button class="card row g" style="--c:#7c3aed;margin-top:12px" onclick="${liveOn()?'hOpen(1)':`toast('Die Live-Verbindung ist noch nicht eingerichtet. Das macht der Admin unter Einstellungen.')`}"><span class="stars" style="background:#7c3aed;width:56px;height:56px;border-radius:16px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none">⌗</span><div><b>Gruppenspiel mit QR-Code</b><small>Hauptbildschirm, Handys der Teilnehmer und Spielleiter</small></div>${CH}</button>`
-   +`<button class="card row g" style="--c:#0ea5e9;margin-top:12px" onclick="hOpen()"><span class="stars" style="background:#0ea5e9;width:56px;height:56px;border-radius:16px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;flex:none">⌕</span><div><b>Spurensuche alleine</b><small>Gerät am echten Fahrzeug suchen, Tipps aufdecken und ein Foto als Nachweis machen</small></div>${CH}</button><h3 class="sech" style="--c:#64748b">Quiz am Bildschirm<span>mit Fotos</span></h3>`
-   +(n?'':`<div class="card" style="margin-top:14px">Für die Übung braucht es Gegenstände mit Foto, die einem Fahrzeug zugeordnet sind. Davon gibt es noch keine.</div>`)
-   +['l','m','s'].map(k=>`<button class="card row g lvl" style="--c:${LV[k].c};margin-top:12px" onclick="qStart('${k}')"><span class="stars" style="background:${LV[k].c}">${'★'.repeat(LV[k].st)}</span><div><b>${LV[k].n}</b><small>${LV[k].d}</small>${b[k]!=null?`<small style="color:${LV[k].c};font-weight:700">Bestleistung: ${b[k]} %</small>`:''}</div>${CH}</button>`).join('')}
+   +(sv?`<button class="card row g" style="--c:#16a34a;margin-top:12px" onclick="lResume()">${ic('#16a34a','▶')}<div><b>Laufendes Gruppenspiel fortsetzen</b><small>Code ${esc(sv.code)}</small></div>${CH}</button>`:'')
+   +`<button class="card row g" style="--c:#7c3aed;margin-top:12px" onclick="${liveOn()?'hOpen(1)':`toast('Die Live-Verbindung ist noch nicht eingerichtet. Das macht der Admin unter Einstellungen.')`}">${ic('#7c3aed','⌗')}<div><b>Gruppenspiel mit QR-Code</b><small>Hauptbildschirm, Handys der Teilnehmer und Spielleiter</small></div>${CH}</button>`
+   +`<button class="card row g" style="--c:#0ea5e9;margin-top:12px" onclick="hOpen()">${ic('#0ea5e9','⌕')}<div><b>Spurensuche alleine</b><small>Gerät am echten Fahrzeug suchen, Tipps aufdecken und ein Foto als Nachweis machen</small></div>${CH}</button>`
+   +`<button class="card row g" style="--c:#f97316;margin-top:12px" onclick="qStart()">${ic('#f97316','?')}<div><b>Quiz am Bildschirm</b><small>Fotos erkennen, Fahrzeug und Gerätefach wählen. Alles gemischt: leicht, mittel und schwer.</small>${b.a!=null?`<small style="color:#f97316;font-weight:700">Bestleistung: ${b.a} %</small>`:''}${n?'':'<small>Dafür braucht es Gegenstände mit Foto und Fahrzeug.</small>'}</div>${CH}</button>`}
  if(Q.done){const pct=Q.max?Math.round(Q.score/Q.max*100):0,msg=pct>=90?'Stark! Du kennst die Beladung richtig gut.':pct>=70?'Gut gemacht. Mit etwas Übung wird es perfekt.':pct>=40?'Das wird. Schau dir die Fehler unten an.':'Noch Luft nach oben. Übung macht den Meister.';
-  return `<div class="top"><span class="kick">${LV[Q.lvl].n} · Ergebnis</span><h2>${Q.score} von ${Q.max} Punkten</h2></div><div class="sumbox"><div class="ring" style="--p:${pct}"><b>${pct} %</b></div><p style="margin:0;font-weight:600">${msg}</p></div>`
-   +(Q.miss.length?`<h3 class="sech" style="--c:#e11d48">Das solltest du dir merken<span>${Q.miss.length}</span></h3>`+Q.miss.map(c=>`<div class="card row"><img src="${c.it.img}" alt=""><div><b>${esc(c.it.name)}</b><small>${esc(veh(c.p.v).name)}</small><div style="margin-top:4px">${loc(c.p)}</div></div></div>`).join(''):'<p class="mu" style="text-align:center">Keine Fehler. Perfekt!</p>')
-   +`<div class="btns"><button class="pri" onclick="qStart('${Q.lvl}')">Nochmal</button><button class="sec" onclick="Q={lvl:null};render()">Andere Stufe</button></div>`}
- const c=qCur(),st=qStepName(),L=LV[Q.lvl],v=veh(c.p.v),fb=Q.fb,last=Q.step===c.steps.length-1;
- const prompt={name:'Was ist das?',type:'Wie heißt dieses Gerät?',veh:'Auf welchem Fahrzeug liegt es?',room:'In welchem Raum liegt es?',pos:'Wo im Raum liegt es?'}[st];
- const ctx=(st==='room'||st==='pos')?`${esc(c.it.name)} · ${esc(v.name)}${st==='pos'?' · '+esc(c.p.room):''}`:(st==='veh'?esc(c.it.name):'');
+  return `<div class="top"><span class="kick">Quiz · Ergebnis</span><h2>${Q.score} von ${Q.max} Punkten</h2></div><div class="sumbox"><div class="ring" style="--p:${pct}"><b>${pct} %</b></div><p style="margin:0;font-weight:600">${msg}</p></div>`
+   +(Q.miss.length?`<h3 class="sech" style="--c:#e11d48">Das solltest du dir merken<span>${Q.miss.length}</span></h3>`+Q.miss.map(c=>`<div class="card row"><img src="${c.it.img}" alt=""><div><b>${esc(c.it.name)}</b><small>${esc(vehList(c.it))}</small><div style="margin-top:4px">${locS(c.p)}</div></div></div>`).join(''):'<p class="mu" style="text-align:center">Keine Fehler. Perfekt!</p>')
+   +`<div class="btns"><button class="pri" onclick="qStart()">Nochmal</button><button class="sec" onclick="Q={lvl:null};render()">Zurück</button></div>`}
+ const c=qCur(),st=qStepName(),L=LV[c.v],v=veh(c.p.v),fb=Q.fb,last=Q.step===c.steps.length-1;
+ const prompt={name:'Was ist das?',type:'Wie heißt dieses Gerät?',veh:'Auf welchem Fahrzeug liegt es?',room:'In welchem Gerätefach liegt es?'}[st];
+ const ctx=st==='room'?`${esc(c.it.name)} · ${esc(v.name)}`:(st==='veh'?esc(c.it.name):'');
  let area='';
  if(st==='name'||st==='veh'||st==='room'){
   area=`<div class="ans ${st==='room'?'g3':'g2'}">`+Q.opts.map((o,i)=>{let cls='';if(fb){const right=st==='name'?o===c.it.name:st==='veh'?plOf(c.it).some(p=>p.v===o):o===c.p.room;cls=right?' ok':(fb.val===o?' bad':'')}return `<button class="ansb${cls}" ${fb?'disabled':''} onclick="qAns(${i})">${esc(st==='veh'?veh(o).name:o)}</button>`}).join('')+'</div>'}
- else if(st==='type'){
-  area=fb?'':`<input id="qt" placeholder="Name des Geräts …" autocomplete="off" autocapitalize="off" spellcheck="false" style="margin:0" onkeydown="if(event.key==='Enter')qType()"><div class="foot"><button class="sec" onclick="qType(1)">Weiß ich nicht</button><button class="pri" onclick="qType()">Prüfen</button></div>`}
- else{
-  const rows=[];if(c.p.side&&c.p.side!=='–')rows.push(['s','Seite im Raum',['links','mitte','rechts'],c.p.side]);if(c.p.h&&c.p.h!=='–')rows.push(['h','Höhe im Raum',['oben','mitte','unten'],c.p.h]);
-  area=rows.map(([k,l,os,right])=>`<span class="kick" style="color:var(--mu);margin:2px 2px 0">${l}</span><div class="ans g3">${os.map(o=>`<button class="ansb${Q.sel[k]===o&&!fb?' sel':''}${fb?(o===right?' ok':(Q.sel[k]===o?' bad':'')):''}" ${fb?'disabled':''} onclick="qSel('${k}','${o}')">${o}</button>`).join('')}</div>`).join('')+(fb?'':`<button class="pri" onclick="qPos()">Prüfen</button>`)}
- const info=fb?`<div class="fbk ${fb.ok?'ok':'bad'}">${fb.ok?'Richtig!':'Leider falsch.'}${!fb.ok&&fb.right?' Richtig wäre: '+esc(fb.right):''}${last?`<div>${esc(c.it.name)} liegt auf ${esc(veh(c.p.v).name)}:</div>${loc(c.p)}`:''}</div>`:'';
+ else{area=fb?'':`<input id="qt" placeholder="Name des Geräts …" autocomplete="off" autocapitalize="off" spellcheck="false" style="margin:0" onkeydown="if(event.key==='Enter')qType()"><div class="foot"><button class="sec" onclick="qType(1)">Weiß ich nicht</button><button class="pri" onclick="qType()">Prüfen</button></div>`}
+ const rp=(veh(c.p.v).rooms||{})[c.p.room];
+ const info=fb?`<div class="fbk ${fb.ok?'ok':'bad'}">${fb.ok?'Richtig!':'Leider falsch.'}${!fb.ok&&fb.right?' Richtig wäre: '+esc(fb.right):''}${last?`<div>${esc(c.it.name)} liegt auf: ${esc(vehList(c.it))}</div>${locS(c.p)}${rp?`<img src="${rp}" alt="" style="display:block;max-height:14vh;border-radius:10px;margin-top:6px">`:''}`:''}</div>`:'';
  return `<div class="stage"><div class="top"><div class="row2"><div><span class="kick" style="color:${L.c}">${L.n} · Frage ${Q.i+1} von ${Q.qs.length}</span><h2>${prompt}</h2>${ctx?`<small class="mu">${ctx}</small>`:''}</div><button class="x" aria-label="Beenden" onclick="if(confirm('Übung beenden?')){Q={lvl:null};render()}">✕</button></div><div class="prog"><i style="width:${Math.round((Q.i+(fb?(last?1:0.5):0))/Q.qs.length*100)}%"></i></div></div>`
   +`<div class="fill"><img src="${c.it.img}" alt="Gerätefoto"></div>${area}${info}${fb?`<div class="foot"><button class="pri" onclick="qNext()">${last&&Q.i===Q.qs.length-1?'Ergebnis ansehen':last?'Nächste Frage':'Weiter'}</button></div>`:''}</div>`}
-/* Spurensuche (Übung am Fahrzeug) */
+/* Spurensuche alleine */
 let H=null,HT=null;
 const DL={leicht:'Leicht',mittel:'Mittel',schwer:'Schwer'},DC={leicht:'#16a34a',mittel:'#f97316',schwer:'#e11d48'};
-const hParts=()=>S.items.flatMap(it=>plOf(it).filter(p=>S.vehicles.some(v=>v.id===p.v)).map(p=>({it,p,id:it.id+'|'+p.v})));
-const hVis=()=>hParts().filter(x=>(!H.df.length||H.df.includes(x.it.diff||'mittel'))&&(!H.vf.length||H.vf.includes(x.p.v)));
+const hParts=()=>S.items.map(it=>({it,pls:plOf(it).filter(p=>S.vehicles.some(v=>v.id===p.v)),id:it.id})).filter(x=>x.pls.length);
+const hVis=()=>hParts().filter(x=>(!H.df.length||H.df.includes(x.it.diff||'mittel'))&&(!H.vf.length||x.pls.some(p=>H.vf.includes(p.v))));
+const tipImg=u=>/^(images\/[\w.-]+|\/_blob\/[0-9a-f]{32}|\/api\/img\/[0-9a-f]{16}|data:image\/jpeg;base64,[A-Za-z0-9+\/=]+|blob:[^"\s]+)$/.test(u||'');
+const hTips=(c,st)=>{const ok=u=>st?/^images\/[\w.-]+$/.test(u||''):!!u,ro=p=>(p.via?'Rollwagen '+p.via+' · ':'')+(p.room?(/^G/.test(p.room)?'Gerätefach ':'')+p.room+(sideOf(p.room)?' · '+sideOf(p.room):''):'Kein Gerätefach hinterlegt'),vs=[...new Set(c.pls.map(p=>veh(p.v).name))];
+ return[{l:'Fahrzeug',t:vs.join(', '),imgs:[]},{l:'Bild',t:c.it.img?'':'Kein Foto hinterlegt',imgs:[c.it.img].filter(ok)},{l:'Gerätefach',t:c.pls.map(p=>(c.pls.length>1?veh(p.v).name+': ':'')+ro(p)).join('\n'),imgs:c.pls.map(p=>(veh(p.v).rooms||{})[p.room]).filter(ok)}]};
+const tipHtml=(t,strict)=>(t.t?`<b>${esc(t.t).replace(/\n/g,'<br>')}</b>`:'')+(t.imgs||[]).filter(u=>strict?/^images\/[\w.-]+$/.test(u):tipImg(u)).map(u=>`<img src="${u}" alt="">`).join('');
 function hOpen(g){H={ph:'setup',group:!!g,df:[],vf:[],sel:new Set(hParts().map(x=>x.id)),secs:90};render()}
 function hTogF(k,v){const a=H[k],i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);render()}
 function hTog(id){H.sel.has(id)?H.sel.delete(id):H.sel.add(id);render()}
@@ -627,40 +623,39 @@ function hAll(on){hVis().forEach(x=>on?H.sel.add(x.id):H.sel.delete(x.id));rende
 function hSetup(){
  const all=hParts(),vis=hVis(),n=H.sel.size;
  const chip=(on,l,js,c)=>`<button class="pill${on?' on':''}" style="--c:${c}" onclick="${js}"><i></i>${esc(l)}</button>`;
- return `<button class="sec" onclick="H=null;render()" style="margin-bottom:8px">‹ Zurück</button><div class="top"><span class="kick">${H.group?'Gruppenspiel':'Spurensuche'}</span><h2>Teile für diese Runde</h2><p class="mu" style="margin:6px 0 0">Wähle die Gegenstände, die gesucht werden sollen. Gesucht wird am echten Fahrzeug. Du bekommst nur den Namen und deckst Tipps nacheinander auf.</p></div>`
+ return `<button class="sec" onclick="H=null;render()" style="margin-bottom:8px">‹ Zurück</button><div class="top"><span class="kick">${H.group?'Gruppenspiel':'Spurensuche'}</span><h2>Teile für diese Runde</h2><p class="mu" style="margin:6px 0 0">Wähle die Gegenstände, die gesucht werden sollen. Du bekommst nur den Namen und deckst Tipps nacheinander auf. Pro aufgedecktem Tipp gibt es einen Punkt weniger.</p></div>`
   +(all.length?'':`<div class="card" style="margin-top:12px">Es gibt noch keine Gegenstände, die einem Fahrzeug zugeordnet sind.</div>`)
   +`<span class="kick" style="color:var(--mu);margin-top:14px">Schwierigkeit</span><div class="chips">${chip(!H.df.length,'Alle','H.df=[];render()','#64748b')}${['leicht','mittel','schwer'].map(d=>chip(H.df.includes(d),DL[d],`hTogF('df','${d}')`,DC[d])).join('')}</div>`
   +`<span class="kick" style="color:var(--mu)">Fahrzeug</span><div class="chips">${chip(!H.vf.length,'Alle','H.vf=[];render()','#64748b')}${S.vehicles.map(v=>chip(H.vf.includes(v.id),v.name,`hTogF('vf','${v.id}')`,gcol(v.name))).join('')}</div>`
   +`<span class="kick" style="color:var(--mu)">Zeit pro Teil</span><div class="chips">${[60,90,120,180].map(t=>chip(H.secs===t,t+' s',`H.secs=${t};render()`,'#0ea5e9')).join('')}</div>`
   +`<div class="btns" style="margin:10px 0 4px"><button class="sec" onclick="hAll(true)">Alle sichtbaren wählen</button><button class="sec" onclick="hAll(false)">Keine wählen</button></div><p class="mu" style="margin:4px 2px">${vis.length} Teil(e) sichtbar, ${n} ausgewählt</p>`
-  +vis.map(x=>`<button class="card row g" style="--c:${DC[x.it.diff||'mittel']};padding:10px" onclick="hTog('${x.id}')"><span class="chkb${H.sel.has(x.id)?' on':''}">${H.sel.has(x.id)?'✓':''}</span><div><b>${esc(x.it.name)}</b><small>${esc(veh(x.p.v).name)} · ${DL[x.it.diff||'mittel']}</small></div></button>`).join('')
+  +vis.map(x=>`<button class="card row g" style="--c:${DC[x.it.diff||'mittel']};padding:10px" onclick="hTog('${x.id}')"><span class="chkb${H.sel.has(x.id)?' on':''}">${H.sel.has(x.id)?'✓':''}</span><div><b>${esc(x.it.name)}</b><small>${esc([...new Set(x.pls.map(p=>veh(p.v).name))].join(', '))} · ${DL[x.it.diff||'mittel']}</small></div></button>`).join('')
   +`<div class="btns"><button class="pri" ${n?'':'disabled'} onclick="${H.group?'lCreate()':'hStart()'}">${H.group?'Spiel erstellen':'Los geht\'s'} (${n} Teile)</button></div>`}
 function hStart(){const sel=hParts().filter(x=>H.sel.has(x.id));if(!sel.length){toast('Bitte mindestens ein Teil auswählen.');return}
- H.parts=shuf(sel).map(x=>({...x,tips:0,photo:'',ok:null,pts:0,late:false}));H.i=0;H.ph='play';H.st='tips';H.t0=Date.now();H.frozen=null;
+ H.parts=shuf(sel).map(x=>({...x,tips:0,photo:'',ok:null,pts:0}));H.i=0;H.ph='play';H.st='tips';H.t0=Date.now();H.frozen=null;
  clearInterval(HT);HT=setInterval(hTick,500);render();window.scrollTo(0,0)}
 const hRem=()=>H.secs-Math.floor(((H.frozen??Date.now())-H.t0)/1000);
 const hFmt=r=>{const a=Math.abs(r),m=String(Math.floor(a/60)).padStart(2,'0'),s=String(a%60).padStart(2,'0');return (r<0?'+':'')+m+':'+s};
 function hTick(){const e=$('#ht');if(!H||H.ph!=='play'){clearInterval(HT);return}if(!e)return;const r=hRem();e.textContent=hFmt(r);e.classList.toggle('late',r<0)}
-function hTip(){const c=H.parts[H.i];if(c.tips<4){c.tips++;render()}}
+function hTip(){const c=H.parts[H.i];if(c.tips<3){c.tips++;render()}}
 function hCam(){const i=$('#hcam');if(i)i.click()}
 async function hPhoto(f){if(!f)return;try{const b=await readImg(f,900);H.parts[H.i].photo=URL.createObjectURL(b);H.st='photo';render()}catch(e){toast('Das Foto konnte nicht gelesen werden.')}}
-function hSubmit(){const c=H.parts[H.i];H.frozen=Date.now();c.late=hRem()<0;H.st='review';render()}
+function hSubmit(){H.frozen=Date.now();H.st='review';render()}
 function hRetake(){H.parts[H.i].photo='';H.st='tips';render()}
-function hRate(ok){const c=H.parts[H.i];c.ok=ok;c.pts=ok?Math.max(2,10-2*c.tips-(c.late?2:0)):0;
+function hRate(ok){const c=H.parts[H.i];c.ok=ok;c.pts=ok?Math.max(1,PMAX-c.tips):0;
  toast(ok?'+'+c.pts+' Punkte':'Leider keine Punkte. Schau dir das Original an.');
  if(H.i<H.parts.length-1){H.i++;H.st='tips';H.t0=Date.now();H.frozen=null}else{H.ph='done';clearInterval(HT)}
  render();window.scrollTo(0,0)}
 function hView(){
  if(H.ph==='setup')return hSetup();
- if(H.ph==='done'){const max=H.parts.length*10,tot=H.parts.reduce((a,c)=>a+c.pts,0),pct=Math.round(tot/max*100);
+ if(H.ph==='done'){const max=H.parts.length*PMAX,tot=H.parts.reduce((a,c)=>a+c.pts,0),pct=Math.round(tot/max*100);
   return `<div class="top"><span class="kick">Spurensuche · Ergebnis</span><h2>${tot} von ${max} Punkten</h2></div><div class="sumbox"><div class="ring" style="--p:${pct}"><b>${pct} %</b></div><p style="margin:0;font-weight:600">${H.parts.filter(c=>c.ok).length} von ${H.parts.length} Teilen gefunden</p></div><div class="gal">${H.parts.map(c=>`<figure>${c.photo?`<img src="${c.photo}" alt="">`:''}<figcaption>${esc(c.it.name)}<br>${c.pts} P.${c.ok?' ✓':''}</figcaption></figure>`).join('')}</div><div class="btns"><button class="pri" onclick="H.ph='setup';render()">Neue Runde</button><button class="sec" onclick="H=null;render()">Fertig</button></div>`}
- const c=H.parts[H.i],it=c.it,p=c.p,v=veh(p.v),n=H.parts.length,r=hRem();
- const room=p.room?(/^G/.test(p.room)?'Geräteraum ':'')+p.room+(sideOf(p.room)?' · '+sideOf(p.room):''):'Kein Raum hinterlegt';
+ const c=H.parts[H.i],it=c.it,n=H.parts.length,r=hRem();
  const head=`<div class="top"><div class="row2"><div><span class="kick" style="color:${DC[it.diff||'mittel']}">Teil ${H.i+1} von ${n} · ${DL[it.diff||'mittel']}</span><h2>${esc(it.name)}</h2></div><div style="display:flex;gap:8px;align-items:center"><span id="ht" class="tmr${r<0?' late':''}">${hFmt(r)}</span><button class="x" aria-label="Beenden" onclick="if(confirm('Spurensuche beenden?')){H=null;clearInterval(HT);render()}">✕</button></div></div><div class="prog"><i style="width:${Math.round(H.i/n*100)}%"></i></div></div>`;
  if(H.st==='photo')return `<div class="stage">${head}<div class="fill"><img src="${c.photo}" alt="Dein Foto"></div><p class="mu clip" style="text-align:center">Ist das gesuchte Teil gut zu erkennen?</p><div class="foot"><button class="sec" onclick="hRetake()">Neu aufnehmen</button><button class="pri" onclick="hSubmit()">Foto einreichen</button></div></div>`;
- if(H.st==='review')return `<div class="stage">${head}<div class="fill"><div class="cmp"><figure><img src="${c.photo}" alt=""><figcaption>Dein Foto</figcaption></figure><figure>${it.img?`<img src="${it.img}" alt="">`:'<div class="noimg" style="font-size:13px">Kein Originalfoto hinterlegt</div>'}<figcaption>Original</figcaption></figure></div></div><div class="capbox"><p class="mu" style="margin:0">Es liegt auf ${esc(v.name)}:</p>${loc(p)}</div><p class="cap" style="font-size:16px;text-align:center">Hast du das richtige Teil fotografiert?</p><div class="foot"><button class="sec" onclick="hRate(false)">Nein</button><button class="pri" onclick="hRate(true)">Ja, gefunden</button></div></div>`;
- const tips=[['Fahrzeug',`<b>${esc(v.name)}</b>${v.info?`<small class="mu">${esc(v.info)}</small>`:''}`],['Bild',it.img?`<img src="${it.img}" alt="Tipp-Bild">`:'<span class="mu">Kein Foto hinterlegt</span>'],['Bereich',`<b>${esc((p.via?'Rollwagen '+p.via+' · ':'')+room)}</b>`],['Position im Raum',`<b>${esc(posTxt(p)||'Keine Angabe hinterlegt')}</b>`]];
- return `<div class="stage">${head}<div class="scroll grow">`+tips.map((t,i)=>i<c.tips?`<div class="tip"><span class="tl">Tipp ${i+1} · ${t[0]}</span>${t[1]}</div>`:`<div class="tip lock"><span class="tl">Tipp ${i+1} · ${t[0]}</span>🔒 noch gesperrt</div>`).join('')+`</div><input id="hcam" type="file" accept="image/*" capture="environment" style="display:none" onchange="hPhoto(this.files[0])"><div class="foot"><button class="sec" ${c.tips>=4?'disabled':''} onclick="hTip()">Tipp aufdecken (${c.tips}/4)</button><button class="pri" onclick="hCam()">Foto machen</button></div></div>`}
+ if(H.st==='review')return `<div class="stage">${head}<div class="fill"><div class="cmp"><figure><img src="${c.photo}" alt=""><figcaption>Dein Foto</figcaption></figure><figure>${it.img?`<img src="${it.img}" alt="">`:'<div class="noimg" style="font-size:13px">Kein Originalfoto hinterlegt</div>'}<figcaption>Original</figcaption></figure></div></div><div class="capbox" style="max-height:24%;overflow:auto"><p class="mu" style="margin:0">Es liegt auf:</p>${c.pls.map(p=>{const rp=(veh(p.v).rooms||{})[p.room];return `<div style="margin:4px 0;display:flex;gap:8px;align-items:center;justify-content:center"><b>${esc(veh(p.v).name)}</b>${locS(p)}${rp?`<img src="${rp}" alt="" style="width:56px;height:42px;object-fit:cover;border-radius:8px">`:''}</div>`}).join('')}</div><p class="cap" style="font-size:16px;text-align:center">Hast du das richtige Teil fotografiert?</p><div class="foot"><button class="sec" onclick="hRate(false)">Nein</button><button class="pri" onclick="hRate(true)">Ja, gefunden</button></div></div>`;
+ const T=hTips(c);
+ return `<div class="stage">${head}<div class="scroll grow">`+T.map((t,i)=>i<c.tips?`<div class="tip"><span class="tl">Tipp ${i+1} · ${t.l}</span>${tipHtml(t)}</div>`:`<div class="tip lock"><span class="tl">Tipp ${i+1} · ${t.l}</span>🔒 noch gesperrt</div>`).join('')+`</div><p class="mu" style="margin:0;text-align:center;font-size:13px">Ein Tipp kostet einen Punkt (höchstens ${PMAX} Punkte).</p><input id="hcam" type="file" accept="image/*" capture="environment" style="display:none" onchange="hPhoto(this.files[0])"><div class="foot"><button class="sec" ${c.tips>=3?'disabled':''} onclick="hTip()">Tipp aufdecken (${c.tips}/3)</button><button class="pri" onclick="hCam()">Foto machen</button></div></div>`}
 const plOf=it=>{if(it.inside){const c=S.items.find(x=>x.id===it.inside&&x.box);if(c)return c.pl.map(p=>({...p,qty:1,via:c.name,viaId:c.id}))}return it.pl};
 const cartsOn=v=>S.items.filter(i=>i.box&&i.pl.some(p=>p.v===v.id));
 function loadTxt(p,it){const cid=it.box?it.id:p.viaId;if(!cid)return'';const v=veh(p.v),L=v.loads||[];if(!L.length)return'';const inL=L.filter(l=>l.carts.includes(cid)),cur=v.load?L.find(l=>l.id===v.load):null;let t='';if(inL.length)t+='Beladung: '+inL.map(l=>esc(l.name)).join(', ');if(cur&&!cur.carts.includes(cid))t+=(t?'<br>':'')+'⚠ Nicht in der aktuellen Beladung „'+esc(cur.name)+'“';return t?`<small class="warn">${t}</small>`:''}
@@ -713,7 +708,7 @@ function liveStop(){clearInterval(LK);clearInterval(LT);GM=null}
 /* Spielleiter */
 async function lCreate(){const sel=hParts().filter(x=>H.sel.has(x.id));if(!sel.length){toast('Bitte mindestens ein Teil auswählen.');return}
  if(!liveOn()){toast('Die Live-Verbindung ist noch nicht eingerichtet.');return}
- const plan=shuf(sel).map(c=>({name:c.it.name,tips:tipsFor(c)})),code=rndCode(),token=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+ const plan=shuf(sel).map(c=>({name:c.it.name,tips:hTips(c,true)})),code=rndCode(),token=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
  const st={phase:'lobby',round:0,total:plan.length,name:'',tips:[],show:'',timer:{secs:H.secs,running:false,startedAt:0,accMs:0}};
  try{await sb('fw_create',{p_code:code,p_token:token,p_state:st})}catch(e){toast('Spiel konnte nicht erstellt werden: '+String(e.message).slice(0,80));return}
  try{localStorage.setItem('fw-lead',JSON.stringify({code,token,plan,secs:H.secs}))}catch(e){}
@@ -725,7 +720,7 @@ function lClose(){if(!confirm('Spiel wirklich beenden? Die Teilnehmer können da
 async function lSet(patch){GM.st={...GM.st,...patch};GM.sig='';render();try{await sb('fw_set',{p_code:GM.code,p_token:GM.token,p_state:GM.st})}catch(e){toast('Senden fehlgeschlagen: '+String(e.message).slice(0,60))}}
 const lReset=()=>({...GM.st.timer,running:false,accMs:0,startedAt:0});
 function lTimer(a){const t={...GM.st.timer},n=nowS();if(a==='start'&&!t.running){t.running=true;t.startedAt=n}else if(a==='stop'&&t.running){t.accMs+=n-t.startedAt;t.running=false}else if(a==='reset'){t.running=false;t.accMs=0;t.startedAt=0}lSet({timer:t})}
-function lTip(){const k=GM.st.tips.length;if(k<4)lSet({tips:GM.plan[GM.st.round].tips.slice(0,k+1)})}
+function lTip(){const k=GM.st.tips.length;if(k<3)lSet({tips:GM.plan[GM.st.round].tips.slice(0,k+1)})}
 function lCopy(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Link kopiert.'),()=>toast(t));else toast(t)}
 function lNew(){try{localStorage.removeItem('fw-lead')}catch(e){}liveStop();hOpen(1)}
 /* Hauptbildschirm */
@@ -736,7 +731,7 @@ async function pPhoto(f){if(!f)return;try{const b=await readImg(f,800);GM.local=
 async function pSend(){if(!GM.local)return;try{await sb('fw_shot',{p_code:GM.code,p_player:GM.pid,p_round:GM.st.round,p_photo:GM.local});GM.local='';GM.sig='';liveTick();toast('Foto abgeschickt.');render()}catch(e){toast('Senden fehlgeschlagen: '+String(e.message).slice(0,60))}}
 /* Ablauf: Runden, Auswertung am Ende, Siegerehrung */
 const RVS=()=>window.__rvs||1;
-const fmtP=h=>{const v=h/2;return (Number.isInteger(v)?String(v):v.toFixed(1)).replace('.',',')};
+const fmtP=h=>String(h);
 const lRank=()=>{const t={};GM.players.forEach(p=>t[p.id]=0);GM.shots.forEach(x=>{if(x.points!=null)t[x.player]=(t[x.player]||0)+x.points});const a=GM.players.map(p=>({id:p.id,name:p.name,pts:t[p.id]||0})).sort((x,y)=>y.pts-x.pts||x.name.localeCompare(y.name,'de'));a.forEach(x=>x.pl=1+a.filter(y=>y.pts>x.pts).length);return a};
 const rankHtml=cls=>lRank().map(x=>cls?`<div class="rk"><b>${x.pl}.</b>${esc(x.name)}<em>${fmtP(x.pts)} P.</em></div>`:`<div class="row" style="margin:6px 0"><b>${x.pl}.</b><div>${esc(x.name)}</div><span class="qty">${fmtP(x.pts)} P.</span></div>`).join('')||'<p class="mu">Keine Teilnehmer.</p>';
 const rvTimes=N=>{const t={};let c=1.2;for(let p=N;p>=1;p--){if(p<N)c+=p>=4?2:p===3?4:p===2?5:6.5;t[p]=c}return t};
@@ -761,13 +756,16 @@ async function liveTick(){if(!GM||GM.busy)return;GM.busy=1;
  try{const r=await sb('fw_get',{p_code:GM.code,p_player:GM.pid||null});GM.off=r.now-Date.now();
   if(GM.role!=='lead'||!GM.st)GM.st=r.state;GM.players=r.players||[];GM.shots=r.shots||[];GM.err='';
   if(GM.role!=='play'&&GM.st&&GM.st.phase==='eval'){if(GM.pev!==GM.st.ev){GM.photos=[];GM.pev=GM.st.ev}try{GM.photos=await sb('fw_photos',{p_code:GM.code,p_round:GM.st.ev})||[]}catch(e){}}
+  if(GM.role==='lead'&&GM.st.phase==='run'){const r0=GM.st.round,got=GM.shots.filter(x=>x.round===r0).length;if(GM.players.length&&got>=GM.players.length&&GM.advR!==r0){GM.advR=r0;setTimeout(()=>{if(GM&&GM.st&&GM.st.phase==='run'&&GM.st.round===r0)lNext()},800)}}
   const sig=JSON.stringify([GM.role==='lead'?[GM.st.phase,GM.st.round,GM.st.ev]:GM.st,GM.players.map(x=>x.id),GM.shots.map(x=>[x.id,x.points]),(GM.photos||[]).map(x=>[x.id,x.points])]);
   if(sig!==GM.sig){GM.sig=sig;render()}
  }catch(e){const m=String(e.message);if(/nicht gefunden/i.test(m)){GM.fatal='Dieses Spiel gibt es nicht mehr.';render()}else if(GM.err!==m){GM.err=m;render()}}
  if(GM)GM.busy=0}
 const lStart=()=>({...GM.st.timer,running:true,accMs:0,startedAt:nowS()});
-function lGo(){lSet({phase:'run',round:0,name:GM.plan[0].name,tips:[],timer:lStart()})}
-function lNext(){const r=GM.st.round+1;if(r>=GM.plan.length){GM.photos=[];GM.pev=-1;lSet({phase:'eval',ev:0,name:GM.plan[0].name,timer:lReset()});liveTick();return}lSet({round:r,name:GM.plan[r].name,tips:[],timer:lStart()})}
+function lGo(){lSet({phase:'run',round:0,name:GM.plan[0].name,tips:[],tu:[],timer:lStart()})}
+function lNext(){const st=GM.st,tu=[...(st.tu||[])];tu[st.round]=st.tips.length;const r=st.round+1;
+ if(r>=GM.plan.length){GM.photos=[];GM.pev=-1;lSet({phase:'eval',ev:0,name:GM.plan[0].name,tu,timer:lReset()});liveTick();return}
+ lSet({round:r,name:GM.plan[r].name,tips:[],tu,timer:lStart()})}
 function lEv(i){if(i<0||i>=GM.plan.length)return;GM.photos=[];lSet({ev:i,name:GM.plan[i].name});liveTick()}
 function lBoard(){lSet({phase:'board',boardAt:nowS()})}
 function lReplay(){lSet({boardAt:nowS()})}
@@ -775,12 +773,12 @@ async function lPts(id,hp){try{await sb('fw_points',{p_code:GM.code,p_token:GM.t
 function leadView(){const st=GM.st;if(GM.fatal)return `<div class="card">${esc(GM.fatal)}</div><div class="btns"><button class="pri" onclick="lNew()">Neues Spiel</button></div>`;if(!st)return'<p class="mu">Verbinde …</p>';const code=GM.code,n=GM.plan.length;
  if(st.phase==='lobby')return `<div class="top"><span class="kick">Gruppenspiel · Code ${esc(code)}</span><h2>Mitspieler einladen</h2></div><div class="card" style="text-align:center">${qrImg(joinUrl(code),300)}<p class="mu" style="margin:8px 0 0;word-break:break-all">${esc(joinUrl(code))}</p></div><div class="btns"><a class="btnl" href="${scrUrl(code)}" target="_blank" rel="noopener">Hauptbildschirm öffnen</a><button class="sec" onclick="lCopy('${scrUrl(code)}')">Hauptbildschirm-Link kopieren</button></div><h3 class="sech" style="--c:#0ea5e9">Teilnehmer<span>${GM.players.length}</span></h3><div class="chips" style="flex-wrap:wrap">${GM.players.map(p=>`<span class="pill" style="--c:#0ea5e9"><i></i>${esc(p.name)}</span>`).join('')||'<span class="mu">Noch niemand da.</span>'}</div><div class="btns"><button class="pri" onclick="lGo()">Spiel starten (${n} Runden)</button><button class="dng" onclick="lClose()">Abbrechen</button></div>`;
  if(st.phase==='board'||st.phase==='end')return `<div class="top"><span class="kick">Siegerehrung</span><h2>Rangliste</h2><p class="mu" style="margin:4px 0 0">Läuft auf dem Hauptbildschirm.</p></div>${rankHtml()}<div class="btns"><button class="sec" onclick="lReplay()">Nochmal abspielen</button><button class="pri" onclick="lNew()">Neues Spiel</button><button class="dng" onclick="lClose()">Schließen</button></div>`;
- if(st.phase==='eval'){const ev=st.ev,done=GM.photos.filter(f=>f.points!=null).length,btn=(f,hp,l)=>`<button class="${f.points===hp?'pri':'sec'}" style="min-height:40px;padding:4px 12px" onclick="lPts('${f.id}',${hp})">${l}</button>`;
-  return `<div class="stage"><div class="top"><div class="row2"><div><span class="kick">Auswertung · Runde ${ev+1} von ${n}</span><h2>${esc(GM.plan[ev].name)}</h2></div></div><p class="mu" style="margin:2px 0 0">${done} von ${GM.photos.length} Fotos bewertet. Der Hauptbildschirm zeigt es sofort.</p></div><div class="scroll grow">${GM.photos.length?GM.photos.map(f=>`<div class="card row" style="padding:10px"><img src="${f.photo}" alt="" style="width:92px;height:92px"><div><b>${esc(f.name)}</b><small>${f.points==null?'noch nicht bewertet':fmtP(f.points)+' Punkte'}</small><div style="display:flex;gap:6px;margin-top:6px">${btn(f,2,'1')}${btn(f,1,'0,5')}${btn(f,0,'0')}</div></div></div>`).join(''):'<p class="mu">In dieser Runde ist kein Foto eingegangen.</p>'}</div><div class="foot"><button class="sec" ${ev<=0?'disabled':''} onclick="lEv(${ev-1})">‹ Runde</button><button class="sec" ${ev>=n-1?'disabled':''} onclick="lEv(${ev+1})">Runde ›</button></div><div class="foot"><button class="pri" onclick="lBoard()">${ev>=n-1?'Zur Rangliste':'Rangliste jetzt zeigen'}</button></div></div>`}
+ if(st.phase==='eval'){const ev=st.ev,tu=(st.tu||[])[ev]||0,okp=Math.max(1,PMAX-tu),done=GM.photos.filter(f=>f.points!=null).length,btn=(f,hp,l)=>`<button class="${f.points===hp?'pri':'sec'}" style="min-height:40px;padding:4px 12px" onclick="lPts('${f.id}',${hp})">${l}</button>`;
+  return `<div class="stage"><div class="top"><div class="row2"><div><span class="kick">Auswertung · Runde ${ev+1} von ${n}</span><h2>${esc(GM.plan[ev].name)}</h2></div></div><p class="mu" style="margin:2px 0 0">${done} von ${GM.photos.length} Fotos bewertet. In dieser Runde wurden ${tu} Tipp(s) aufgedeckt, also gibt „Richtig“ ${okp} Punkt(e). Der Hauptbildschirm zeigt es sofort.</p></div><div class="scroll grow">${GM.photos.length?GM.photos.map(f=>`<div class="card row" style="padding:10px"><img src="${f.photo}" alt="" style="width:92px;height:92px"><div><b>${esc(f.name)}</b><small>${f.points==null?'noch nicht bewertet':fmtP(f.points)+' Punkte'}</small><div style="display:flex;gap:6px;margin-top:6px">${btn(f,okp,'Richtig · '+okp)}${btn(f,0,'Falsch')}</div></div></div>`).join(''):'<p class="mu">In dieser Runde ist kein Foto eingegangen.</p>'}</div><div class="foot"><button class="sec" ${ev<=0?'disabled':''} onclick="lEv(${ev-1})">‹ Runde</button><button class="sec" ${ev>=n-1?'disabled':''} onclick="lEv(${ev+1})">Runde ›</button></div><div class="foot"><button class="pri" onclick="lBoard()">${ev>=n-1?'Zur Rangliste':'Rangliste jetzt zeigen'}</button></div></div>`}
  const r=st.round,got=GM.shots.filter(x=>x.round===r).length,k=st.tips.length,tm=st.timer,pl=GM.plan[r];
  return `<div class="stage"><div class="top"><div class="row2"><div><span class="kick">Runde ${r+1} von ${n} · Code ${esc(code)}</span><h2>${esc(pl.name)}</h2></div><span class="tmr" data-lt>${hFmt(tRem(st))}</span></div></div><div class="scroll grow"><div class="foot" style="margin:2px 0 8px"><button class="${tm.running?'sec':'pri'}" onclick="lTimer('start')" ${tm.running?'disabled':''}>Start</button><button class="sec" onclick="lTimer('stop')" ${tm.running?'':'disabled'}>Stopp</button><button class="sec" onclick="lTimer('reset')">Neustart</button></div>`
-  +pl.tips.map((t,i)=>i<k?`<div class="tip"><span class="tl">Tipp ${i+1} · ${esc(t.l)}</span>${t.img?`<img src="${t.img}" alt="">`:`<b>${esc(t.t)}</b>`}</div>`:`<div class="tip lock"><span class="tl">Tipp ${i+1} · ${esc(t.l)}</span>🔒 ${i===k?'wird als Nächstes aufgedeckt':'gesperrt'}</div>`).join('')
-  +`<p class="mu" style="margin:6px 2px">Fotos eingegangen: <b>${got}</b> von ${GM.players.length}</p></div><div class="foot"><button class="sec" ${k>=4?'disabled':''} onclick="lTip()">Tipp aufdecken (${k}/4)</button><button class="pri" onclick="lNext()">${r+1>=n?'Weiter zur Auswertung':'Nächste Runde'}</button></div></div>`}
+  +pl.tips.map((t,i)=>i<k?`<div class="tip"><span class="tl">Tipp ${i+1} · ${esc(t.l)}</span>${tipHtml(t)}</div>`:`<div class="tip lock"><span class="tl">Tipp ${i+1} · ${esc(t.l)}</span>🔒 ${i===k?'wird als Nächstes aufgedeckt':'gesperrt'}</div>`).join('')
+  +`<p class="mu" style="margin:6px 2px">Fotos eingegangen: <b>${got}</b> von ${GM.players.length}. Sobald alle ein Foto geschickt haben, startet die nächste Runde automatisch.</p></div><div class="foot"><button class="sec" ${k>=3?'disabled':''} onclick="lTip()">Tipp aufdecken (${k}/3)</button><button class="pri" onclick="lNext()">${r+1>=n?'Weiter zur Auswertung':'Nächste Runde'}</button></div></div>`}
 function screenView(){const st=GM.st;if(GM.fatal)return `<div class="scr"><h1>${esc(GM.fatal)}</h1></div>`;if(!st)return `<div class="scr"><h1>Verbinde …</h1>${GM.err?`<p>${esc(GM.err)}</p>`:''}</div>`;
  const aud=GM.aon?'':'<div class="aud" onclick="audioOn()">🔊 Einmal klicken für Ton</div>';
  if(st.phase==='lobby')return `<div class="scr">${aud}<div class="meta"><h1>Spurensuche</h1><div class="kk">Code ${esc(GM.code)}</div></div><div style="display:flex;flex-wrap:wrap;gap:32px;align-items:center"><div class="qrbox">${qrImg(joinUrl(GM.code),420)}</div><div style="flex:1;min-width:260px"><div class="kk">Mitmachen</div><div style="font-size:clamp(24px,4vw,64px);font-weight:800;margin:6px 0 18px">QR-Code scannen und Namen eingeben</div><div class="kk">Dabei (${GM.players.length})</div><div class="chipw">${GM.players.map(p=>`<span>${esc(p.name)}</span>`).join('')||'<span style="opacity:.6">Noch niemand</span>'}</div></div></div></div>`;
@@ -788,9 +786,9 @@ function screenView(){const st=GM.st;if(GM.fatal)return `<div class="scr"><h1>${
   const row=p=>p>N?'':sh(p)?`<div class="rk in"><b>${rk[p-1].pl}.</b>${esc(rk[p-1].name)}<em>${fmtP(rk[p-1].pts)} P.</em></div>`:`<div class="rk hide"><b>${p}.</b>···</div>`;
   const cf=sh(1)?`<div class="cf">${Array.from({length:70},(_,i)=>`<i style="left:${(i*37)%100}%;background:${['#fcd34d','#f87171','#60a5fa','#34d399','#c084fc'][i%5]};animation-duration:${3+(i%7)*.5}s;animation-delay:${-(i%9)*.6}s"></i>`).join('')}</div>`:'';
   return `<div class="scr">${aud}${cf}<div class="meta"><h1>Siegerehrung</h1></div><div class="pod">${pod(2,'p2')}${pod(1,'p1')}${pod(3,'p3')}</div>${row(4)}${row(5)}</div>`}
- if(st.phase==='eval')return `<div class="scr"><div class="meta"><div><div class="kk">Auswertung · Runde ${st.ev+1} von ${st.total}</div><div class="nm">${esc(st.name)}</div></div></div><div class="pg">${(GM.photos||[]).map(f=>`<figure><img src="${f.photo}" alt=""><figcaption>${esc(f.name)} · ${f.points==null?'…':fmtP(f.points)+' P.'}</figcaption></figure>`).join('')||'<div style="opacity:.6;font-size:clamp(20px,3vw,44px)">Kein Foto in dieser Runde</div>'}</div></div>`;
+ if(st.phase==='eval')return `<div class="scr"><div class="meta"><div><div class="kk">Auswertung · Runde ${st.ev+1} von ${st.total}</div><div class="nm">${esc(st.name)}</div></div></div><div class="pg">${(GM.photos||[]).map(f=>`<figure><img src="${f.photo}" alt=""><figcaption>${esc(f.name)} · ${f.points==null?'…':(f.points>0?'✓ '+f.points:'✗ 0')+' P.'}</figcaption></figure>`).join('')||'<div style="opacity:.6;font-size:clamp(20px,3vw,44px)">Kein Foto in dieser Runde</div>'}</div></div>`;
  const r=st.round,got=GM.shots.filter(x=>x.round===r).length;
- return `<div class="scr"><div class="meta"><div><div class="kk">Runde ${r+1} von ${st.total}</div><div class="nm">${esc(st.name)}</div></div><div class="tm" data-lt>${hFmt(tRem(st))}</div></div><div class="tipg">${(st.tips||[]).map(t=>`<div class="tipc"><span>${esc(t.l)}</span>${t.img&&/^images\/[\w.-]+$/.test(t.img)?`<img src="${t.img}" alt="">`:esc(t.t)}</div>`).join('')||'<div style="opacity:.6;font-size:clamp(20px,3vw,44px)">Noch kein Tipp aufgedeckt</div>'}</div><div class="kk">Fotos eingegangen: ${got} von ${GM.players.length}</div></div>`}
+ return `<div class="scr"><div class="meta"><div><div class="kk">Runde ${r+1} von ${st.total}</div><div class="nm">${esc(st.name)}</div></div><div class="tm" data-lt>${hFmt(tRem(st))}</div></div><div class="tipg">${(st.tips||[]).map(t=>`<div class="tipc"><span>${esc(t.l)}</span>${tipHtml(t,true)}</div>`).join('')||'<div style="opacity:.6;font-size:clamp(20px,3vw,44px)">Noch kein Tipp aufgedeckt</div>'}</div><div class="kk">Fotos eingegangen: ${got} von ${GM.players.length}</div></div>`}
 function playView(){const st=GM.st;if(GM.fatal)return `<div class="card">${esc(GM.fatal)}</div>`;
  if(!GM.pid)return `<div class="top"><span class="kick">Spurensuche</span><h2>Mitmachen</h2></div><label>Dein Name<input id="pn" maxlength="40" autocomplete="off" placeholder="Name eingeben" onkeydown="if(event.key==='Enter')pJoin()"></label><div class="btns"><button class="pri" onclick="pJoin()">Los geht's</button></div>${GM.err?`<p class="mu">${esc(GM.err)}</p>`:''}`;
  if(!st)return '<p class="mu">Verbinde …</p>';
