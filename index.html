@@ -439,7 +439,7 @@ function showList0(){
   o.innerHTML=`<div class="stage"><div class="top"><span class="kick">Ist das der richtige Gegenstand?</span><h2>${esc(it.name)}</h2>${gOf(it)?`<span class="tag" style="--c:${gcol(gOf(it))}">${esc(gOf(it))}</span>`:''}</div><div class="fill"><img src="${it.img||ph('Kein Bild')}" alt="${esc(it.name)}"></div>${it.desc?`<p class="mu clip">${esc(it.desc)}</p>`:''}<div class="foot"><button class="pri" onclick="V.ok=true;showList()">Ja, richtig</button><button class="sec" onclick="V.sel=null;showList()">Nein</button></div></div>`;return}
  const PL=plOf(it),p=V.pl!=null?PL[V.pl]:null;
  if(!p){
-  o.innerHTML=`<div class="stage"><div class="top"><span class="kick">Verlastet auf</span><h2>${esc(it.name)}</h2></div><div class="scroll grow">`+(PL.length?PL.map((p,i)=>{const v=veh(p.v),ri=(v.rooms||{})[p.room];return `<button class="card row" onclick="V.pl=${i};V.step=0;showList()">${ri?`<img src="${ri}" alt="">`:''}<div><span class="qty">${p.qty}×</span><h3 style="font-size:22px">${esc(v.name)}</h3>${p.via?`<small>im Rollwagen <b>${esc(p.via)}</b></small>`:''}<div style="margin:4px 0">${loc(p)}</div>${p.txt?`<div>${esc(p.txt)}</div>`:''}<small>${p.steps.length?'Bildverlauf ansehen':'Kein Bildverlauf hinterlegt'}</small>${loadTxt(p,it)}</div>${CH}</button>`}).join(''):'<p class="mu">Noch keinem Fahrzeug zugeordnet.</p>')+`</div><div class="foot"><button class="sec" onclick="V.ok=false;showList()">Zurück</button></div></div>`;return}
+  o.innerHTML=`<div class="stage"><div class="top"><span class="kick">Verlastet auf</span><h2>${esc(it.name)}</h2></div><div class="scroll grow">`+(PL.length?PL.map((p,i)=>{const v=veh(p.v),ri=(v.rooms||{})[p.room];return `<button class="card row" onclick="V.pl=${i};V.step=0;showList()">${ri?`<img src="${ri}" alt="">`:''}<div><span class="qty">${p.qty}×</span><h3 style="font-size:22px">${esc(v.name)}</h3>${p.via?`<small>im Rollwagen <b>${esc(p.via)}</b></small>`:''}<div style="margin:4px 0">${loc(p)}</div>${p.txt?`<div>${esc(p.txt)}</div>`:''}<small>${p.steps.length?'Bildverlauf ansehen':'Kein Bildverlauf hinterlegt'}</small>${loadTxt(p,it)}</div>${CH}</button>`}).join(''):'<p class="mu">Noch keinem Fahrzeug zugeordnet.</p>')+(it.box?contentsHtml(it):'')+`</div><div class="foot"><button class="sec" onclick="V.ok=false;showList()">Zurück</button></div></div>`;return}
  const v=veh(p.v),st=p.steps.length?p.steps:[{img:(v.rooms&&v.rooms[p.room])||v.img,c:p.txt||'Kein Bildverlauf hinterlegt'}],i=Math.min(V.step,st.length-1);
  o.innerHTML=`<div class="stage viewer"><div class="top"><div class="row2"><div><span class="kick">${esc(v.name)}</span><h2>${esc(it.name)}</h2></div><button class="x" aria-label="Schließen" onclick="${V.from==='browse'?'newSearch()':'V.pl=null;showList()'}">✕</button></div><div style="margin-top:6px">${loc(p)}<span class="qty2">${p.qty}×</span></div></div><div class="fill"><img src="${st[i].img||ph('Kein Bild')}" alt=""></div><div class="capbox"><p class="cap">${esc(st[i].c)}</p><div class="dots">${st.map((s,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div></div><div class="foot"><button id="pv" class="sec" ${i?'':'disabled'} onclick="V.step=${i-1};showList()">Zurück</button><button id="nx" class="pri" ${i<st.length-1?'':'data-last="1"'} onclick="${i<st.length-1?`V.step=${i+1};showList()`:'newSearch()'}">Weiter</button></div></div>`;
 }
@@ -514,8 +514,8 @@ function parseTxt(txt){
    const k=nz(m[1]);
    if(k==='synonym'||k==='synonyme'){m[2].split(/[,;]/).map(t=>t.trim()).filter(Boolean).forEach(t=>{if(nz(t)!==nz(it.name)&&!it.syn.some(x=>nz(x)===nz(t)))it.syn.push(t)})}
    else if(k==='beschreibung')it.desc=m[2];
-   else if(k==='typ'){if(nz(m[2])==='rollwagen'){it.box=true;it.grp='Rollwagen';if(!S.cfg.groups.includes('Rollwagen'))gset.add('Rollwagen')}else out.warn.push(name+': Typ „'+m[2]+'“ unbekannt (Rollwagen).')}
-   else if(k==='im rollwagen'){pendIn.push([it,m[2].trim()])}
+   else if(k==='typ'){if(['rollwagen','rollcontainer'].includes(nz(m[2]))){it.box=true;it.grp='Rollwagen';if(!S.cfg.groups.includes('Rollwagen'))gset.add('Rollwagen')}else out.warn.push(name+': Typ „'+m[2]+'“ unbekannt (Rollwagen).')}
+   else if(k==='im rollwagen'||k==='im rollcontainer'){pendIn.push([it,m[2].trim()])}
    else if(k==='schwierigkeit'){const d=nz(m[2].trim());if(['leicht','mittel','schwer'].includes(d))it.diff=d;else out.warn.push(name+': Schwierigkeit „'+m[2]+'“ unbekannt (leicht, mittel oder schwer).')}
    else if(k==='gruppe'||k==='obergruppe'){it.grp=m[2].trim().slice(0,60);if(it.grp&&!S.cfg.groups.includes(it.grp))gset.add(it.grp)}
    else{const v=fv(m[1]);if(!v){out.warn.push(name+': Fahrzeug „'+m[1]+'“ nicht gefunden.');return}
@@ -549,32 +549,34 @@ addEventListener('resize',setTop);
 /* Übungsmodus (Quiz) */
 let Q={lvl:null};
 const PMAX=4;
-const LV={l:{n:'Leicht',c:'#16a34a',steps:['name','veh']},m:{n:'Mittel',c:'#f97316',steps:['room']},s:{n:'Schwer',c:'#e11d48',steps:['type','veh','room']}};
+const LV={l:{n:'Leicht',c:'#16a34a',steps:['name','veh']},m:{n:'Mittel',c:'#f97316',steps:['room']},s:{n:'Schwer',c:'#e11d48',steps:['type','veh','room']},n:{n:'Leicht',c:'#16a34a',steps:['name']}};
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function lev(a,b){const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]}
 const nameOk=(g,it)=>{const n=nsp(g);return !!n&&[it.name,...it.syn].some(x=>{const y=nsp(x);return lev(n,y)<=(y.length>=9?2:y.length>=5?1:0)})};
 const qBest=()=>{try{return JSON.parse(localStorage.getItem('fw-best')||'{}')}catch(e){return{}}};
-const qPool=()=>S.items.filter(i=>i.img).flatMap(i=>plOf(i).filter(p=>S.vehicles.some(v=>v.id===p.v)).map(p=>({it:i,p})));
-const locS=p=>`<span class="patch"><b>${esc([p.room,sideOf(p.room)].filter(Boolean).join(' ')||'–')}</b></span>`;
-const vehList=it=>[...new Set(plOf(it).map(p=>veh(p.v).name))].join(', ');
+const qPool=()=>S.items.filter(i=>i.img).flatMap(i=>{const a=plOf(i).filter(p=>S.vehicles.some(v=>v.id===p.v));return a.length?a.map(p=>({it:i,p})):[{it:i,p:plAny(i)[0]}]});
+const locS=p=>`<span class="patch"><b>${esc([p.via?'Rollwagen '+p.via:'',p.room,sideOf(p.room)].filter(Boolean).join(' · ')||'–')}</b></span>`;
+const vehList=it=>[...new Set(plOf(it).filter(p=>p.v).map(p=>veh(p.v).name))].join(', ')||'keinem Fahrzeug';
 function qStart(){
  const seen=new Set(),qs=shuf(qPool()).filter(x=>!seen.has(x.it.id)&&seen.add(x.it.id)).slice(0,10);
  if(!qs.length){toast('Dafür brauchst du Gegenstände mit Foto, die einem Fahrzeug zugeordnet sind.');return}
- qs.forEach(c=>{const o=plOf(c.it).every(p=>p.room)?['l','m','s']:['l'];c.v=o[Math.floor(Math.random()*o.length)];c.steps=LV[c.v].steps.slice()});
+ qs.forEach(c=>{const o=!c.p.v?['n']:plOf(c.it).every(p=>p.room)?['l','m','s']:['l'];c.v=o[Math.floor(Math.random()*o.length)];c.steps=LV[c.v].steps.slice()});
  Q={lvl:'a',qs,i:0,step:0,score:0,max:0,miss:[],done:false,fb:null,sel:{},opts:[]};qPrep();qRender()}
 const qCur=()=>Q.qs[Q.i],qStepName=()=>qCur().steps[Q.step];
 function qPrep(){const c=qCur(),st=qStepName();Q.fb=null;Q.sel={};
  if(st==='name')Q.opts=shuf([c.it.name,...shuf(S.items.filter(x=>x.id!==c.it.id)).slice(0,3).map(x=>x.name)]);
- else if(st==='veh'){const have=plOf(c.it).map(p=>p.v);Q.opts=shuf([c.p.v,...shuf(S.vehicles.filter(v=>!have.includes(v.id))).slice(0,3).map(v=>v.id)])}
+ else if(st==='veh'){const have=[...new Set(plOf(c.it).filter(p=>p.v).map(p=>p.v))],more=Math.max(1,Math.min(4,have.length+2)-have.length);Q.opts=shuf([...have,...shuf(S.vehicles.filter(v=>!have.includes(v.id))).slice(0,more).map(v=>v.id)]);Q.sel={v:new Set()}}
  else if(st==='room')Q.opts=veh(c.p.v).avail||[];else Q.opts=[]}
 function qRender(){render();if(Q.lvl&&!Q.done&&qStepName()==='type'&&!Q.fb){const t=$('#qt');if(t)t.focus()}}
 function qFin(ok,right,val){const c=qCur();Q.max++;if(ok)Q.score++;else c.missed=true;Q.fb={ok,right,val};qRender()}
 function qAns(i){if(Q.fb)return;const c=qCur(),st=qStepName(),val=Q.opts[i];let ok=false,right='';
  if(st==='name'){ok=val===c.it.name;right=c.it.name}
- else if(st==='veh'){ok=plOf(c.it).some(p=>p.v===val);if(ok)c.p=plOf(c.it).find(p=>p.v===val);right=vehList(c.it)}
  else if(st==='room'){ok=val===c.p.room;right=c.p.room}
  qFin(ok,right,val)}
 function qType(giveUp){if(Q.fb)return;const c=qCur(),t=$('#qt'),g=t?t.value.trim():'';if(!g&&!giveUp){toast('Bitte einen Namen eintippen.');return}qFin(!giveUp&&nameOk(g,c.it),c.it.name,g)}
+function qTogV(i){if(Q.fb)return;const s=Q.sel.v;s.has(i)?s.delete(i):s.add(i);qRender()}
+function qVeh(){if(Q.fb)return;const c=qCur(),have=[...new Set(plOf(c.it).filter(p=>p.v).map(p=>p.v))],ch=[...Q.sel.v].map(i=>Q.opts[i]);if(!ch.length){toast('Bitte mindestens ein Fahrzeug wählen.');return}
+ qFin(ch.length===have.length&&ch.every(x=>have.includes(x)),vehList(c.it),ch)}
 function qEnd(){Q.done=true;const pct=Q.max?Math.round(Q.score/Q.max*100):0,b=qBest();if(!(b.a>=pct)){b.a=pct;try{localStorage.setItem('fw-best',JSON.stringify(b))}catch(e){}}}
 function qNext(){const c=qCur();
  if(Q.step<c.steps.length-1){Q.step++;qPrep()}
@@ -597,11 +599,11 @@ function vQuiz(){
    +(Q.miss.length?`<h3 class="sech" style="--c:#e11d48">Das solltest du dir merken<span>${Q.miss.length}</span></h3>`+Q.miss.map(c=>`<div class="card row"><img src="${c.it.img}" alt=""><div><b>${esc(c.it.name)}</b><small>${esc(vehList(c.it))}</small><div style="margin-top:4px">${locS(c.p)}</div></div></div>`).join(''):'<p class="mu" style="text-align:center">Keine Fehler. Perfekt!</p>')
    +`<div class="btns"><button class="pri" onclick="qStart()">Nochmal</button><button class="sec" onclick="Q={lvl:null};render()">Zurück</button></div>`}
  const c=qCur(),st=qStepName(),L=LV[c.v],v=veh(c.p.v),fb=Q.fb,last=Q.step===c.steps.length-1;
- const prompt={name:'Was ist das?',type:'Wie heißt dieses Gerät?',veh:'Auf welchem Fahrzeug liegt es?',room:'In welchem Gerätefach liegt es?'}[st];
+ const prompt={name:'Was ist das?',type:'Wie heißt dieses Gerät?',veh:plOf(c.it).filter(p=>p.v).length>1?'Auf welchen Fahrzeugen liegt es? (alle wählen)':'Auf welchem Fahrzeug liegt es?',room:'In welchem Gerätefach liegt es?'}[st];
  const ctx=st==='room'?`${esc(c.it.name)} · ${esc(v.name)}`:(st==='veh'?esc(c.it.name):'');
  let area='';
  if(st==='name'||st==='veh'||st==='room'){
-  area=`<div class="ans ${st==='room'?'g3':'g2'}">`+Q.opts.map((o,i)=>{let cls='';if(fb){const right=st==='name'?o===c.it.name:st==='veh'?plOf(c.it).some(p=>p.v===o):o===c.p.room;cls=right?' ok':(fb.val===o?' bad':'')}return `<button class="ansb${cls}" ${fb?'disabled':''} onclick="qAns(${i})">${esc(st==='veh'?veh(o).name:o)}</button>`}).join('')+'</div>'}
+  area=`<div class="ans ${st==='room'?'g3':'g2'}">`+Q.opts.map((o,i)=>{let cls='';if(st==='veh'&&!fb&&Q.sel.v&&Q.sel.v.has(i))cls=' sel';if(fb){const right=st==='name'?o===c.it.name:st==='veh'?plOf(c.it).some(p=>p.v===o):o===c.p.room;cls=right?' ok':((st==='veh'?(fb.val||[]).includes(o):fb.val===o)?' bad':'')}return `<button class="ansb${cls}" ${fb?'disabled':''} onclick="${st==='veh'?'qTogV('+i+')':'qAns('+i+')'}">${esc(st==='veh'?veh(o).name:o)}</button>`}).join('')+'</div>'+(st==='veh'&&!fb?`<button class="pri" onclick="qVeh()">Prüfen</button>`:'')}
  else{area=fb?'':`<input id="qt" placeholder="Name des Geräts …" autocomplete="off" autocapitalize="off" spellcheck="false" style="margin:0" onkeydown="if(event.key==='Enter')qType()"><div class="foot"><button class="sec" onclick="qType(1)">Weiß ich nicht</button><button class="pri" onclick="qType()">Prüfen</button></div>`}
  const rp=(veh(c.p.v).rooms||{})[c.p.room];
  const info=fb?`<div class="fbk ${fb.ok?'ok':'bad'}">${fb.ok?'Richtig!':'Leider falsch.'}${!fb.ok&&fb.right?' Richtig wäre: '+esc(fb.right):''}${last?`<div>${esc(c.it.name)} liegt auf: ${esc(vehList(c.it))}</div>${locS(c.p)}${rp?`<img src="${rp}" alt="" style="display:block;max-height:14vh;border-radius:10px;margin-top:6px">`:''}`:''}</div>`:'';
@@ -610,29 +612,34 @@ function vQuiz(){
 /* Spurensuche alleine */
 let H=null,HT=null;
 const DL={leicht:'Leicht',mittel:'Mittel',schwer:'Schwer'},DC={leicht:'#16a34a',mittel:'#f97316',schwer:'#e11d48'};
-const hParts=()=>S.items.map(it=>({it,pls:plOf(it).filter(p=>S.vehicles.some(v=>v.id===p.v)),id:it.id})).filter(x=>x.pls.length);
-const hVis=()=>hParts().filter(x=>(!H.df.length||H.df.includes(x.it.diff||'mittel'))&&(!H.vf.length||x.pls.some(p=>H.vf.includes(p.v))));
+const plAny=it=>{const a=plOf(it).filter(p=>S.vehicles.some(v=>v.id===p.v));if(a.length)return a;const c=it.inside?S.items.find(x=>x.id===it.inside&&x.box):null;return[{v:'',qty:1,side:'–',h:'–',room:'',txt:'',steps:[],via:c?c.name:'',viaId:c?c.id:''}]};
+const hParts=()=>S.items.map(it=>({it,pls:plAny(it),id:it.id}));
+const dOf=x=>(H&&H.dov&&H.dov[x.id])||x.it.diff||'mittel';
+const hVis=()=>hParts().filter(x=>(!H.df.length||H.df.includes(dOf(x)))&&(!H.vf.length||x.pls.some(p=>H.vf.includes(p.v))));
 const tipImg=u=>/^(images\/[\w.-]+|\/_blob\/[0-9a-f]{32}|\/api\/img\/[0-9a-f]{16}|data:image\/jpeg;base64,[A-Za-z0-9+\/=]+|blob:[^"\s]+)$/.test(u||'');
-const hTips=(c,st)=>{const ok=u=>st?/^images\/[\w.-]+$/.test(u||''):!!u,ro=p=>(p.via?'Rollwagen '+p.via+' · ':'')+(p.room?(/^G/.test(p.room)?'Gerätefach ':'')+p.room+(sideOf(p.room)?' · '+sideOf(p.room):''):'Kein Gerätefach hinterlegt'),vs=[...new Set(c.pls.map(p=>veh(p.v).name))];
- return[{l:'Fahrzeug',t:vs.join(', '),imgs:[]},{l:'Bild',t:c.it.img?'':'Kein Foto hinterlegt',imgs:[c.it.img].filter(ok)},{l:'Gerätefach',t:c.pls.map(p=>(c.pls.length>1?veh(p.v).name+': ':'')+ro(p)).join('\n'),imgs:c.pls.map(p=>(veh(p.v).rooms||{})[p.room]).filter(ok)}]};
+const hTips=(c,st)=>{const ok=u=>st?/^images\/[\w.-]+$/.test(u||''):!!u,ro=p=>p.v?((p.via?'Rollwagen '+p.via+' · ':'')+(p.room?(/^G/.test(p.room)?'Gerätefach ':'')+p.room+(sideOf(p.room)?' · '+sideOf(p.room):''):'Kein Gerätefach hinterlegt')):(p.via?'Im Rollwagen '+p.via:'Kein Gerätefach'),vs=[...new Set(c.pls.filter(p=>p.v).map(p=>veh(p.v).name))];
+ return[{l:'Fahrzeug',t:vs.length?vs.join(', '):'Auf keinem Fahrzeug',imgs:[]},{l:'Bild',t:c.it.img?'':'Kein Foto hinterlegt',imgs:[c.it.img].filter(ok)},{l:'Gerätefach',t:c.pls.map(p=>(c.pls.length>1&&p.v?veh(p.v).name+': ':'')+ro(p)).join('\n'),imgs:c.pls.filter(p=>p.v).map(p=>(veh(p.v).rooms||{})[p.room]).filter(ok)}]};
 const tipHtml=(t,strict)=>(t.t?`<b>${esc(t.t).replace(/\n/g,'<br>')}</b>`:'')+(t.imgs||[]).filter(u=>strict?/^images\/[\w.-]+$/.test(u):tipImg(u)).map(u=>`<img src="${u}" alt="">`).join('');
-function hOpen(g){H={ph:'setup',group:!!g,df:[],vf:[],sel:new Set(hParts().map(x=>x.id)),secs:90};render()}
+function hOpen(g){H={ph:'setup',group:!!g,dov:{},df:[],vf:[],sel:new Set(hParts().map(x=>x.id)),secs:90};render()}
 function hTogF(k,v){const a=H[k],i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);render()}
 function hTog(id){H.sel.has(id)?H.sel.delete(id):H.sel.add(id);render()}
+function hDiff(id,v){if(!['leicht','mittel','schwer'].includes(v))return;H.dov[id]=v;if(ADMIN&&DB){const it=S.items.find(i=>i.id===id);if(it){it.diff=v;wr(()=>DB.doc('items/'+id).set(it))}}render()}
 function hAll(on){hVis().forEach(x=>on?H.sel.add(x.id):H.sel.delete(x.id));render()}
 function hSetup(){
  const all=hParts(),vis=hVis(),n=H.sel.size;
  const chip=(on,l,js,c)=>`<button class="pill${on?' on':''}" style="--c:${c}" onclick="${js}"><i></i>${esc(l)}</button>`;
- return `<button class="sec" onclick="H=null;render()" style="margin-bottom:8px">‹ Zurück</button><div class="top"><span class="kick">${H.group?'Gruppenspiel':'Spurensuche'}</span><h2>Teile für diese Runde</h2><p class="mu" style="margin:6px 0 0">Wähle die Gegenstände, die gesucht werden sollen. Du bekommst nur den Namen und deckst Tipps nacheinander auf. Pro aufgedecktem Tipp gibt es einen Punkt weniger.</p></div>`
-  +(all.length?'':`<div class="card" style="margin-top:12px">Es gibt noch keine Gegenstände, die einem Fahrzeug zugeordnet sind.</div>`)
+ const row=x=>`<div class="card row g" style="--c:${DC[dOf(x)]};padding:10px"><span class="chkb${H.sel.has(x.id)?' on':''}" onclick="hTog('${x.id}')">${H.sel.has(x.id)?'✓':''}</span><div onclick="hTog('${x.id}')" style="cursor:pointer"><b>${esc(x.it.name)}</b><small>${esc([...new Set(x.pls.map(p=>p.v?veh(p.v).name:'ohne Fahrzeug'))].join(', '))}</small></div><select aria-label="Schwierigkeit" onchange="hDiff('${x.id}',this.value)" style="width:auto;margin:0;padding:6px 8px">${['leicht','mittel','schwer'].map(d=>`<option value="${d}"${dOf(x)===d?' selected':''}>${DL[d]}</option>`).join('')}</select></div>`;
+ const sec=d=>{const l=vis.filter(x=>dOf(x)===d);return l.length?`<h3 class="sech" style="--c:${DC[d]}">${DL[d]}<span>${l.length}</span></h3>`+l.map(row).join(''):''};
+ return `<button class="sec" onclick="H=null;render()" style="margin-bottom:8px">‹ Zurück</button><div class="top"><span class="kick">${H.group?'Gruppenspiel':'Spurensuche'}</span><h2>Teile für diese Runde</h2><p class="mu" style="margin:6px 0 0">Wähle die Gegenstände. Die Schwierigkeit stellst du rechts bei jedem Gegenstand ein. Er steht dann nur noch in dieser Kategorie.${ADMIN?' Als Admin wird die Einstellung dauerhaft gespeichert.':' Sie gilt für diese Runde.'} Pro aufgedecktem Tipp gibt es einen Punkt weniger.</p></div>`
+  +(all.length?'':`<div class="card" style="margin-top:12px">Es gibt noch keine Gegenstände.</div>`)
   +`<span class="kick" style="color:var(--mu);margin-top:14px">Schwierigkeit</span><div class="chips">${chip(!H.df.length,'Alle','H.df=[];render()','#64748b')}${['leicht','mittel','schwer'].map(d=>chip(H.df.includes(d),DL[d],`hTogF('df','${d}')`,DC[d])).join('')}</div>`
-  +`<span class="kick" style="color:var(--mu)">Fahrzeug</span><div class="chips">${chip(!H.vf.length,'Alle','H.vf=[];render()','#64748b')}${S.vehicles.map(v=>chip(H.vf.includes(v.id),v.name,`hTogF('vf','${v.id}')`,gcol(v.name))).join('')}</div>`
+  +`<span class="kick" style="color:var(--mu)">Fahrzeug</span><div class="chips">${chip(!H.vf.length,'Alle','H.vf=[];render()','#64748b')}${S.vehicles.map(v=>chip(H.vf.includes(v.id),v.name,`hTogF('vf','${v.id}')`,gcol(v.name))).join('')}${chip(H.vf.includes(''),'Ohne Fahrzeug',"hTogF('vf','')",'#94a3b8')}</div>`
   +`<span class="kick" style="color:var(--mu)">Zeit pro Teil</span><div class="chips">${[60,90,120,180].map(t=>chip(H.secs===t,t+' s',`H.secs=${t};render()`,'#0ea5e9')).join('')}</div>`
   +`<div class="btns" style="margin:10px 0 4px"><button class="sec" onclick="hAll(true)">Alle sichtbaren wählen</button><button class="sec" onclick="hAll(false)">Keine wählen</button></div><p class="mu" style="margin:4px 2px">${vis.length} Teil(e) sichtbar, ${n} ausgewählt</p>`
-  +vis.map(x=>`<button class="card row g" style="--c:${DC[x.it.diff||'mittel']};padding:10px" onclick="hTog('${x.id}')"><span class="chkb${H.sel.has(x.id)?' on':''}">${H.sel.has(x.id)?'✓':''}</span><div><b>${esc(x.it.name)}</b><small>${esc([...new Set(x.pls.map(p=>veh(p.v).name))].join(', '))} · ${DL[x.it.diff||'mittel']}</small></div></button>`).join('')
+  +['leicht','mittel','schwer'].map(sec).join('')
   +`<div class="btns"><button class="pri" ${n?'':'disabled'} onclick="${H.group?'lCreate()':'hStart()'}">${H.group?'Spiel erstellen':'Los geht\'s'} (${n} Teile)</button></div>`}
 function hStart(){const sel=hParts().filter(x=>H.sel.has(x.id));if(!sel.length){toast('Bitte mindestens ein Teil auswählen.');return}
- H.parts=shuf(sel).map(x=>({...x,tips:0,photo:'',ok:null,pts:0}));H.i=0;H.ph='play';H.st='tips';H.t0=Date.now();H.frozen=null;
+ H.parts=shuf(sel).map(x=>({...x,tips:0,photo:'',ok:null,pts:0,dv:dOf(x)}));H.i=0;H.ph='play';H.st='tips';H.t0=Date.now();H.frozen=null;
  clearInterval(HT);HT=setInterval(hTick,500);render();window.scrollTo(0,0)}
 const hRem=()=>H.secs-Math.floor(((H.frozen??Date.now())-H.t0)/1000);
 const hFmt=r=>{const a=Math.abs(r),m=String(Math.floor(a/60)).padStart(2,'0'),s=String(a%60).padStart(2,'0');return (r<0?'+':'')+m+':'+s};
@@ -651,14 +658,15 @@ function hView(){
  if(H.ph==='done'){const max=H.parts.length*PMAX,tot=H.parts.reduce((a,c)=>a+c.pts,0),pct=Math.round(tot/max*100);
   return `<div class="top"><span class="kick">Spurensuche · Ergebnis</span><h2>${tot} von ${max} Punkten</h2></div><div class="sumbox"><div class="ring" style="--p:${pct}"><b>${pct} %</b></div><p style="margin:0;font-weight:600">${H.parts.filter(c=>c.ok).length} von ${H.parts.length} Teilen gefunden</p></div><div class="gal">${H.parts.map(c=>`<figure>${c.photo?`<img src="${c.photo}" alt="">`:''}<figcaption>${esc(c.it.name)}<br>${c.pts} P.${c.ok?' ✓':''}</figcaption></figure>`).join('')}</div><div class="btns"><button class="pri" onclick="H.ph='setup';render()">Neue Runde</button><button class="sec" onclick="H=null;render()">Fertig</button></div>`}
  const c=H.parts[H.i],it=c.it,n=H.parts.length,r=hRem();
- const head=`<div class="top"><div class="row2"><div><span class="kick" style="color:${DC[it.diff||'mittel']}">Teil ${H.i+1} von ${n} · ${DL[it.diff||'mittel']}</span><h2>${esc(it.name)}</h2></div><div style="display:flex;gap:8px;align-items:center"><span id="ht" class="tmr${r<0?' late':''}">${hFmt(r)}</span><button class="x" aria-label="Beenden" onclick="if(confirm('Spurensuche beenden?')){H=null;clearInterval(HT);render()}">✕</button></div></div><div class="prog"><i style="width:${Math.round(H.i/n*100)}%"></i></div></div>`;
+ const head=`<div class="top"><div class="row2"><div><span class="kick" style="color:${DC[c.dv]}">Teil ${H.i+1} von ${n} · ${DL[c.dv]}</span><h2>${esc(it.name)}</h2></div><div style="display:flex;gap:8px;align-items:center"><span id="ht" class="tmr${r<0?' late':''}">${hFmt(r)}</span><button class="x" aria-label="Beenden" onclick="if(confirm('Spurensuche beenden?')){H=null;clearInterval(HT);render()}">✕</button></div></div><div class="prog"><i style="width:${Math.round(H.i/n*100)}%"></i></div></div>`;
  if(H.st==='photo')return `<div class="stage">${head}<div class="fill"><img src="${c.photo}" alt="Dein Foto"></div><p class="mu clip" style="text-align:center">Ist das gesuchte Teil gut zu erkennen?</p><div class="foot"><button class="sec" onclick="hRetake()">Neu aufnehmen</button><button class="pri" onclick="hSubmit()">Foto einreichen</button></div></div>`;
- if(H.st==='review')return `<div class="stage">${head}<div class="fill"><div class="cmp"><figure><img src="${c.photo}" alt=""><figcaption>Dein Foto</figcaption></figure><figure>${it.img?`<img src="${it.img}" alt="">`:'<div class="noimg" style="font-size:13px">Kein Originalfoto hinterlegt</div>'}<figcaption>Original</figcaption></figure></div></div><div class="capbox" style="max-height:24%;overflow:auto"><p class="mu" style="margin:0">Es liegt auf:</p>${c.pls.map(p=>{const rp=(veh(p.v).rooms||{})[p.room];return `<div style="margin:4px 0;display:flex;gap:8px;align-items:center;justify-content:center"><b>${esc(veh(p.v).name)}</b>${locS(p)}${rp?`<img src="${rp}" alt="" style="width:56px;height:42px;object-fit:cover;border-radius:8px">`:''}</div>`}).join('')}</div><p class="cap" style="font-size:16px;text-align:center">Hast du das richtige Teil fotografiert?</p><div class="foot"><button class="sec" onclick="hRate(false)">Nein</button><button class="pri" onclick="hRate(true)">Ja, gefunden</button></div></div>`;
+ if(H.st==='review')return `<div class="stage">${head}<div class="fill"><div class="cmp"><figure><img src="${c.photo}" alt=""><figcaption>Dein Foto</figcaption></figure><figure>${it.img?`<img src="${it.img}" alt="">`:'<div class="noimg" style="font-size:13px">Kein Originalfoto hinterlegt</div>'}<figcaption>Original</figcaption></figure></div></div><div class="capbox" style="max-height:24%;overflow:auto"><p class="mu" style="margin:0">Es liegt auf:</p>${c.pls.map(p=>{const rp=(veh(p.v).rooms||{})[p.room];return `<div style="margin:4px 0;display:flex;gap:8px;align-items:center;justify-content:center"><b>${p.v?esc(veh(p.v).name):'Kein Fahrzeug'}</b>${locS(p)}${rp?`<img src="${rp}" alt="" style="width:56px;height:42px;object-fit:cover;border-radius:8px">`:''}</div>`}).join('')}</div><p class="cap" style="font-size:16px;text-align:center">Hast du das richtige Teil fotografiert?</p><div class="foot"><button class="sec" onclick="hRate(false)">Nein</button><button class="pri" onclick="hRate(true)">Ja, gefunden</button></div></div>`;
  const T=hTips(c);
  return `<div class="stage">${head}<div class="scroll grow">`+T.map((t,i)=>i<c.tips?`<div class="tip"><span class="tl">Tipp ${i+1} · ${t.l}</span>${tipHtml(t)}</div>`:`<div class="tip lock"><span class="tl">Tipp ${i+1} · ${t.l}</span>🔒 noch gesperrt</div>`).join('')+`</div><p class="mu" style="margin:0;text-align:center;font-size:13px">Ein Tipp kostet einen Punkt (höchstens ${PMAX} Punkte).</p><input id="hcam" type="file" accept="image/*" capture="environment" style="display:none" onchange="hPhoto(this.files[0])"><div class="foot"><button class="sec" ${c.tips>=3?'disabled':''} onclick="hTip()">Tipp aufdecken (${c.tips}/3)</button><button class="pri" onclick="hCam()">Foto machen</button></div></div>`}
 const plOf=it=>{if(it.inside){const c=S.items.find(x=>x.id===it.inside&&x.box);if(c)return c.pl.map(p=>({...p,qty:1,via:c.name,viaId:c.id}))}return it.pl};
 const cartsOn=v=>S.items.filter(i=>i.box&&i.pl.some(p=>p.v===v.id));
 function loadTxt(p,it){const cid=it.box?it.id:p.viaId;if(!cid)return'';const v=veh(p.v),L=v.loads||[];if(!L.length)return'';const inL=L.filter(l=>l.carts.includes(cid)),cur=v.load?L.find(l=>l.id===v.load):null;let t='';if(inL.length)t+='Beladung: '+inL.map(l=>esc(l.name)).join(', ');if(cur&&!cur.carts.includes(cid))t+=(t?'<br>':'')+'⚠ Nicht in der aktuellen Beladung „'+esc(cur.name)+'“';return t?`<small class="warn">${t}</small>`:''}
+const contentsHtml=it=>{const l=S.items.filter(x=>x.inside===it.id);return `<h3 class="sech" style="--c:#a855f7">Inhalt<span>${l.length}</span></h3>`+(l.length?l.map(x=>`<button class="card row g" style="--c:#a855f7;margin:6px 0;padding:10px" onclick="chooseItem('${x.id}')"><img src="${x.img||ph('Kein Bild')}" alt="" style="width:44px;height:44px"><div><b>${esc(x.name)}</b></div>${CH}</button>`).join(''):'<p class="mu">Noch keine Teile eingetragen.</p>')};
 function boxTog(on){D.box=on;if(on){if(!S.cfg.groups.includes('Rollwagen')){S.cfg.groups.push('Rollwagen');save()}D.grp='Rollwagen';D.inside='';D.inList=D.inList||[]}render()}
 function boxAdd(){const t=$('#bnew'),n=(t&&t.value||'').trim().slice(0,80);if(!n)return;D.newNames=D.newNames||[];D.newNames.push(n);render()}
 function boxIn(id,on){D.inList=D.inList||[];const i=D.inList.indexOf(id);if(on&&i<0)D.inList.push(id);if(!on&&i>=0)D.inList.splice(i,1)}
@@ -830,7 +838,7 @@ function fItem(){
 <label>Name<input value="${esc(D.name)}" oninput="D.name=this.value"></label>
 <label>Synonyme, mit Komma getrennt<input value="${esc(D.syn.join(', '))}" placeholder="Kettensäge, Säge, Stihl" oninput="D.syn=this.value.split(',').map(s=>s.trim()).filter(Boolean)"></label>
 <label>Obergruppe<select onchange="setGrp(this)"><option value="">–</option>${S.cfg.groups.map(g=>`<option${D.grp===g?' selected':''}>${esc(g)}</option>`).join('')}<option value="__new">+ Neue Gruppe …</option></select></label>
-<label class="chk" style="margin-top:14px;display:block"><input type="checkbox" ${D.box?'checked':''} onchange="boxTog(this.checked)">Dieser Gegenstand ist ein Rollwagen (Behälter mit Inhalt)</label>${D.box?boxCard():''}
+<label class="chk" style="margin-top:14px;display:block"><input type="checkbox" ${D.box?'checked':''} onchange="boxTog(this.checked)">Dieser Gegenstand ist ein Rollwagen oder Rollcontainer (Behälter mit Inhalt)</label>${D.box?boxCard():''}
 <label>Schwierigkeit in der Übung<select onchange="D.diff=this.value">${['leicht','mittel','schwer'].map(d=>`<option value="${d}"${(D.diff||'mittel')===d?' selected':''}>${d[0].toUpperCase()+d.slice(1)}</option>`).join('')}</select></label>
 <label>Beschreibung<textarea oninput="D.desc=this.value">${esc(D.desc)}</textarea></label>
 <label>Großes Bild</label><img class="hero" style="max-height:220px" src="${D.img||ph('Kein Bild')}" alt=""><div class="btns"><button class="sec" onclick="pick(d=>{D.img=d;render()})">Bild wählen</button></div>
